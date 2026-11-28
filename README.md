@@ -51,10 +51,11 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
     6. Point the `OPENCV_ROOT` environment variable to the build directory
 6. Set up libgit2
     1. Download and extract the [latest libgit2 release](https://github.com/libgit2/libgit2/releases)
-    2. Select the libgit2 directory and a build directory in CMake
-    3. Configure, generate, and open the project
-    4. Build `ALL_BUILD` in the Release configuration
-    5. Add the libgit2 source and `build/Release` directories to the `CMAKE_PREFIX_PATH` environment variable
+    2. Build and install it from the extracted directory:
+        1. `cmake -S . -B build -DBUILD_TESTS=OFF -DBUILD_CLI=OFF`
+        2. `cmake --build build --config Release`
+        3. `cmake --install build --config Release --prefix C:\libgit2`
+    3. Add `C:\libgit2` to the `CMAKE_PREFIX_PATH` environment variable
 7. Build Botfather
     1. Clone the `botfather` repository
     2. Select the `botfather` directory and a build directory in CMake

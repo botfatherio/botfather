@@ -250,7 +250,7 @@ if(OS_LINUX)
     target_link_libraries(${PROJECT_NAME} libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS})
     target_link_libraries(${PROJECT_NAME} ${QTLIBS})
     target_link_libraries(${PROJECT_NAME} qhotkey)
-    target_link_libraries(${PROJECT_NAME} ${LIBGIT2_LIBRARIES})
+    target_link_libraries(${PROJECT_NAME} libgit2::libgit2package)
     target_link_libraries(${PROJECT_NAME} opencv_features2d opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
 
     # Set rpath so that libraries can be placed next to the executable.
@@ -279,7 +279,7 @@ if(OS_WINDOWS)
     target_link_libraries(${PROJECT_NAME} libcef_lib libcef_dll_wrapper ${CEF_STANDARD_LIBS})
     target_link_libraries(${PROJECT_NAME} ${QTLIBS})
     target_link_libraries(${PROJECT_NAME} qhotkey)
-    target_link_libraries(${PROJECT_NAME} ${LIBGIT2_LIBRARIES})
+    target_link_libraries(${PROJECT_NAME} libgit2::libgit2package)
     target_link_libraries(${PROJECT_NAME} opencv_features2d opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
 
 	# Do not treat warnings as errors

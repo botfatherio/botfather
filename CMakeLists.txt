@@ -26,8 +26,7 @@ add_subdirectory(3rdparty/QHotkey)
 include_directories(3rdparty/QHotkey/QHotkey)
 
 # Include and config libgit2
-find_package(libgit2 REQUIRED)
-include_directories(${LIBGIT2_INCLUDE_DIR})
+find_package(libgit2 1.9 CONFIG REQUIRED)
 
 # Include and config OpenCV
 find_package(OpenCV REQUIRED)
