@@ -42,7 +42,7 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
     1. Download https://cef-builds.spotifycdn.com/cef_binary_3.3578.1861.g1992780_windows64.tar.bz2
     2. Extract the archive to a persistent location
     3. Set the `CEF_ROOT` environment variable to the extracted directory
-5. Set up OpenCV 4
+5. Set up OpenCV 5
     1. Download and run the [OpenCV installer for Windows](https://opencv.org/releases/)
     2. Select the OpenCV directory and a build directory in CMake
     3. Configure and make sure `opencv_world` is selected
@@ -61,7 +61,7 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
     2. Select the `botfather` directory and a build directory in CMake
     3. Configure, generate, and open the project
     4. Build `ALL_BUILD` in the Release configuration
-    5. Copy `git2.dll` and `opencv_world4xxx.dll` to the `build/bin/Release` directory
+    5. Copy `git2.dll` and `opencv_world5xxx.dll` to the `build/bin/Release` directory
 
 ## VSCode Setup
 
@@ -77,7 +77,7 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
         ```txt
         ${workspaceFolder}/**
         /usr/include/qt/**
-        /usr/include/opencv4/**
+        /usr/include/opencv5/**
         /path/to/cef_binary_3.3578.1861.g1992780_linux64/**
         ```
 
@@ -86,7 +86,7 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
         ```txt
         ${workspaceFolder}/**
         /usr/include/x86_64-linux-gnu/qt5/**
-        /usr/include/x86_64-linux-gnu/opencv4/**
+        /usr/local/include/opencv5/**
         /path/to/cef_binary_3.3578.1861.g1992780_linux64/**
         ```
 
@@ -96,7 +96,7 @@ We use these builds for testing Flatpak runtimes and to pre-build the binaries w
         ${workspaceFolder}/**
         C:\Qt\5.15.2\msvc2015_64\include\**
         C:\LIBGIT2\libgit2-1.8.2\include\**
-        C:\OPENCV\4.10.0\build\include\**
+        C:\OPENCV\5.1.0\build\include\**
         C:\CEF\cef_binary_3.3578.1861.g1992780_windows64\**
         ```
 

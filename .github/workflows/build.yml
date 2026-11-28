@@ -11,6 +11,7 @@ env:
   CEF_ARCHIVE: cef_binary_3.3578.1861.g1992780_linux64.tar.bz2
   CEF_ROOT: ${{ github.workspace }}/cef
   LIBGIT2_VERSION: 1.9.7
+  OPENCV_VERSION: 5.1.0
 
 jobs:
   build-on-ubuntu:
@@ -36,7 +37,7 @@ jobs:
         run: mkdir -p ${{ env.CEF_ROOT }} && tar -xjf cef.tar.bz2 -C ${{ env.CEF_ROOT }} --strip-components=1
 
       - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y libssl-dev libopencv-dev qtbase5-dev qtscript5-dev qtmultimedia5-dev libqt5x11extras5-dev
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev qtbase5-dev qtscript5-dev qtmultimedia5-dev libqt5x11extras5-dev
 
       - name: Patch CEF cmake file
         run: sed -i 's/-Werror//g' ${{ env.CEF_ROOT }}/cmake/cef_variables.cmake
@@ -56,8 +57,23 @@ jobs:
           cmake --build libgit2-build --parallel
           cmake --install libgit2-build --prefix libgit2
 
+      - name: Cache OpenCV
+        id: cache-opencv
+        uses: actions/cache@v6
+        with:
+          path: opencv
+          key: ${{ runner.os }}-opencv-${{ env.OPENCV_VERSION }}
+
+      - name: Build OpenCV
+        if: steps.cache-opencv.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch ${{ env.OPENCV_VERSION }} https://github.com/opencv/opencv.git opencv-src
+          cmake -S opencv-src -B opencv-build -DCMAKE_BUILD_TYPE=Release -DBUILD_LIST=core,imgproc,imgcodecs,highgui,features,flann -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF
+          cmake --build opencv-build --parallel
+          cmake --install opencv-build --prefix opencv
+
       - name: Configure CMake
-        run: cmake -B ${{ github.workspace }}/build -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DCEF_ROOT=${{ env.CEF_ROOT }} -DCMAKE_PREFIX_PATH=${{ github.workspace }}/libgit2
+        run: cmake -B ${{ github.workspace }}/build -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} -DCEF_ROOT=${{ env.CEF_ROOT }} -DCMAKE_PREFIX_PATH="${{ github.workspace }}/libgit2;${{ github.workspace }}/opencv"
 
       - name: Build
         run: cmake --build ${{ github.workspace }}/build --config ${{ env.BUILD_TYPE }}
@@ -93,7 +109,6 @@ jobs:
 
     env:
       CEF_ARCHIVE: cef_binary_3.3578.1861.g1992780_windows64.tar.bz2
-      OPENCV_VERSION: 4.10.0
 
     defaults:
       run:
