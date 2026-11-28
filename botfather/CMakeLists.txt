@@ -251,7 +251,7 @@ if(OS_LINUX)
     target_link_libraries(${PROJECT_NAME} ${QTLIBS})
     target_link_libraries(${PROJECT_NAME} qhotkey)
     target_link_libraries(${PROJECT_NAME} libgit2::libgit2package)
-    target_link_libraries(${PROJECT_NAME} opencv_features2d opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
+    target_link_libraries(${PROJECT_NAME} opencv_features opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
 
     # Set rpath so that libraries can be placed next to the executable.
     set_target_properties(${PROJECT_NAME} PROPERTIES INSTALL_RPATH "$ORIGIN")
@@ -280,7 +280,7 @@ if(OS_WINDOWS)
     target_link_libraries(${PROJECT_NAME} ${QTLIBS})
     target_link_libraries(${PROJECT_NAME} qhotkey)
     target_link_libraries(${PROJECT_NAME} libgit2::libgit2package)
-    target_link_libraries(${PROJECT_NAME} opencv_features2d opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
+    target_link_libraries(${PROJECT_NAME} opencv_features opencv_flann opencv_imgcodecs opencv_imgproc opencv_core opencv_highgui)
 
 	# Do not treat warnings as errors
 	target_compile_options(${PROJECT_NAME} PRIVATE /WX-)

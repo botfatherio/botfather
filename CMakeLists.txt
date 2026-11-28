@@ -32,7 +32,7 @@ include_directories(3rdparty/QHotkey/QHotkey)
 find_package(libgit2 1.9 CONFIG REQUIRED)
 
 # Include and config OpenCV
-find_package(OpenCV REQUIRED)
+find_package(OpenCV 5 REQUIRED)
 include_directories(${OpenCV_INCLUDE_DIRS})
 
 # Include and config CEF

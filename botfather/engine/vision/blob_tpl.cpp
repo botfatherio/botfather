@@ -6,7 +6,7 @@ BlobTpl::BlobTpl() {
     blob_params.blobColor = 255;  // Look for white blobs on black background.
 
     // Default parameters taken from opencv sourcecode.
-    // https://github.com/opencv/opencv/blob/master/modules/features2d/src/blobdetector.cpp
+    // https://github.com/opencv/opencv/blob/master/modules/features/src/blobdetector.cpp
 
     // 0 <= minArea <= maxArea
     blob_params.filterByArea =
