@@ -54,7 +54,7 @@ jobs:
         run: |
           git clone --depth 1 --branch v${{ env.LIBGIT2_VERSION }} https://github.com/libgit2/libgit2.git libgit2-src
           cmake -S libgit2-src -B libgit2-build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DBUILD_CLI=OFF -DBUILD_EXAMPLES=OFF
-          cmake --build libgit2-build --parallel
+          cmake --build libgit2-build --parallel "$(nproc)"
           cmake --install libgit2-build --prefix libgit2
 
       - name: Cache OpenCV
@@ -69,7 +69,7 @@ jobs:
         run: |
           git clone --depth 1 --branch ${{ env.OPENCV_VERSION }} https://github.com/opencv/opencv.git opencv-src
           cmake -S opencv-src -B opencv-build -DCMAKE_BUILD_TYPE=Release -DBUILD_LIST=core,imgproc,imgcodecs,highgui,features,flann -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF
-          cmake --build opencv-build --parallel
+          cmake --build opencv-build --parallel "$(nproc)"
           cmake --install opencv-build --prefix opencv
 
       - name: Configure CMake
