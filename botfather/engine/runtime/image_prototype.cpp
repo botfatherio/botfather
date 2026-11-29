@@ -220,11 +220,11 @@ QScriptValue ImagePrototype::findMaskedMatches(const QImage& tpl,
                                                double threshold,
                                                int max_matches) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
-    MB_NOT_NULL(tpl, "tpl");
-    MB_NOT_NULL(mask, "mask");
-    MB_SMALLER(tpl, image, "tpl", "image");
-    MB_SAME_SIZE(tpl, mask, "tpl", "mask");
+    MUST_BE_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(tpl, "tpl");
+    MUST_BE_NOT_NULL(mask, "mask");
+    MUST_BE_SMALLER(tpl, image, "tpl", "image");
+    MUST_BE_SAME_SIZE(tpl, mask, "tpl", "mask");
 
     cv::Mat ref_mat = Vision::qimageToBGRMat(withoutAlphaChannel(image));
     cv::Mat tpl_mat = Vision::qimageToBGRMat(withoutAlphaChannel(tpl));
@@ -244,11 +244,11 @@ QScriptValue ImagePrototype::findMaskedMatch(const QImage& tpl,
                                              const QImage& mask,
                                              double threshold) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
-    MB_NOT_NULL(tpl, "tpl");
-    MB_NOT_NULL(mask, "mask");
-    MB_SMALLER(tpl, image, "tpl", "image");
-    MB_SAME_SIZE(tpl, mask, "tpl", "mask");
+    MUST_BE_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(tpl, "tpl");
+    MUST_BE_NOT_NULL(mask, "mask");
+    MUST_BE_SMALLER(tpl, image, "tpl", "image");
+    MUST_BE_SAME_SIZE(tpl, mask, "tpl", "mask");
 
     cv::Mat image_mat = Vision::qimageToBGRMat(withoutAlphaChannel(image));
     cv::Mat tpl_mat = Vision::qimageToBGRMat(withoutAlphaChannel(tpl));
@@ -267,9 +267,9 @@ QScriptValue ImagePrototype::findMaskedMatch(const QImage& tpl,
 QScriptValue ImagePrototype::findMatches(const QImage& tpl, double threshold,
                                          int max_matches) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
-    MB_NOT_NULL(tpl, "tpl");
-    MB_SMALLER(tpl, image, "tpl", "image");
+    MUST_BE_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(tpl, "tpl");
+    MUST_BE_SMALLER(tpl, image, "tpl", "image");
 
     cv::Mat image_mat = Vision::qimageToBGRMat(withoutAlphaChannel(image));
     cv::Mat tpl_mat = Vision::qimageToBGRMat(withoutAlphaChannel(tpl));
@@ -288,9 +288,9 @@ QScriptValue ImagePrototype::findMatches(const QImage& tpl, double threshold,
 QScriptValue ImagePrototype::findMatch(const QImage& tpl,
                                        double threshold) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
-    MB_NOT_NULL(tpl, "tpl");
-    MB_SMALLER(tpl, image, "tpl", "image");
+    MUST_BE_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(tpl, "tpl");
+    MUST_BE_SMALLER(tpl, image, "tpl", "image");
 
     cv::Mat image_mat = Vision::qimageToBGRMat(withoutAlphaChannel(image));
     cv::Mat tpl_mat = Vision::qimageToBGRMat(withoutAlphaChannel(tpl));
@@ -309,7 +309,7 @@ QScriptValue ImagePrototype::findBlobs(const BlobTpl& blob_tpl,
                                        int min_distance,
                                        int min_repeatability) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(image, "image");
 
     BlobTpl tpl = blob_tpl;
 
@@ -327,8 +327,8 @@ QScriptValue ImagePrototype::markMatches(const QScriptValue& matches,
                                          const QColor& color,
                                          int thickness) const {
     QImage image = THIS_IMAGE();
-    MB_ARRAY(matches, "matches");
-    MB_NOT_NULL(image, "image");
+    MUST_BE_ARRAY(matches, "matches");
+    MUST_BE_NOT_NULL(image, "image");
 
     QVector<Match> native_matches;
     qScriptValueToSequence(matches, native_matches);
@@ -343,7 +343,7 @@ QScriptValue ImagePrototype::markMatches(const QScriptValue& matches,
 QScriptValue ImagePrototype::markMatch(const Match& match, const QColor& color,
                                        int thickness) const {
     QImage image = THIS_IMAGE();
-    MB_NOT_NULL(image, "image");
+    MUST_BE_NOT_NULL(image, "image");
 
     QImage result = Vision::markMatches(image, {match}, color, thickness);
     engine()->reportAdditionalMemoryCost(ImageSizeInBytes(result));

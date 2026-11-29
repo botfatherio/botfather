@@ -73,7 +73,7 @@ class AbstractPrototype : public QObject, public QScriptable {
 #define RANGE_ERROR(CONTEXT, TEXT) \
     CONTEXT->throwError(QScriptContext::RangeError, QString(TEXT));
 
-#define MB_ARRAY(object, object_name)                                      \
+#define MUST_BE_ARRAY(object, object_name)                                 \
     {                                                                      \
         if (!object.isArray()) {                                           \
             QString message =                                              \
@@ -83,7 +83,7 @@ class AbstractPrototype : public QObject, public QScriptable {
         }                                                                  \
     }
 
-#define MB_NOT_NULL(object, object_name)                                   \
+#define MUST_BE_NOT_NULL(object, object_name)                              \
     {                                                                      \
         if (object.isNull()) {                                             \
             QString message =                                              \
@@ -93,7 +93,7 @@ class AbstractPrototype : public QObject, public QScriptable {
         }                                                                  \
     }
 
-#define MB_SMALLER(image1, image2, image1_name, image2_name)         \
+#define MUST_BE_SMALLER(image1, image2, image1_name, image2_name)    \
     {                                                                \
         if (image1.height() >= image2.height() ||                    \
             image1.width() >= image2.width()) {                      \
@@ -105,7 +105,7 @@ class AbstractPrototype : public QObject, public QScriptable {
         }                                                            \
     }
 
-#define MB_SAME_SIZE(image1, image2, image1_name, image2_name)              \
+#define MUST_BE_SAME_SIZE(image1, image2, image1_name, image2_name)         \
     {                                                                       \
         if (image1.height() != image2.height() ||                           \
             image1.width() != image2.width()) {                             \
@@ -117,7 +117,7 @@ class AbstractPrototype : public QObject, public QScriptable {
         }                                                                   \
     }
 
-#define MB_FOUND(match, match_name)                                           \
+#define MUST_BE_FOUND(match, match_name)                                      \
     {                                                                         \
         if (!match.isValid()) {                                               \
             QString message =                                                 \
