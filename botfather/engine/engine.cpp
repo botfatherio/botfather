@@ -7,8 +7,9 @@
 #include <QScriptEngine>
 #include <QTime>
 
+#include "engine/android/android_device.hpp"
 #include "runtime/algorithm_api.hpp"
-#include "runtime/android_api.hpp"
+#include "runtime/android_prototype.hpp"
 #include "runtime/blob_tpl_prototype.hpp"
 #include "runtime/browser_prototype.hpp"
 #include "runtime/color_prototype.hpp"
@@ -76,7 +77,6 @@ void Engine::runScript() {
     qsrand(static_cast<uint>(QTime::currentTime().msec()));
 #endif
 
-    REGISTER_API(script_engine, this, AndroidAPI, "Android");
     REGISTER_API(script_engine, this, DesktopAPI, "Desktop");
     REGISTER_API(script_engine, this, HelperAPI, "Helper");
     REGISTER_API(script_engine, this, VisionAPI, "Vision");
@@ -105,6 +105,8 @@ void Engine::runScript() {
     REGISTER_PROTO(script_engine, UrlPrototype, QUrl, "Url");
     REGISTER_PROTO(script_engine, UrlPrototype, QUrl *, "Url");
     REGISTER_PROTO(script_engine, BrowserPrototype, Browser *, "Browser");
+    REGISTER_PROTO(script_engine, AndroidPrototype, AndroidDevice, "Android");
+    REGISTER_PROTO(script_engine, AndroidPrototype, AndroidDevice*, "Android");
 
     // Try to open the submitted script file.
     QFile script_file(script_path);

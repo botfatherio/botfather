@@ -16,7 +16,6 @@ MainWindow::MainWindow(QWidget *parent)
     m_tray_icon = new QSystemTrayIcon(windowIcon(), this);
     m_bot_list_model = new BotListModel(this);
     m_script_manager_dialog = new ScriptManagerDialog(this);
-    m_android_dialog = new AndroidDialog(this);
     m_preferences_dialog = new PreferencesDialog(this);
     m_maintenance_tool = new MaintenanceTool(this);
 
@@ -60,8 +59,6 @@ MainWindow::MainWindow(QWidget *parent)
             &QItemSelectionModel::currentRowChanged, this,
             &MainWindow::handleRowChange);
 
-    connect(ui->open_android_action, &QAction::triggered, m_android_dialog,
-            &AndroidDialog::show);
     connect(ui->preferences_action, &QAction::triggered, m_preferences_dialog,
             &PreferencesDialog::exec);
     connect(ui->donate_action, &QAction::triggered, this,

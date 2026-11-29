@@ -5,7 +5,6 @@
 namespace android {
 namespace options {
 static const QString ADB_BINARY = "android/adb_binary";
-static const QString SERIAL_NUMBER = "android/serial_number";
 static const QString USE_BUNDLED_ADB = "android/use_bundled_adb";
 static const QString USE_CUSTOM_ADB = "android/use_custom_adb";
 }  // namespace options

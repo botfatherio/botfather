@@ -1,16 +1,11 @@
 #include "android_dialog.hpp"
 
-#include <QDebug>
-#include <QDir>
 #include <QMessageBox>
 #include <QPushButton>
-#include <QRadioButton>
-#include <QSettings>
-#include <QStandardPaths>
 #include <QTableWidgetItem>
+#include <QTimer>
 
 #include "../../engine/android/adb_wrapper.hpp"
-#include "../../engine/android/android_settings.hpp"
 #include "ui_android_dialog.h"
 
 AndroidDialog::AndroidDialog(QWidget *parent)
@@ -23,32 +18,52 @@ AndroidDialog::AndroidDialog(QWidget *parent)
 
     connect(refresh_button, SIGNAL(clicked()), this,
             SLOT(refreshListOfDevicesAttached()));
-    connect(ui->button_box, SIGNAL(accepted()), this, SLOT(save()));
-    connect(ui->button_box, SIGNAL(accepted()), this, SLOT(close()));
-    connect(ui->button_box, SIGNAL(rejected()), this, SLOT(close()));
+    connect(ui->button_box, &QDialogButtonBox::accepted, this,
+            &QDialog::accept);
+    connect(ui->button_box, &QDialogButtonBox::rejected, this,
+            &QDialog::reject);
+    connect(ui->attached_devices, &QTableWidget::cellDoubleClicked, this,
+            &QDialog::accept);
 }
 
 AndroidDialog::~AndroidDialog() { delete ui; }
+
+QString AndroidDialog::selectedSerialNumber() const {
+    QList<QTableWidgetItem*> selected = ui->attached_devices->selectedItems();
+    if (selected.isEmpty()) {
+        return QString();
+    }
+    QTableWidgetItem* item = ui->attached_devices->item(selected[0]->row(), 0);
+    return item ? item->text() : QString();
+}
+
+void AndroidDialog::setSelectedSerialNumber(const QString& serial_number) {
+    m_preselected_serial_number = serial_number;
+    selectRowBySerialNumber(serial_number);
+}
+
+void AndroidDialog::showEvent(QShowEvent* event) {
+    QDialog::showEvent(event);
+    QTimer::singleShot(0, this, &AndroidDialog::refreshListOfDevicesAttached);
+}
+
+void AndroidDialog::selectRowBySerialNumber(const QString& serial_number) {
+    ui->attached_devices->clearSelection();
+    const auto items =
+        ui->attached_devices->findItems(serial_number, Qt::MatchExactly);
+    for (QTableWidgetItem* item : items) {
+        if (item->column() == 0) {
+            ui->attached_devices->selectRow(item->row());
+            return;
+        }
+    }
+}
 
 void AndroidDialog::refreshListOfDevicesAttached() {
     ui->attached_devices->clearContents();
     ui->attached_devices->setRowCount(0);
 
-    QStringList search_paths;
-    search_paths << QApplication::applicationDirPath()
-                 << QDir(QApplication::applicationDirPath()).filePath("adb");
-
-    QString adb_binary =
-        QStandardPaths::findExecutable("adb", search_paths);  // default
-    QSettings settings;
-
-    if (settings
-            .value(android::options::USE_CUSTOM_ADB,
-                   android::fallback::USE_CUSTOM_ADB)
-            .toBool()) {
-        adb_binary = settings.value(android::options::ADB_BINARY).toString();
-    }
-
+    QString adb_binary = AdbWrapper::preferredAdbBinary();
     AdbWrapper adb(this, adb_binary);
     adb.startAdbServer();
 
@@ -95,13 +110,6 @@ void AndroidDialog::refreshListOfDevicesAttached() {
         ui->attached_devices->setItem(ui->attached_devices->rowCount() - 1, 2,
                                       model_item);
     }
-}
 
-void AndroidDialog::save() {
-    int row = ui->attached_devices->currentRow();
-    QTableWidgetItem *item = ui->attached_devices->item(row, 0);
-    QString serial_number = item ? item->text() : "";
-
-    QSettings settings;
-    settings.setValue(android::options::SERIAL_NUMBER, serial_number);
+    selectRowBySerialNumber(m_preselected_serial_number);
 }

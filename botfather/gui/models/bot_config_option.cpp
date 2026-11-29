@@ -48,6 +48,9 @@ BotConfigOption::Type BotConfigOption::type() const {
     if (type_string == "choice") {
         return Type::Choice;
     }
+    if (type_string == "android") {
+        return Type::Android;
+    }
     return Type::Unknown;
 }
 

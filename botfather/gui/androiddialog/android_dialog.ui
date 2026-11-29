@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ui version="4.0">
  <class>AndroidDialog</class>
  <widget class="QDialog" name="AndroidDialog">
@@ -21,7 +21,7 @@
    <item>
     <widget class="QLabel" name="label">
      <property name="text">
-      <string>List of devices attached (select which one to bot)</string>
+      <string>Attached devices (select the one to use)</string>
      </property>
     </widget>
    </item>
@@ -87,7 +87,7 @@
   </layout>
  </widget>
  <resources>
-  <include location="../../res/botfather.qrc"/>
+  <include location="../../res/botfather.qrc" />
  </resources>
- <connections/>
+ <connections />
 </ui>

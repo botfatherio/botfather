@@ -18,7 +18,16 @@ class BotConfigOption : public BotManifestNode {
    public:
     using BotManifestNode::BotManifestNode;
 
-    enum Type { String, Password, Boolean, Number, Integer, Choice, Unknown };
+    enum Type {
+        String,
+        Password,
+        Boolean,
+        Number,
+        Integer,
+        Choice,
+        Android,
+        Unknown
+    };
 
     QVariant value() const;
     void setValue(const QVariant &new_value);

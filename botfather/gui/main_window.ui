@@ -216,7 +216,6 @@
    <addaction name="del_bot_action"/>
    <addaction name="run_bot_action"/>
    <addaction name="stop_bot_action"/>
-   <addaction name="open_android_action"/>
   </widget>
   <action name="add_bot_action">
    <property name="icon">
@@ -285,18 +284,6 @@
    </property>
    <property name="shortcut">
     <string>Ctrl+K</string>
-   </property>
-  </action>
-  <action name="open_android_action">
-   <property name="icon">
-    <iconset resource="../res/botfather.qrc">
-     <normaloff>:/icons/icons/icons8-android-32.png</normaloff>:/icons/icons/icons8-android-32.png</iconset>
-   </property>
-   <property name="text">
-    <string>Android</string>
-   </property>
-   <property name="toolTip">
-    <string>Open the Android configuration window</string>
    </property>
   </action>
   <action name="preferences_action">

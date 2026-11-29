@@ -15,6 +15,8 @@ class AdbWrapper : public QObject {
     explicit AdbWrapper(QObject *parent = nullptr,
                         const QString &adb_binary = QString());
 
+    static QString preferredAdbBinary();
+
    public slots:
     bool startAdbServer();
 

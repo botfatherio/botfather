@@ -35,6 +35,8 @@ class BotConfigWidget : public QWidget {
                               QFormLayout *form_layout);
     void renderChoiceOption(BotConfigOption *option_p,
                             QFormLayout *form_layout);
+    void renderAndroidOption(BotConfigOption* option_p,
+                             QFormLayout* form_layout);
 
    private:
     Ui::BotConfigWidget *ui;
