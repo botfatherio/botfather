@@ -25,7 +25,6 @@
 #include "runtime/stats_api.hpp"
 #include "runtime/timer_prototype.hpp"
 #include "runtime/url_prototype.hpp"
-#include "runtime/vision_api.hpp"
 
 Engine::Engine(const QString& id, const QString& script_path,
                const QString& config_ini_path)
@@ -79,7 +78,6 @@ void Engine::runScript() {
 
     REGISTER_API(script_engine, this, DesktopAPI, "Desktop");
     REGISTER_API(script_engine, this, HelperAPI, "Helper");
-    REGISTER_API(script_engine, this, VisionAPI, "Vision");
     REGISTER_API(script_engine, this, AlgorithmAPI, "Algorithm");
     REGISTER_API(script_engine, this, ConfigAPI, "Config");
     REGISTER_API(script_engine, this, StatsAPI, "Stats");

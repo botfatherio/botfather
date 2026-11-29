@@ -86,8 +86,6 @@ set(BOTFATHER_SRCS
     engine/runtime/timer_prototype.hpp
     engine/runtime/url_prototype.cpp
     engine/runtime/url_prototype.hpp
-    engine/runtime/vision_api.cpp
-    engine/runtime/vision_api.hpp
     engine/vision/blob_tpl.cpp
     engine/vision/blob_tpl.hpp
     engine/vision/match.cpp

@@ -4,6 +4,8 @@
 
 #include <QImage>
 
+#include "../vision/blob_tpl.hpp"
+#include "../vision/match.hpp"
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QImage)
@@ -101,6 +103,33 @@ class ImagePrototype : public AbstractPrototype {
     // Calculates the percentage of pixels being the same color and on the same
     // position on both images. Both images must have the same size.
     Q_INVOKABLE double pixelEquality(const QImage& other_image) const;
+
+    // Note: Remember most OpenCV matching methods can only handle images
+    // without alpha channel.
+
+    Q_INVOKABLE QScriptValue findMaskedMatches(const QImage& tpl,
+                                               const QImage& mask,
+                                               double threshold = 0.8,
+                                               int max_matches = -1) const;
+    Q_INVOKABLE QScriptValue findMaskedMatch(const QImage& tpl,
+                                             const QImage& mask,
+                                             double threshold = 0.8) const;
+
+    Q_INVOKABLE QScriptValue findMatches(const QImage& tpl,
+                                         double threshold = 0.8,
+                                         int max_matches = -1) const;
+    Q_INVOKABLE QScriptValue findMatch(const QImage& tpl,
+                                       double threshold = 0.8) const;
+
+    Q_INVOKABLE QScriptValue findBlobs(const BlobTpl& blob_tpl,
+                                       int min_distance = 10,
+                                       int min_repeatability = 2) const;
+
+    Q_INVOKABLE QScriptValue markMatches(const QScriptValue& matches,
+                                         const QColor& color,
+                                         int thickness = 2) const;
+    Q_INVOKABLE QScriptValue markMatch(const Match& match, const QColor& color,
+                                       int thickness = 2) const;
 
     Q_INVOKABLE QString toString() const;
 };
