@@ -16,9 +16,8 @@ Furthermore scripts can be turned into crossplatform binaries using the Botfathe
     3. `export CEF_ROOT=$(pwd)/cef_binary_3.3578.1861.g1992780_linux64`
 6. Clone the repository and enter the directory
 7. Build the project
-    1. `mkdir build && cd build`
-    2. `cmake -DCMAKE_BUILD_TYPE=Release ..`
-    3. `make`
+    1. `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`
+    2. `cmake --build build --parallel`
 
 ## Building the nightly Flatpak
 
