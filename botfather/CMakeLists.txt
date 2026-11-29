@@ -241,8 +241,6 @@ set(QTLIBS Qt5::Core Qt5::Widgets Qt5::Script Qt5::Gui Qt5::Multimedia Qt5::Netw
 
 if(OS_LINUX)
     find_package(X11 REQUIRED)
-    find_package(Qt5X11Extras REQUIRED)
-	set(QTLIBS ${QTLIBS} Qt5::X11Extras)
 
     # Main executable target.
     add_executable(${PROJECT_NAME} ${BOTFATHER_SRCS})
