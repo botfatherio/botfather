@@ -10,12 +10,12 @@ static QSettings::Format m_format = QSettings::InvalidFormat;
 
 QSettings::Format QSettingsJsonFormat::format() { return m_format; }
 
-void QSettingsJsonFormat::setFormat(const QSettings::Format &format) {
+void QSettingsJsonFormat::setFormat(const QSettings::Format& format) {
     m_format = format;
 }
 
-bool QSettingsJsonFormat::readFunc(QIODevice &device,
-                                   QSettings::SettingsMap &map) {
+bool QSettingsJsonFormat::readFunc(QIODevice& device,
+                                   QSettings::SettingsMap& map) {
     QString json_text = device.readAll();
     // Don't close the device, causes crash.
 
@@ -28,8 +28,8 @@ bool QSettingsJsonFormat::readFunc(QIODevice &device,
     return parse_error.error == QJsonParseError::NoError;
 }
 
-bool QSettingsJsonFormat::writeFunc(QIODevice &device,
-                                    const QSettings::SettingsMap &map) {
+bool QSettingsJsonFormat::writeFunc(QIODevice& device,
+                                    const QSettings::SettingsMap& map) {
     QJsonObject json_object = QJsonObject::fromVariantMap(map);
     QJsonDocument json_document(json_object);
     QByteArray json_text = json_document.toJson();

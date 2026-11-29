@@ -6,9 +6,9 @@
 
 #include "git_clone_operation.hpp"
 
-GitRecloneOperation::GitRecloneOperation(const QString &remote_url,
-                                         const QString &local_path,
-                                         const QString &branch)
+GitRecloneOperation::GitRecloneOperation(const QString& remote_url,
+                                         const QString& local_path,
+                                         const QString& branch)
     : AbstractGitOperation(),
       m_remote_url(remote_url),
       m_local_path(local_path),
@@ -17,7 +17,7 @@ GitRecloneOperation::GitRecloneOperation(const QString &remote_url,
 }
 
 void GitRecloneOperation::process() {
-    GitCloneOperation *clone_op =
+    GitCloneOperation* clone_op =
         new GitCloneOperation(m_remote_url, m_tmp_clone_dir.path(), m_branch);
 
     connect(clone_op, SIGNAL(failure()), this, SIGNAL(failure()));
@@ -40,7 +40,7 @@ void GitRecloneOperation::process() {
     clone_op->process();
 }
 
-static void moveDir(const QString &source_path, const QString &dest_path) {
+static void moveDir(const QString& source_path, const QString& dest_path) {
     QDir source_dir(source_path);
     Q_ASSERT(source_dir.exists());
 
@@ -76,7 +76,7 @@ void GitRecloneOperation::replaceRepo() {
     files_to_preserve << ".settings.ini"
                       << ".config.json";
 
-    for (const QString &file_name : files_to_preserve) {
+    for (const QString& file_name : files_to_preserve) {
         qDebug() << "Trying to preserve" << file_name;
         QFile::copy(repo_dir.filePath(file_name),
                     m_tmp_clone_dir.filePath(file_name));

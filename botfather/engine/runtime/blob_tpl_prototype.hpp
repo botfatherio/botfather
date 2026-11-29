@@ -23,8 +23,8 @@ class BlobTplPrototype : public AbstractPrototype {
     Q_PROPERTY(int threshold_step READ getThresholdStep WRITE setThresholdStep)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // 0 <= min <= max

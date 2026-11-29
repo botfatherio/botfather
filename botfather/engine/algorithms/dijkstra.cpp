@@ -2,18 +2,18 @@
 
 #include <QDebug>
 
-Dijkstra::Dijkstra(const QMap<QString, QMap<QString, int>> &data)
+Dijkstra::Dijkstra(const QMap<QString, QMap<QString, int>>& data)
     : graph(data) {}
 
-void Dijkstra::addNode(const QString &node_name,
-                       const QMap<QString, int> &edges) {
+void Dijkstra::addNode(const QString& node_name,
+                       const QMap<QString, int>& edges) {
     graph[node_name] = edges;
 }
 
-void Dijkstra::removeNode(const QString &node_name) { graph.remove(node_name); }
+void Dijkstra::removeNode(const QString& node_name) { graph.remove(node_name); }
 
-QStringList Dijkstra::findShortestPath(const QString &start,
-                                       const QString &destination) {
+QStringList Dijkstra::findShortestPath(const QString& start,
+                                       const QString& destination) {
     prepareSearchStartingFrom(start);
     while (!unvisited_nodes.isEmpty()) {
         // Take (visit) the unvisited node which is closest to the start node
@@ -39,7 +39,7 @@ QStringList Dijkstra::findShortestPath(const QString &start,
         }
 
         QMap<QString, int> closest_nodes_edges = graph[closest_node];
-        for (const QString &neighbor_node_name : closest_nodes_edges.keys()) {
+        for (const QString& neighbor_node_name : closest_nodes_edges.keys()) {
             // Update each neighbor-nodes distance to the start node when having
             // the currently closest node to the start node in it's path.
             int distance_to_neighbor =
@@ -51,12 +51,12 @@ QStringList Dijkstra::findShortestPath(const QString &start,
     return QStringList();
 }
 
-void Dijkstra::prepareSearchStartingFrom(const QString &start_node) {
+void Dijkstra::prepareSearchStartingFrom(const QString& start_node) {
     unvisited_nodes.clear();
     distances_to_startnode.clear();
     previous_nodes.clear();
 
-    for (const QString &key : graph.keys()) {
+    for (const QString& key : graph.keys()) {
         // Consider all nodes (except the start node itself) super far away from
         // the start node.
         distances_to_startnode[key] =
@@ -71,11 +71,11 @@ void Dijkstra::prepareSearchStartingFrom(const QString &start_node) {
     sortNodeListByDistance(unvisited_nodes);
 }
 
-void Dijkstra::sortNodeListByDistance(QList<QString> &node_list) {
+void Dijkstra::sortNodeListByDistance(QList<QString>& node_list) {
     // Each nodes distance to the start node is looked up in the
     // distances_to_startnode hasmap.
     std::sort(node_list.begin(), node_list.end(),
-              [&](const QString &node_name_1, const QString &node_name_2) {
+              [&](const QString& node_name_1, const QString& node_name_2) {
                   return distances_to_startnode[node_name_1] <
                          distances_to_startnode[node_name_2];
               });

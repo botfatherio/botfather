@@ -14,8 +14,8 @@
 #include <Windows.h>
 #endif
 
-BrowserManager *BrowserManager::instance() {
-    static BrowserManager *singleton_instance = new BrowserManager;
+BrowserManager* BrowserManager::instance() {
+    static BrowserManager* singleton_instance = new BrowserManager;
     return singleton_instance;
 }
 
@@ -24,11 +24,11 @@ BrowserManager::BrowserManager() {
     m_model = new BrowserListModel(QCoreApplication::instance());
 }
 
-BrowserListModel *BrowserManager::model() const { return m_model; }
+BrowserListModel* BrowserManager::model() const { return m_model; }
 
-bool BrowserManager::init(int argc, char **argv) {
+bool BrowserManager::init(int argc, char** argv) {
     // We don't use the sandbox thus there is no info.
-    void *sandbox_info = nullptr;
+    void* sandbox_info = nullptr;
 
     // Pass command-line arguments
 #if defined(_WIN32) || defined(_WIN64)
@@ -45,7 +45,7 @@ bool BrowserManager::init(int argc, char **argv) {
                          sandbox_info);
 }
 
-void BrowserManager::bind(QCoreApplication *app) {
+void BrowserManager::bind(QCoreApplication* app) {
     BrowserUtil::runAfterQtEventLoopStarted([app, this]() {
         CEF_REQUIRE_UI_THREAD();
         Q_ASSERT(m_cef_message_loop_timer == nullptr);
@@ -127,9 +127,9 @@ CefSettings BrowserManager::cefSettings() const {
     return cef_settings;
 }
 
-Browser *BrowserManager::createBrowser(const QString &group_name,
-                                       const QString &browser_id,
-                                       const QSize &size) {
+Browser* BrowserManager::createBrowser(const QString& group_name,
+                                       const QString& browser_id,
+                                       const QSize& size) {
     QModelIndexList matches = m_model->match(
         m_model->index(0, 0), m_model->BROWSER_UID_ROLE,
         m_model->createUID(group_name, browser_id), 1, Qt::MatchExactly);
@@ -137,7 +137,7 @@ Browser *BrowserManager::createBrowser(const QString &group_name,
     if (!matches.isEmpty()) {
         QVariant variant =
             m_model->data(matches.first(), m_model->BROWSER_PTR_ROLE);
-        Browser *browser = qvariant_cast<Browser *>(variant);
+        Browser* browser = qvariant_cast<Browser*>(variant);
         Q_ASSERT(browser);
 
         qDebug() << "Returning existing browser" << browser->group()
@@ -146,13 +146,13 @@ Browser *BrowserManager::createBrowser(const QString &group_name,
     }
 
     CefRefPtr<CefBrowser> cef_browser = BrowserCreator::createBrowserSync(size);
-    Browser *browser = new Browser(group_name, browser_id, cef_browser);
+    Browser* browser = new Browser(group_name, browser_id, cef_browser);
 
     m_model->addBrowser(browser);
     return browser;
 }
 
-void BrowserManager::deleteBrowser(Browser *browser) {
+void BrowserManager::deleteBrowser(Browser* browser) {
     m_model->removeBrowser(browser);
     CefRefPtr<CefBrowser> cef_browser = browser->cefBrowser();
     delete browser;  // Release the Browsers CefRefPtr to the CefBrowser.
@@ -160,7 +160,7 @@ void BrowserManager::deleteBrowser(Browser *browser) {
 }
 
 void BrowserManager::deleteBrowsers() {
-    for (Browser *browser : m_model->browsers()) {
+    for (Browser* browser : m_model->browsers()) {
         deleteBrowser(browser);
     }
 }
@@ -178,8 +178,8 @@ void BrowserManager::closeCefBrowser(CefRefPtr<CefBrowser> browser) {
     CEF_REQUIRE_UI_THREAD();
 
     CefRefPtr<CefClient> cef_client = browser->GetHost()->GetClient();
-    BrowserClient *browser_client =
-        static_cast<BrowserClient *>(cef_client.get());
+    BrowserClient* browser_client =
+        static_cast<BrowserClient*>(cef_client.get());
 
     browser_client->setAllowedToClose(true);
     browser->GetHost()->CloseBrowser(true);

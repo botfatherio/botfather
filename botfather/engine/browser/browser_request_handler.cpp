@@ -5,19 +5,19 @@
 
 #include "browser_client.hpp"
 
-BrowserRequestHandler::BrowserRequestHandler(BrowserClient *parent)
+BrowserRequestHandler::BrowserRequestHandler(BrowserClient* parent)
     : m_parent(parent) {}
 
-void BrowserRequestHandler::blockResource(const QString &resource_pattern) {
+void BrowserRequestHandler::blockResource(const QString& resource_pattern) {
     m_modified_resources.append({resource_pattern, ""});
 }
 
-void BrowserRequestHandler::replaceResource(const QString &resource_pattern,
-                                            const QString &replacement_url) {
+void BrowserRequestHandler::replaceResource(const QString& resource_pattern,
+                                            const QString& replacement_url) {
     m_modified_resources.append({resource_pattern, replacement_url});
 }
 
-void BrowserRequestHandler::unmodifyResource(const QString &resource_pattern) {
+void BrowserRequestHandler::unmodifyResource(const QString& resource_pattern) {
     for (int i = 0; i < m_modified_resources.length(); i++) {
         QString pattern = m_modified_resources[i].first;
         if (pattern == resource_pattern) {
@@ -31,7 +31,7 @@ void BrowserRequestHandler::unmodifyResources() {
     m_modified_resources.clear();
 }
 
-void BrowserRequestHandler::setUserAgent(const QString &user_agent) {
+void BrowserRequestHandler::setUserAgent(const QString& user_agent) {
     m_user_agent_override = user_agent;
 }
 
@@ -78,7 +78,7 @@ CefRequestHandler::ReturnValue BrowserRequestHandler::OnBeforeResourceLoad(
 }
 
 void BrowserRequestHandler::OnPluginCrashed(CefRefPtr<CefBrowser> browser,
-                                            const CefString &plugin_path) {
+                                            const CefString& plugin_path) {
     qDebug() << "Plugin Crashed:"
              << QString::fromStdString(std::string(plugin_path));
     emit m_parent->pluginCrashedSignal();

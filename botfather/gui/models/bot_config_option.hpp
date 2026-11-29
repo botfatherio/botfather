@@ -30,7 +30,7 @@ class BotConfigOption : public BotManifestNode {
     };
 
     QVariant value() const;
-    void setValue(const QVariant &new_value);
+    void setValue(const QVariant& new_value);
 
     // Returns true when there is a value stored for this setting.
     bool isStored() const;

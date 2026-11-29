@@ -38,11 +38,11 @@ void BrowserLifeSpanHandler::OnBeforeClose(CefRefPtr<CefBrowser> browser) {
 
 bool BrowserLifeSpanHandler::OnBeforePopup(
     CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-    const CefString &target_url, const CefString &target_frame_name,
+    const CefString& target_url, const CefString& target_frame_name,
     CefLifeSpanHandler::WindowOpenDisposition target_disposition,
-    bool user_gesture, const CefPopupFeatures &popup_features,
-    CefWindowInfo &window_info, CefRefPtr<CefClient> &client,
-    CefBrowserSettings &settings, bool *no_javascript_access) {
+    bool user_gesture, const CefPopupFeatures& popup_features,
+    CefWindowInfo& window_info, CefRefPtr<CefClient>& client,
+    CefBrowserSettings& settings, bool* no_javascript_access) {
     // Prevent all popups from opening.
     return true;
 }

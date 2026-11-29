@@ -7,7 +7,7 @@
 class MaintenanceTool : public QObject {
     Q_OBJECT
    public:
-    explicit MaintenanceTool(QObject *parent = nullptr);
+    explicit MaintenanceTool(QObject* parent = nullptr);
     static QString filePath();
     static bool exists();
 
@@ -23,7 +23,7 @@ class MaintenanceTool : public QObject {
     void updaterStarted();
 
    protected:
-    QProcess *getPreparedProcess();
+    QProcess* getPreparedProcess();
 };
 
 #endif  // MAINTENANCETOOL_H

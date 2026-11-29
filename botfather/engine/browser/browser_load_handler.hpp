@@ -8,7 +8,7 @@ class BrowserClient;
 class BrowserLoadHandler : public CefLoadHandler {
    public:
     // https://magpcss.org/ceforum/apidocs3/projects/(default)/CefLoadHandler.html
-    explicit BrowserLoadHandler(BrowserClient *parent);
+    explicit BrowserLoadHandler(BrowserClient* parent);
 
     // Called when the browser is done loading a frame.
     void OnLoadEnd(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
@@ -16,8 +16,8 @@ class BrowserLoadHandler : public CefLoadHandler {
 
     // Called when a navigation fails or is canceled.
     void OnLoadError(CefRefPtr<CefBrowser> browser, CefRefPtr<CefFrame> frame,
-                     ErrorCode error_code, const CefString &error_rext,
-                     const CefString &failed_url) override;
+                     ErrorCode error_code, const CefString& error_rext,
+                     const CefString& failed_url) override;
 
     // Called when the loading state has changed.
     void OnLoadingStateChange(CefRefPtr<CefBrowser> browser, bool is_loading,
@@ -29,7 +29,7 @@ class BrowserLoadHandler : public CefLoadHandler {
                      CefLoadHandler::TransitionType transition_type) override;
 
    private:
-    BrowserClient *m_parent;
+    BrowserClient* m_parent;
     IMPLEMENT_REFCOUNTING(BrowserLoadHandler)
 };
 

@@ -15,17 +15,17 @@
 #include "browser_settings.hpp"
 #include "cef_key_event_adapter.hpp"
 
-Browser::Browser(const QString &group, const QString &id,
+Browser::Browser(const QString& group, const QString& id,
                  CefRefPtr<CefBrowser> cef_browser)
     : m_group(group), m_name(id), m_cef_browser(cef_browser) {
     CefRefPtr<CefClient> cef_client = m_cef_browser->GetHost()->GetClient();
-    m_browser_client = static_cast<BrowserClient *>(cef_client.get());
+    m_browser_client = static_cast<BrowserClient*>(cef_client.get());
     Q_ASSERT(m_browser_client);
 }
 
 CefRefPtr<CefBrowser> Browser::cefBrowser() const { return m_cef_browser; }
 
-BrowserClient *Browser::client() const { return m_browser_client; }
+BrowserClient* Browser::client() const { return m_browser_client; }
 
 QString Browser::group() const { return m_group; }
 
@@ -39,7 +39,7 @@ QUrl Browser::url() const {
 
 QSize Browser::size() const { return m_browser_client->size(); }
 
-void Browser::resize(const QSize &size) {
+void Browser::resize(const QSize& size) {
     Q_ASSERT(size.width() >= MIN_WIDTH);
     Q_ASSERT(size.height() >= MIN_HEIGHT);
     m_browser_client->setSize(size);
@@ -67,32 +67,32 @@ bool Browser::canGoBack() const { return m_cef_browser->CanGoBack(); }
 
 bool Browser::canGoForward() const { return m_cef_browser->CanGoForward(); }
 
-void Browser::blockResource(const QString &resource) {
+void Browser::blockResource(const QString& resource) {
     m_browser_client->blockResource(resource);
 }
 
-void Browser::replaceResource(const QString &resource_pattern,
-                              const QString &replacement_url) {
+void Browser::replaceResource(const QString& resource_pattern,
+                              const QString& replacement_url) {
     m_browser_client->replaceResource(resource_pattern, replacement_url);
 }
 
-void Browser::unmodifyResource(const QString &resource_pattern) {
+void Browser::unmodifyResource(const QString& resource_pattern) {
     m_browser_client->unmodifyResource(resource_pattern);
 }
 
 void Browser::unmodifyResources() { m_browser_client->unmodifyResources(); }
 
-void Browser::setUserAgent(const QString &user_agent) {
+void Browser::setUserAgent(const QString& user_agent) {
     m_browser_client->setUserAgent(user_agent);
 }
 
 void Browser::resetUserAgent() { m_browser_client->resetUserAgent(); }
 
-void Browser::loadUrl(const QString &url) {
+void Browser::loadUrl(const QString& url) {
     m_cef_browser->GetMainFrame()->LoadURL(url.toStdString());
 }
 
-void Browser::beOnUrl(const QString &the_url) {
+void Browser::beOnUrl(const QString& the_url) {
     if (QUrl(the_url) != url()) {
         loadUrl(the_url);
     }
@@ -110,16 +110,16 @@ void Browser::goBack() { m_cef_browser->GoBack(); }
 
 void Browser::goForward() { m_cef_browser->GoForward(); }
 
-void Browser::executeJavascript(const QString &javascript_code) {
+void Browser::executeJavascript(const QString& javascript_code) {
     m_cef_browser->GetMainFrame()->ExecuteJavaScript(
         javascript_code.toStdString(), m_cef_browser->GetMainFrame()->GetURL(),
         0);
 }
 
 static void send_eval_javascript_message(CefRefPtr<CefBrowser> cef_browser,
-                                         const QString &script_name,
-                                         const QString &javascript_code,
-                                         const QString &result_id) {
+                                         const QString& script_name,
+                                         const QString& javascript_code,
+                                         const QString& result_id) {
     CefRefPtr<CefProcessMessage> msg =
         CefProcessMessage::Create("eval_javascript");
     CefRefPtr<CefListValue> args = msg->GetArgumentList();
@@ -129,10 +129,10 @@ static void send_eval_javascript_message(CefRefPtr<CefBrowser> cef_browser,
     cef_browser->SendProcessMessage(PID_RENDERER, msg);
 }
 
-bool Browser::evaluateJavascript(const QString &script_name,
-                                 const QString &javascript_code,
-                                 int timeout_in_ms, QCborValue &result,
-                                 QVariantMap &exception, bool &timed_out) {
+bool Browser::evaluateJavascript(const QString& script_name,
+                                 const QString& javascript_code,
+                                 int timeout_in_ms, QCborValue& result,
+                                 QVariantMap& exception, bool& timed_out) {
     bool success = false;
 
     // Generate a UUID to identify the result that belongs to this call to
@@ -152,8 +152,8 @@ bool Browser::evaluateJavascript(const QString &script_name,
     QSharedPointer<QMetaObject::Connection> conn(new QMetaObject::Connection);
 
     auto slot = [this, result_id, conn, &timer, &success, &result, &exception](
-                    const QString &id, const bool &s, const QCborValue &r,
-                    const QVariantMap &e) {
+                    const QString& id, const bool& s, const QCborValue& r,
+                    const QVariantMap& e) {
         // Ignore results which do not correspond to this call to
         // evaluateJavascript
         if (result_id != id) return;
@@ -206,12 +206,12 @@ static int convertToCefMouseButtonType(int qt_mouse_button) {
     }
 }
 
-void Browser::pressMouse(const QPoint &position, int qt_mouse_button) {
+void Browser::pressMouse(const QPoint& position, int qt_mouse_button) {
     holdMouse(position, qt_mouse_button);
     releaseMouse(position, qt_mouse_button);
 }
 
-void Browser::holdMouse(const QPoint &position, int qt_mouse_button) {
+void Browser::holdMouse(const QPoint& position, int qt_mouse_button) {
     int button_code = convertToCefMouseButtonType(qt_mouse_button);
     if (button_code == -1) return;
 
@@ -224,7 +224,7 @@ void Browser::holdMouse(const QPoint &position, int qt_mouse_button) {
         event, CefBrowserHost::MouseButtonType(button_code), false, 1);
 }
 
-void Browser::releaseMouse(const QPoint &position, int qt_mouse_button) {
+void Browser::releaseMouse(const QPoint& position, int qt_mouse_button) {
     int button_code = convertToCefMouseButtonType(qt_mouse_button);
     if (button_code == -1) return;
 
@@ -236,7 +236,7 @@ void Browser::releaseMouse(const QPoint &position, int qt_mouse_button) {
         event, CefBrowserHost::MouseButtonType(button_code), true, 1);
 }
 
-void Browser::moveMouse(const QPoint &position) {
+void Browser::moveMouse(const QPoint& position) {
     CefMouseEvent event;
     event.x = position.x();
     event.y = position.y();
@@ -244,20 +244,20 @@ void Browser::moveMouse(const QPoint &position) {
     m_cef_browser->GetHost()->SendMouseMoveEvent(event, mouse_leaves);
 }
 
-void Browser::scrollWheel(const QPoint &position, const QPoint &delta) {
+void Browser::scrollWheel(const QPoint& position, const QPoint& delta) {
     CefMouseEvent event;
     event.x = position.x();
     event.y = position.y();
     m_cef_browser->GetHost()->SendMouseWheelEvent(event, delta.x(), delta.y());
 }
 
-bool Browser::canPressKey(const QString &bf_keycode) const {
+bool Browser::canPressKey(const QString& bf_keycode) const {
     // CefKeyEvents can be easily created from single characters. Though they
     // might get interpreted wrong.
     return bf_keycode.length() == 1 || BF_KEYMAP.contains(bf_keycode);
 }
 
-bool Browser::canEnterText(const QString &text) const {
+bool Browser::canEnterText(const QString& text) const {
     for (int i = 0; i < text.length(); ++i) {
         if (!canPressKey(text.at(i))) {
             return false;
@@ -266,12 +266,12 @@ bool Browser::canEnterText(const QString &text) const {
     return true;
 }
 
-void Browser::pressKey(const QString &bf_keycode) {
+void Browser::pressKey(const QString& bf_keycode) {
     holdKey(bf_keycode);
     releaseKey(bf_keycode);
 }
 
-void Browser::holdKey(const QString &bf_keycode) {
+void Browser::holdKey(const QString& bf_keycode) {
     Qt::KeyboardModifier modifier =
         BFKeyMapper::mapBFKeycodeToQtKeyboardModifier(bf_keycode);
     if (!m_unreleased_keyboard_modifiers.testFlag(modifier)) {
@@ -283,7 +283,7 @@ void Browser::holdKey(const QString &bf_keycode) {
     holdKey(key_event);
 }
 
-void Browser::releaseKey(const QString &bf_keycode) {
+void Browser::releaseKey(const QString& bf_keycode) {
     Qt::KeyboardModifier modifier =
         BFKeyMapper::mapBFKeycodeToQtKeyboardModifier(bf_keycode);
     if (m_unreleased_keyboard_modifiers.testFlag(modifier)) {
@@ -295,7 +295,7 @@ void Browser::releaseKey(const QString &bf_keycode) {
     releaseKey(key_event);
 }
 
-void Browser::holdKey(const CefKeyEvent &event) {
+void Browser::holdKey(const CefKeyEvent& event) {
     // Analyzing the cefclient osr windows example generates the following
     // CefKeyEvents when a "(" is entered:
     //
@@ -338,19 +338,19 @@ void Browser::holdKey(const CefKeyEvent &event) {
     m_cef_browser->GetHost()->SendKeyEvent(event_copy);
 }
 
-void Browser::releaseKey(const CefKeyEvent &event) {
+void Browser::releaseKey(const CefKeyEvent& event) {
     CefKeyEvent event_copy(event);
     event_copy.type = KEYEVENT_KEYUP;
     m_cef_browser->GetHost()->SendKeyEvent(event_copy);
 }
 
-void Browser::enterText(const QString &text) {
+void Browser::enterText(const QString& text) {
     for (int i = 0; i < text.length(); ++i) {
         pressKey(text.at(i));
     }
 }
 
-void Browser::holdKey(const QKeyEvent *event) {
+void Browser::holdKey(const QKeyEvent* event) {
     if (event->matches(QKeySequence::Copy)) {
         m_cef_browser->GetFocusedFrame()->Copy();
     } else if (event->matches(QKeySequence::Cut)) {
@@ -369,7 +369,7 @@ void Browser::holdKey(const QKeyEvent *event) {
     }
 }
 
-void Browser::releaseKey(const QKeyEvent *event) {
+void Browser::releaseKey(const QKeyEvent* event) {
     CefKeyEventAdapter key_event(event);
     releaseKey(key_event);
 }

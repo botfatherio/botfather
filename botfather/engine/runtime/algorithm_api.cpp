@@ -6,8 +6,8 @@
 
 #include "../algorithms/dijkstra.hpp"
 
-QScriptValue AlgorithmAPI::dijkstra(const QScriptValue &graph_object,
-                                    const QString &start, const QString &dest) {
+QScriptValue AlgorithmAPI::dijkstra(const QScriptValue& graph_object,
+                                    const QString& start, const QString& dest) {
     // The script value must be an object. The objects properties are the names
     // of the graphs nodes. The properties/nodes values are the nodes edges.
     // Those must be objects aswell. The edges objects propertie names are the
@@ -64,7 +64,7 @@ QScriptValue AlgorithmAPI::dijkstra(const QScriptValue &graph_object,
         QString start_node_name = graph_it.key();
         QMap<QString, int> edges = graph_it.value();
 
-        for (const QString &dest_node_name : edges.keys()) {
+        for (const QString& dest_node_name : edges.keys()) {
             if (!node_names.contains(dest_node_name)) {
                 QString message =
                     QString(

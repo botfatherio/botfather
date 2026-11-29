@@ -8,7 +8,7 @@
 #include "../../engine/browser/browser_settings.hpp"
 #include "ui_browser_window.h"
 
-BrowserWindow::BrowserWindow(const QString &title, QWidget *parent)
+BrowserWindow::BrowserWindow(const QString& title, QWidget* parent)
     : QMainWindow(parent), m_ui(new Ui::BrowserWindow) {
     m_ui->setupUi(this);
     m_browser_widget = new BrowserWidget(this);
@@ -47,9 +47,9 @@ BrowserWindow::BrowserWindow(const QString &title, QWidget *parent)
 
 BrowserWindow::~BrowserWindow() { delete m_ui; }
 
-BrowserWidget *BrowserWindow::browserWidget() const { return m_browser_widget; }
+BrowserWidget* BrowserWindow::browserWidget() const { return m_browser_widget; }
 
-BrowserAddressBar *BrowserWindow::addressBar() const { return m_adressbar; }
+BrowserAddressBar* BrowserWindow::addressBar() const { return m_adressbar; }
 
 void BrowserWindow::show() {
     // Center the browser window. On windows 10 the top bar won't be visible
@@ -76,7 +76,7 @@ void BrowserWindow::updateNavigationButtons(bool is_loading, bool can_go_back,
     m_ui->actionStop->setVisible(is_loading);
 }
 
-bool BrowserWindow::event(QEvent *e) {
+bool BrowserWindow::event(QEvent* e) {
     switch (e->type()) {
         case QEvent::WindowActivate:
             emit windowActivated();

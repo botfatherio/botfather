@@ -9,10 +9,10 @@
 #endif
 
 #define THIS_RECT() qscriptvalue_cast<QRect>(thisObject())
-#define THIS_RECT_P() qscriptvalue_cast<QRect *>(thisObject())
+#define THIS_RECT_P() qscriptvalue_cast<QRect*>(thisObject())
 
-QScriptValue RectPrototype::constructor(QScriptContext *context,
-                                        QScriptEngine *engine) {
+QScriptValue RectPrototype::constructor(QScriptContext* context,
+                                        QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QRect());
     }
@@ -95,27 +95,27 @@ void RectPrototype::moveRight(int right) { THIS_RECT_P()->moveTop(right); }
 
 void RectPrototype::moveBottom(int bottom) { THIS_RECT_P()->moveTop(bottom); }
 
-QRect RectPrototype::marginsAdded(const QMargins &margins) const {
+QRect RectPrototype::marginsAdded(const QMargins& margins) const {
     return THIS_RECT().marginsAdded(margins);
 }
 
-QRect RectPrototype::marginsSubtracted(const QMargins &margins) const {
+QRect RectPrototype::marginsSubtracted(const QMargins& margins) const {
     return THIS_RECT().marginsRemoved(margins);
 }
 
-bool RectPrototype::contains(const QPoint &point, bool proper) const {
+bool RectPrototype::contains(const QPoint& point, bool proper) const {
     return THIS_RECT().contains(point, proper);
 }
 
-bool RectPrototype::contains(const QRect &other_rect, bool proper) const {
+bool RectPrototype::contains(const QRect& other_rect, bool proper) const {
     return THIS_RECT().contains(other_rect, proper);
 }
 
-bool RectPrototype::intersects(const QRect &other_rect) const {
+bool RectPrototype::intersects(const QRect& other_rect) const {
     return THIS_RECT().intersects(other_rect);
 }
 
-QRect RectPrototype::united(const QRect &other_rect) const {
+QRect RectPrototype::united(const QRect& other_rect) const {
     return THIS_RECT().united(other_rect);
 }
 

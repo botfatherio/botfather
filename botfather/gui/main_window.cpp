@@ -10,7 +10,7 @@
 #include "color_finder/color_finder.hpp"
 #include "ui_main_window.h"
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent), ui(new Ui::MainWindow) {
     ui->setupUi(this);
     m_tray_icon = new QSystemTrayIcon(windowIcon(), this);
@@ -81,7 +81,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Check for updates and notify about vailable ones
     if (QSettings().value("check_for_updates", true).toBool() &&
         !MaintenanceTool::filePath().isEmpty()) {
-        MaintenanceTool *mtool = new MaintenanceTool(this);
+        MaintenanceTool* mtool = new MaintenanceTool(this);
         connect(mtool, &MaintenanceTool::updatesAvailable, this,
                 &MainWindow::notifyAboutUpdate);
         QTimer::singleShot(7000, mtool, &MaintenanceTool::checkForUpdates);
@@ -107,8 +107,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow() { delete ui; }
 
-void MainWindow::handleRowChange(const QModelIndex &current,
-                                 const QModelIndex &) {
+void MainWindow::handleRowChange(const QModelIndex& current,
+                                 const QModelIndex&) {
     QString bot_path =
         m_bot_list_model->data(current, BotListModel::BOT_PATH_ROLE).toString();
     focusWidgetForBot(bot_path);
@@ -126,7 +126,7 @@ void MainWindow::syncButtonsWithBotState() {
         return;
     }
 
-    Bot *bot = qvariant_cast<Bot *>(
+    Bot* bot = qvariant_cast<Bot*>(
         m_bot_list_model->data(model_index, BotListModel::BOT_PTR_ROLE));
     Q_ASSERT(bot);
 
@@ -141,7 +141,7 @@ void MainWindow::deleteSelectedBot() {
     if (!model_index.isValid())
         return;  // There might not be a single bot listed
 
-    Bot *bot = qvariant_cast<Bot *>(
+    Bot* bot = qvariant_cast<Bot*>(
         m_bot_list_model->data(model_index, BotListModel::BOT_PTR_ROLE));
     Q_ASSERT(bot);
 
@@ -182,7 +182,7 @@ void MainWindow::startSelectedBot() {
     QString bot_path =
         m_bot_list_model->data(model_index, BotListModel::BOT_PATH_ROLE)
             .toString();
-    BotWidget *bot_widget = m_bot_path_to_widget_map[bot_path];
+    BotWidget* bot_widget = m_bot_path_to_widget_map[bot_path];
 
     Q_ASSERT(bot_widget);
     bot_widget->tryBotStart();
@@ -197,15 +197,15 @@ void MainWindow::stopSelectedBot() {
     QString bot_path =
         m_bot_list_model->data(model_index, BotListModel::BOT_PATH_ROLE)
             .toString();
-    BotWidget *bot_widget = m_bot_path_to_widget_map[bot_path];
+    BotWidget* bot_widget = m_bot_path_to_widget_map[bot_path];
 
     Q_ASSERT(bot_widget);
     bot_widget->tryBotStop();
 }
 
-void MainWindow::setupWidgetForBot(Bot *bot) {
+void MainWindow::setupWidgetForBot(Bot* bot) {
     Q_ASSERT(bot);
-    BotWidget *bot_widget = new BotWidget(bot, m_tray_icon);
+    BotWidget* bot_widget = new BotWidget(bot, m_tray_icon);
     ui->stackedWidget->addWidget(
         bot_widget);  // QtDocs: Ownership of widget is passed on to the
                       // QStackedWidget.
@@ -215,8 +215,8 @@ void MainWindow::setupWidgetForBot(Bot *bot) {
     connect(bot, &Bot::stopped, this, &MainWindow::syncButtonsWithBotState);
 }
 
-void MainWindow::focusWidgetForBot(const QString &bot_path) {
-    BotWidget *bot_widget = m_bot_path_to_widget_map[bot_path];
+void MainWindow::focusWidgetForBot(const QString& bot_path) {
+    BotWidget* bot_widget = m_bot_path_to_widget_map[bot_path];
     if (!bot_widget) {
         qDebug() << "Fallback to default widget, because path" << bot_path
                  << "did not correspond to a widget.";
@@ -226,8 +226,8 @@ void MainWindow::focusWidgetForBot(const QString &bot_path) {
     ui->stackedWidget->setCurrentWidget(bot_widget);
 }
 
-void MainWindow::removeWidgetForBot(const QString &bot_path) {
-    BotWidget *bot_widget = m_bot_path_to_widget_map[bot_path];
+void MainWindow::removeWidgetForBot(const QString& bot_path) {
+    BotWidget* bot_widget = m_bot_path_to_widget_map[bot_path];
     Q_ASSERT(bot_widget);
     ui->stackedWidget->removeWidget(bot_widget);
 }
@@ -286,7 +286,7 @@ void MainWindow::showAboutDialog() {
 }
 
 void MainWindow::openColorFinder() {
-    ColorFinder *color_finder = new ColorFinder();
+    ColorFinder* color_finder = new ColorFinder();
     color_finder->show();
 }
 
@@ -306,7 +306,7 @@ void MainWindow::notifyAboutUpdate() {
     */
 }
 
-void MainWindow::closeEvent(QCloseEvent *event) {
+void MainWindow::closeEvent(QCloseEvent* event) {
     m_tray_icon->hide();
     event->accept();
 

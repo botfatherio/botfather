@@ -9,7 +9,7 @@ QVariant BotConfigOption::value() const {
     return config.value(id(), fallback());
 }
 
-void BotConfigOption::setValue(const QVariant &new_value) {
+void BotConfigOption::setValue(const QVariant& new_value) {
     QSettings config(configPath(), QSettingsJsonFormat::format());
     config.setValue(id(), new_value);
 }
@@ -72,7 +72,7 @@ QMap<QString, QString> BotConfigOption::choices() const {
 
     QJsonObject options_object = jsonObject()["choices"].toObject();
 
-    for (const QString &key : options_object.keys()) {
+    for (const QString& key : options_object.keys()) {
         QJsonValue value = options_object.value(key);
         if (!value.isString()) {
             continue;

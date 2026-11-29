@@ -6,7 +6,7 @@
 
 #include "ui_bot_log_widget.h"
 
-BotLogWidget::BotLogWidget(Bot *bot, QWidget *parent)
+BotLogWidget::BotLogWidget(Bot* bot, QWidget* parent)
     : QWidget(parent), m_ui(new Ui::BotLogWidget) {
     m_ui->setupUi(this);
     m_bot_settings = new QSettings(bot->settingsPath(), QSettings::IniFormat);
@@ -20,8 +20,8 @@ BotLogWidget::BotLogWidget(Bot *bot, QWidget *parent)
 
 BotLogWidget::~BotLogWidget() { delete m_ui; }
 
-void BotLogWidget::log(const QString &message,
-                       const Engine::LogSource &source) {
+void BotLogWidget::log(const QString& message,
+                       const Engine::LogSource& source) {
     QString time(QDateTime::currentDateTime().toString("HH:mm:ss"));
     QString color, source_name;
 

@@ -3,7 +3,7 @@
 #include <QHash>
 
 #define THIS_COLOR() qscriptvalue_cast<QColor>(thisObject())
-#define THIS_COLOR_P() qscriptvalue_cast<QColor *>(thisObject())
+#define THIS_COLOR_P() qscriptvalue_cast<QColor*>(thisObject())
 
 static QHash<QString, QColor> color_map = {
     {"black", Qt::black},
@@ -26,8 +26,8 @@ static QHash<QString, QColor> color_map = {
     {"yellow", Qt::yellow},
 };
 
-QScriptValue ColorPrototype::constructor(QScriptContext *context,
-                                         QScriptEngine *engine) {
+QScriptValue ColorPrototype::constructor(QScriptContext* context,
+                                         QScriptEngine* engine) {
     // Default constructor
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QColor());

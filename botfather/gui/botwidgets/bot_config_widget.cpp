@@ -13,10 +13,10 @@
 #include "../androiddialog/android_dialog.hpp"
 #include "ui_bot_config_widget.h"
 
-BotConfigWidget::BotConfigWidget(Bot *bot, QWidget *parent)
+BotConfigWidget::BotConfigWidget(Bot* bot, QWidget* parent)
     : QWidget(parent), ui(new Ui::BotConfigWidget) {
     ui->setupUi(this);
-    QVBoxLayout *config_container_layout =
+    QVBoxLayout* config_container_layout =
         new QVBoxLayout(ui->config_container);
     config_container_layout->setMargin(0);
     ui->config_container->setLayout(config_container_layout);
@@ -32,8 +32,8 @@ BotConfigWidget::~BotConfigWidget() {
 }
 
 void BotConfigWidget::renderConfig(BotConfig bot_config,
-                                   QVBoxLayout *vbox_layout) {
-    for (const BotConfigGroup &group : bot_config.groups()) {
+                                   QVBoxLayout* vbox_layout) {
+    for (const BotConfigGroup& group : bot_config.groups()) {
         if (group.options().isEmpty()) {
             qDebug() << "Skip empty bot config group.";
             continue;
@@ -45,20 +45,20 @@ void BotConfigWidget::renderConfig(BotConfig bot_config,
 }
 
 void BotConfigWidget::renderGroup(BotConfigGroup group,
-                                  QVBoxLayout *vbox_layout) {
-    QGroupBox *group_box = new QGroupBox(group.name(), this);
-    QFormLayout *form_layout = new QFormLayout(group_box);
+                                  QVBoxLayout* vbox_layout) {
+    QGroupBox* group_box = new QGroupBox(group.name(), this);
+    QFormLayout* form_layout = new QFormLayout(group_box);
     form_layout->setLabelAlignment(Qt::AlignJustify);
     group_box->setLayout(form_layout);
     vbox_layout->addWidget(group_box);
 
-    for (const BotConfigOption &option : group.options()) {
+    for (const BotConfigOption& option : group.options()) {
         if (!option.isValid()) {
             qDebug() << "Skip invalid bot config settings.";
             continue;
         }
 
-        BotConfigOption *option_p = new BotConfigOption(option);
+        BotConfigOption* option_p = new BotConfigOption(option);
         m_bot_config_settings.append(option_p);
 
         if (!option_p->isStored()) {
@@ -72,8 +72,8 @@ void BotConfigWidget::renderGroup(BotConfigGroup group,
     }
 }
 
-void BotConfigWidget::renderOption(BotConfigOption *option_p,
-                                   QFormLayout *form_layout) {
+void BotConfigWidget::renderOption(BotConfigOption* option_p,
+                                   QFormLayout* form_layout) {
     switch (option_p->type()) {
         case BotConfigOption::Type::Boolean: {
             renderBooleanOption(option_p, form_layout);
@@ -110,9 +110,9 @@ void BotConfigWidget::renderOption(BotConfigOption *option_p,
     }
 }
 
-void BotConfigWidget::renderBooleanOption(BotConfigOption *option_p,
-                                          QFormLayout *form_layout) {
-    QCheckBox *checkbox = new QCheckBox();
+void BotConfigWidget::renderBooleanOption(BotConfigOption* option_p,
+                                          QFormLayout* form_layout) {
+    QCheckBox* checkbox = new QCheckBox();
     form_layout->addRow(option_p->label(), checkbox);
 
     checkbox->setChecked(option_p->value().toBool());
@@ -120,9 +120,9 @@ void BotConfigWidget::renderBooleanOption(BotConfigOption *option_p,
             [option_p](bool checked) { option_p->setValue(checked); });
 }
 
-void BotConfigWidget::renderNumberOption(BotConfigOption *option_p,
-                                         QFormLayout *form_layout) {
-    QDoubleSpinBox *spinbox = new QDoubleSpinBox();
+void BotConfigWidget::renderNumberOption(BotConfigOption* option_p,
+                                         QFormLayout* form_layout) {
+    QDoubleSpinBox* spinbox = new QDoubleSpinBox();
     form_layout->addRow(option_p->label(), spinbox);
 
     if (option_p->hasRange()) {
@@ -134,9 +134,9 @@ void BotConfigWidget::renderNumberOption(BotConfigOption *option_p,
             [option_p](double new_value) { option_p->setValue(new_value); });
 }
 
-void BotConfigWidget::renderIntegerOption(BotConfigOption *option_p,
-                                          QFormLayout *form_layout) {
-    QSpinBox *spinbox = new QSpinBox();
+void BotConfigWidget::renderIntegerOption(BotConfigOption* option_p,
+                                          QFormLayout* form_layout) {
+    QSpinBox* spinbox = new QSpinBox();
     form_layout->addRow(option_p->label(), spinbox);
 
     if (option_p->hasRange()) {
@@ -148,9 +148,9 @@ void BotConfigWidget::renderIntegerOption(BotConfigOption *option_p,
             [option_p](int new_value) { option_p->setValue(new_value); });
 }
 
-void BotConfigWidget::renderStringOption(BotConfigOption *option_p,
-                                         QFormLayout *form_layout) {
-    QLineEdit *lineedit = new QLineEdit();
+void BotConfigWidget::renderStringOption(BotConfigOption* option_p,
+                                         QFormLayout* form_layout) {
+    QLineEdit* lineedit = new QLineEdit();
     lineedit->setPlaceholderText(option_p->label());
     lineedit->setClearButtonEnabled(true);
     form_layout->addRow(option_p->label(), lineedit);
@@ -160,9 +160,9 @@ void BotConfigWidget::renderStringOption(BotConfigOption *option_p,
             [lineedit, option_p]() { option_p->setValue(lineedit->text()); });
 }
 
-void BotConfigWidget::renderPasswordOption(BotConfigOption *option_p,
-                                           QFormLayout *form_layout) {
-    QLineEdit *lineedit = new QLineEdit();
+void BotConfigWidget::renderPasswordOption(BotConfigOption* option_p,
+                                           QFormLayout* form_layout) {
+    QLineEdit* lineedit = new QLineEdit();
     lineedit->setPlaceholderText(option_p->label());
     lineedit->setEchoMode(QLineEdit::EchoMode::Password);
     lineedit->setClearButtonEnabled(true);
@@ -173,9 +173,9 @@ void BotConfigWidget::renderPasswordOption(BotConfigOption *option_p,
             [lineedit, option_p]() { option_p->setValue(lineedit->text()); });
 }
 
-void BotConfigWidget::renderChoiceOption(BotConfigOption *option_p,
-                                         QFormLayout *form_layout) {
-    QComboBox *comboxbox = new QComboBox();
+void BotConfigWidget::renderChoiceOption(BotConfigOption* option_p,
+                                         QFormLayout* form_layout) {
+    QComboBox* comboxbox = new QComboBox();
     form_layout->addRow(option_p->label(), comboxbox);
 
     QMapIterator<QString, QString> ci(option_p->choices());

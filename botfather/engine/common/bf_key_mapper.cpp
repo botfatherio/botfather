@@ -11,30 +11,30 @@
 #include "windows_keyboard_codes.hpp"
 
 Qt::KeyboardModifier BFKeyMapper::mapBFKeycodeToQtKeyboardModifier(
-    const QString &bf_keycode) {
+    const QString& bf_keycode) {
     if (BF_KEYMAP.contains(bf_keycode)) {
         return BF_KEYMAP[bf_keycode].qt_keyboard_modifier;
     }
     return Qt::NoModifier;
 }
 
-Qt::Key BFKeyMapper::mapBFKeycodeToQtKey(const QString &bf_keycode) {
+Qt::Key BFKeyMapper::mapBFKeycodeToQtKey(const QString& bf_keycode) {
     if (BF_KEYMAP.contains(bf_keycode)) {
         return BF_KEYMAP[bf_keycode].qt_key;
     }
     return Qt::Key();
 }
 
-QChar BFKeyMapper::mapBFKeycodeToQChar(const QString &bf_keycode) {
+QChar BFKeyMapper::mapBFKeycodeToQChar(const QString& bf_keycode) {
     if (BF_KEYMAP.contains(bf_keycode)) {
         return BF_KEYMAP[bf_keycode].q_char;
     }
     return QChar();
 }
 
-int BFKeyMapper::mapQtKeyToWindowsKeyCode(const Qt::Key &qt_key,
+int BFKeyMapper::mapQtKeyToWindowsKeyCode(const Qt::Key& qt_key,
                                           bool is_keypad_key) {
-    const QHash<const Qt::Key, QtKeyTraits> *keymap =
+    const QHash<const Qt::Key, QtKeyTraits>* keymap =
         is_keypad_key ? &QT_NUMPAD_KEYMAP : &QT_NORMAL_KEYMAP;
     if (keymap->contains(qt_key)) {
         return keymap->value(qt_key).windows_key_code;
@@ -42,9 +42,9 @@ int BFKeyMapper::mapQtKeyToWindowsKeyCode(const Qt::Key &qt_key,
     return VK_UNKNOWN;
 }
 
-int BFKeyMapper::mapQtKeyToX11KeyCode(const Qt::Key &qt_key,
+int BFKeyMapper::mapQtKeyToX11KeyCode(const Qt::Key& qt_key,
                                       bool is_keypad_key) {
-    const QHash<const Qt::Key, QtKeyTraits> *keymap =
+    const QHash<const Qt::Key, QtKeyTraits>* keymap =
         is_keypad_key ? &QT_NUMPAD_KEYMAP : &QT_NORMAL_KEYMAP;
     if (keymap->contains(qt_key)) {
         return keymap->value(qt_key).linux11_key_code;
@@ -52,7 +52,7 @@ int BFKeyMapper::mapQtKeyToX11KeyCode(const Qt::Key &qt_key,
     return XK_VoidSymbol;
 }
 
-int BFKeyMapper::mapQtKeyToNativeKeyCode(const Qt::Key &qt_key,
+int BFKeyMapper::mapQtKeyToNativeKeyCode(const Qt::Key& qt_key,
                                          bool is_keypad_key) {
 #ifdef Q_OS_LINUX
     return mapQtKeyToX11KeyCode(qt_key, is_keypad_key);
@@ -62,7 +62,7 @@ int BFKeyMapper::mapQtKeyToNativeKeyCode(const Qt::Key &qt_key,
 }
 
 int BFKeyMapper::mapQtKeyboardModifiersToCefKeyModifiers(
-    const Qt::KeyboardModifiers &qt_keyboard_modifiers) {
+    const Qt::KeyboardModifiers& qt_keyboard_modifiers) {
     int cef_modifiers = 0;
     if (qt_keyboard_modifiers & Qt::ShiftModifier) {
         cef_modifiers |= EVENTFLAG_SHIFT_DOWN;

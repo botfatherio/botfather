@@ -19,8 +19,8 @@ class Bot : public QObject {
         QString repo;
 
         LegacyData() {}
-        LegacyData(const QString &path, const QString &name,
-                   const QString &repo) {
+        LegacyData(const QString& path, const QString& name,
+                   const QString& repo) {
             this->path = path;
             this->name = name;
             this->repo = repo;
@@ -33,9 +33,9 @@ class Bot : public QObject {
         Outdated,
     };
 
-    explicit Bot(QObject *parent = nullptr);
-    explicit Bot(const QString &path, const QString &name, const QString &repo,
-                 const QString &branch, QObject *parent = nullptr);
+    explicit Bot(QObject* parent = nullptr);
+    explicit Bot(const QString& path, const QString& name, const QString& repo,
+                 const QString& branch, QObject* parent = nullptr);
 
     // Returns true if the bots name and path are empty.
     bool isNull() const;
@@ -51,24 +51,24 @@ class Bot : public QObject {
 
     // Whether the bot is uptodate with its remote git repo (if there is such)
     Status status() const;
-    void setStatus(const Status &status);
+    void setStatus(const Status& status);
 
     // The path to the folder in which the bots files are stored. Use a bots
     // path to identify it.
     QString path() const;
-    void setPath(const QString &path);
+    void setPath(const QString& path);
 
     // The name given to the bot by the user.
     QString name() const;
-    void setName(const QString &name);
+    void setName(const QString& name);
 
     // The scripts remote git repository url. Returns an empty string if the bot
     // is local (has no remote repo).
     QString repo() const;
-    void setRepo(const QString &repo);
+    void setRepo(const QString& repo);
 
     QString branch() const;
-    void setBranch(const QString &branch);
+    void setBranch(const QString& branch);
 
     // Returns the path to the first script file found in the bots directory or
     // an empty string if nothing has been found.
@@ -98,18 +98,18 @@ class Bot : public QObject {
     void noteDifferencesToRemote(int differences_to_remote);
 
    signals:
-    void nameChanged(const QString &new_name);
-    void log(const QString &message, const Engine::LogSource &source);
-    void audioPlaybackRequested(const QString &path_to_wav_file);
+    void nameChanged(const QString& new_name);
+    void log(const QString& message, const Engine::LogSource& source);
+    void audioPlaybackRequested(const QString& path_to_wav_file);
     void audioStopRequested();
-    void statsUpdated(const QString &group, const QString &label,
-                      const QString &value);
+    void statsUpdated(const QString& group, const QString& label,
+                      const QString& value);
     void statsCleared();
 
     void started();
     void stopped();
 
-    void statusChanged(const Status &status);
+    void statusChanged(const Status& status);
     void statusCheckFailed();
 
    private:
@@ -119,13 +119,13 @@ class Bot : public QObject {
     QString m_repo;
     QString m_branch;
     bool m_is_running = false;
-    Engine *m_engine;
-    QThread *m_engine_thread;
+    Engine* m_engine;
+    QThread* m_engine_thread;
 };
 
-Q_DECLARE_METATYPE(Bot *)
+Q_DECLARE_METATYPE(Bot*)
 
-inline QDataStream &operator>>(QDataStream &stream, Bot::LegacyData &data) {
+inline QDataStream& operator>>(QDataStream& stream, Bot::LegacyData& data) {
     return stream >> data.name >> data.path >> data.repo;
 }
 

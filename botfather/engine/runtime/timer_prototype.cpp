@@ -1,10 +1,10 @@
 #include "timer_prototype.hpp"
 
 #define THIS_TIMER() qscriptvalue_cast<QElapsedTimer>(thisObject())
-#define THIS_TIMER_P() qscriptvalue_cast<QElapsedTimer *>(thisObject())
+#define THIS_TIMER_P() qscriptvalue_cast<QElapsedTimer*>(thisObject())
 
-QScriptValue TimerPrototype::constructor(QScriptContext *context,
-                                         QScriptEngine *engine) {
+QScriptValue TimerPrototype::constructor(QScriptContext* context,
+                                         QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QElapsedTimer());
     }
@@ -17,7 +17,7 @@ bool TimerPrototype::isRunning() const { return THIS_TIMER().isValid(); }
 void TimerPrototype::start() { THIS_TIMER_P()->start(); }
 
 qint64 TimerPrototype::restart() {
-    QElapsedTimer *timer(THIS_TIMER_P());
+    QElapsedTimer* timer(THIS_TIMER_P());
     if (timer->isValid()) {
         return timer->restart();
     }
@@ -39,7 +39,7 @@ bool TimerPrototype::hasExpired(qint64 timeout_in_ms) const {
     return THIS_TIMER().hasExpired(timeout_in_ms);
 }
 
-qint64 TimerPrototype::msecsTo(const QElapsedTimer &other) const {
+qint64 TimerPrototype::msecsTo(const QElapsedTimer& other) const {
     // impl => The return value is undefined if this object or other were
     // invalidated.
     QElapsedTimer timer(THIS_TIMER());

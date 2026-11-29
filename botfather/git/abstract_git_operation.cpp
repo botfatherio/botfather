@@ -47,16 +47,16 @@ void AbstractGitOperation::setTotalSteps(ulong steps) { m_total_steps = steps; }
 
 QString AbstractGitOperation::checkoutPath() const { return m_checkout_path; }
 
-void AbstractGitOperation::setCheckoutPath(const QString &path) {
+void AbstractGitOperation::setCheckoutPath(const QString& path) {
     m_checkout_path = path;
 }
 
 void AbstractGitOperation::cancel() { m_is_canceled = true; }
 
 int AbstractGitOperation::transferProgressCallback(
-    const git_transfer_progress *stats, void *abstract_git_operation_p) {
-    AbstractGitOperation *operation = qobject_cast<AbstractGitOperation *>(
-        static_cast<QObject *>(abstract_git_operation_p));
+    const git_transfer_progress* stats, void* abstract_git_operation_p) {
+    AbstractGitOperation* operation = qobject_cast<AbstractGitOperation*>(
+        static_cast<QObject*>(abstract_git_operation_p));
     QCoreApplication::processEvents();  // Without it the worker will miss
                                         // cancel requests
 
@@ -85,10 +85,10 @@ int AbstractGitOperation::transferProgressCallback(
 }
 
 void AbstractGitOperation::checkoutProgressCallback(
-    const char *path, size_t completed_steps, size_t total_steps,
-    void *abstract_git_operation_p) {
-    AbstractGitOperation *operation = qobject_cast<AbstractGitOperation *>(
-        static_cast<QObject *>(abstract_git_operation_p));
+    const char* path, size_t completed_steps, size_t total_steps,
+    void* abstract_git_operation_p) {
+    AbstractGitOperation* operation = qobject_cast<AbstractGitOperation*>(
+        static_cast<QObject*>(abstract_git_operation_p));
     QCoreApplication::processEvents();  // Without it the operation will miss
                                         // cancel requests
 

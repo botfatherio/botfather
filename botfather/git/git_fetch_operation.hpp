@@ -9,7 +9,7 @@ class GitFetchOperation : public AbstractGitOperation {
     Q_OBJECT
 
    public:
-    GitFetchOperation(const QString &repo_path);
+    GitFetchOperation(const QString& repo_path);
     ~GitFetchOperation() override;
 
    public slots:
@@ -17,8 +17,8 @@ class GitFetchOperation : public AbstractGitOperation {
 
    private:
     QString m_repo_path;
-    git_repository *m_repo = nullptr;
-    git_remote *m_remote = nullptr;
+    git_repository* m_repo = nullptr;
+    git_remote* m_remote = nullptr;
 };
 
 #endif  // GITFETCHOPERATION_H

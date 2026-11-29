@@ -9,7 +9,7 @@
 #include "../maintenancetool/maintenance_tool.hpp"
 #include "ui_preferences_dialog.h"
 
-PreferencesDialog::PreferencesDialog(QWidget *parent)
+PreferencesDialog::PreferencesDialog(QWidget* parent)
     : QDialog(parent), ui(new Ui::PreferencesDialog) {
     ui->setupUi(this);
 

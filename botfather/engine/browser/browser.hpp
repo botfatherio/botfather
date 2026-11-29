@@ -15,12 +15,12 @@ class Browser : public QObject {
     Q_OBJECT
 
    public:
-    Browser(const QString &group, const QString &id,
+    Browser(const QString& group, const QString& id,
             CefRefPtr<CefBrowser> cef_browser);
     Browser() {}  // Required for metatype registration. Never use it
 
     CefRefPtr<CefBrowser> cefBrowser() const;
-    BrowserClient *client() const;
+    BrowserClient* client() const;
 
     QString group() const;
     QString name() const;
@@ -31,7 +31,7 @@ class Browser : public QObject {
     static const int MIN_HEIGHT = 400;
 
     QSize size() const;
-    void resize(const QSize &size);
+    void resize(const QSize& size);
 
     QImage takeScreenshot();
 
@@ -41,17 +41,17 @@ class Browser : public QObject {
     bool canGoBack() const;
     bool canGoForward() const;
 
-    void blockResource(const QString &resource_pattern);
-    void replaceResource(const QString &resource_pattern,
-                         const QString &replacement_url);
-    void unmodifyResource(const QString &resource_pattern);
+    void blockResource(const QString& resource_pattern);
+    void replaceResource(const QString& resource_pattern,
+                         const QString& replacement_url);
+    void unmodifyResource(const QString& resource_pattern);
     void unmodifyResources();
 
-    void setUserAgent(const QString &user_agent);
+    void setUserAgent(const QString& user_agent);
     void resetUserAgent();
 
-    void loadUrl(const QString &url);
-    void beOnUrl(const QString &url);
+    void loadUrl(const QString& url);
+    void beOnUrl(const QString& url);
     void goHome();
 
     void reload();
@@ -61,31 +61,31 @@ class Browser : public QObject {
     void goForward();
     void goBack();
 
-    void executeJavascript(const QString &javascript_code);
-    bool evaluateJavascript(const QString &script_name,
-                            const QString &javascript_code, int timeout_in_ms,
-                            QCborValue &result, QVariantMap &exception,
-                            bool &timed_out);
+    void executeJavascript(const QString& javascript_code);
+    bool evaluateJavascript(const QString& script_name,
+                            const QString& javascript_code, int timeout_in_ms,
+                            QCborValue& result, QVariantMap& exception,
+                            bool& timed_out);
 
-    void pressMouse(const QPoint &position, int qt_mouse_button);
-    void holdMouse(const QPoint &position, int qt_mouse_button);
-    void releaseMouse(const QPoint &position, int qt_mouse_button);
+    void pressMouse(const QPoint& position, int qt_mouse_button);
+    void holdMouse(const QPoint& position, int qt_mouse_button);
+    void releaseMouse(const QPoint& position, int qt_mouse_button);
 
-    void moveMouse(const QPoint &position);
-    void scrollWheel(const QPoint &position, const QPoint &delta);
+    void moveMouse(const QPoint& position);
+    void scrollWheel(const QPoint& position, const QPoint& delta);
 
-    bool canPressKey(const QString &bf_keycode) const;
-    bool canEnterText(const QString &text) const;
+    bool canPressKey(const QString& bf_keycode) const;
+    bool canEnterText(const QString& text) const;
 
-    void pressKey(const QString &bf_keycode);
-    void holdKey(const QString &bf_keycode);
-    void releaseKey(const QString &bf_keycode);
-    void holdKey(const CefKeyEvent &event);
-    void releaseKey(const CefKeyEvent &event);
-    void holdKey(const QKeyEvent *event);
-    void releaseKey(const QKeyEvent *event);
+    void pressKey(const QString& bf_keycode);
+    void holdKey(const QString& bf_keycode);
+    void releaseKey(const QString& bf_keycode);
+    void holdKey(const CefKeyEvent& event);
+    void releaseKey(const CefKeyEvent& event);
+    void holdKey(const QKeyEvent* event);
+    void releaseKey(const QKeyEvent* event);
 
-    void enterText(const QString &text);
+    void enterText(const QString& text);
 
    signals:
     void aboutToGetDeletedByTheUser();
@@ -94,7 +94,7 @@ class Browser : public QObject {
     QString m_group;
     QString m_name;
     CefRefPtr<CefBrowser> m_cef_browser;
-    BrowserClient *m_browser_client = nullptr;
+    BrowserClient* m_browser_client = nullptr;
 
     // A real keyboard provides us with all currently active modifiers on every
     // key event. A script controlling the browser via keyboard input doesn't.

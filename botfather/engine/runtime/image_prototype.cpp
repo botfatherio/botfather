@@ -6,13 +6,13 @@
 #include "../vision/vision.hpp"
 
 #define THIS_IMAGE() qscriptvalue_cast<QImage>(thisObject())
-#define THIS_IMAGE_P() qscriptvalue_cast<QImage *>(thisObject())
+#define THIS_IMAGE_P() qscriptvalue_cast<QImage*>(thisObject())
 
-QScriptValue ImagePrototype::constructor(QScriptContext *context,
-                                         QScriptEngine *engine) {
+QScriptValue ImagePrototype::constructor(QScriptContext* context,
+                                         QScriptEngine* engine) {
     // Instead of casting the engines parent to a Bot* we could expose required
     // bot functionality via the HelperAPI to engine and call it from here.
-    Engine *bot = qobject_cast<Engine *>(engine->parent());
+    Engine* bot = qobject_cast<Engine*>(engine->parent());
     Q_ASSERT(bot);
 
     // new Image();
@@ -74,8 +74,8 @@ int ImagePrototype::getHeight() const { return THIS_IMAGE().height(); }
 
 QSize ImagePrototype::getSize() const { return THIS_IMAGE().size(); }
 
-void ImagePrototype::load(const QString &filepath) {
-    Engine *bot = qobject_cast<Engine *>(engine()->parent());
+void ImagePrototype::load(const QString& filepath) {
+    Engine* bot = qobject_cast<Engine*>(engine()->parent());
     Q_ASSERT(bot);
     QString absolute_path = bot->normalisePath(filepath);
 
@@ -87,25 +87,25 @@ void ImagePrototype::load(const QString &filepath) {
     }
 }
 
-void ImagePrototype::save(const QString &filepath) {
-    Engine *bot = qobject_cast<Engine *>(engine()->parent());
+void ImagePrototype::save(const QString& filepath) {
+    Engine* bot = qobject_cast<Engine*>(engine()->parent());
     Q_ASSERT(bot);
     QString absolute_path = bot->normalisePath(filepath);
     THIS_IMAGE().save(absolute_path);
 }
 
-void ImagePrototype::fill(const QColor &color) { THIS_IMAGE_P()->fill(color); }
+void ImagePrototype::fill(const QColor& color) { THIS_IMAGE_P()->fill(color); }
 
-QColor ImagePrototype::getPixelColor(const QPoint &position) const {
+QColor ImagePrototype::getPixelColor(const QPoint& position) const {
     return THIS_IMAGE().pixelColor(position);
 }
 
-void ImagePrototype::setPixelColor(const QPoint &position,
-                                   const QColor &color) {
+void ImagePrototype::setPixelColor(const QPoint& position,
+                                   const QColor& color) {
     THIS_IMAGE_P()->setPixelColor(position, color);
 }
 
-QImage ImagePrototype::copy(const QRect &sub_area) {
+QImage ImagePrototype::copy(const QRect& sub_area) {
     QImage copy = THIS_IMAGE().copy(sub_area);
     engine()->reportAdditionalMemoryCost(ImageSizeInBytes(copy));
     return copy;
@@ -123,7 +123,7 @@ QImage ImagePrototype::grayed() {
     return grayed;
 }
 
-QImage ImagePrototype::createMaskFromColor(const QColor &color) {
+QImage ImagePrototype::createMaskFromColor(const QColor& color) {
     QImage mask =
         THIS_IMAGE().createMaskFromColor(color.rgb(), Qt::MaskOutColor);
     engine()->reportAdditionalMemoryCost(ImageSizeInBytes(mask));
@@ -137,7 +137,7 @@ QImage ImagePrototype::createMaskFromAlpha() {
     return mask;
 }
 
-QImage ImagePrototype::isolateColorRange(const QColor &min, const QColor &max,
+QImage ImagePrototype::isolateColorRange(const QColor& min, const QColor& max,
                                          bool keep_color) {
     if (THIS_IMAGE().isNull()) {
         context()->throwError(QScriptContext::TypeError,
@@ -159,7 +159,7 @@ QImage ImagePrototype::isolateColorRange(const QColor &min, const QColor &max,
     return result;
 }
 
-int ImagePrototype::countDifferentPixels(const QImage &other_image) const {
+int ImagePrototype::countDifferentPixels(const QImage& other_image) const {
     if (THIS_IMAGE().isNull() || other_image.isNull()) {
         context()->throwError(QScriptContext::TypeError,
                               "Both images must not be null.");
@@ -182,7 +182,7 @@ int ImagePrototype::countDifferentPixels(const QImage &other_image) const {
     return count;
 }
 
-double ImagePrototype::pixelEquality(const QImage &other_image) const {
+double ImagePrototype::pixelEquality(const QImage& other_image) const {
     if (THIS_IMAGE().isNull() || other_image.isNull()) {
         context()->throwError(QScriptContext::TypeError,
                               "Both images must not be null.");

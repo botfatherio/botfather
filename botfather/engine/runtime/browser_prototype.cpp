@@ -4,14 +4,14 @@
 #include "../engine.hpp"
 
 // We must cast to Browser* otherwise the browsers pointers won't be valid.
-#define THIS_BROWSER_P() qscriptvalue_cast<Browser *>(thisObject())
+#define THIS_BROWSER_P() qscriptvalue_cast<Browser*>(thisObject())
 
-QScriptValue BrowserPrototype::constructor(QScriptContext *context,
-                                           QScriptEngine *engine) {
+QScriptValue BrowserPrototype::constructor(QScriptContext* context,
+                                           QScriptEngine* engine) {
     // Each bot/engine instance has its own browsers. When creating a browser we
     // must tell the browser host which group/bot it belongs in. The group name
     // used here is the bots ID.
-    Engine *vm = qobject_cast<Engine *>(engine->parent());
+    Engine* vm = qobject_cast<Engine*>(engine->parent());
 
     // Validate the browsers id
     QString id;
@@ -26,7 +26,7 @@ QScriptValue BrowserPrototype::constructor(QScriptContext *context,
     // new Browser(id) with default size of 1366x768
     if (context->argumentCount() == 1 && context->argument(0).isString()) {
         QSize default_size(1366, 768);
-        Browser *browser = BrowserManager::instance()->createBrowser(
+        Browser* browser = BrowserManager::instance()->createBrowser(
             vm->id(), id, default_size);
         return engine->newQObject(browser, QScriptEngine::QtOwnership);
     }
@@ -41,7 +41,7 @@ QScriptValue BrowserPrototype::constructor(QScriptContext *context,
                 QScriptContext::Error::RangeError,
                 "The browsers size must be at least 400x400");
         }
-        Browser *browser =
+        Browser* browser =
             BrowserManager::instance()->createBrowser(vm->id(), id, size);
         return engine->newQObject(browser, QScriptEngine::QtOwnership);
     }
@@ -57,7 +57,7 @@ QRect BrowserPrototype::getRect() const { return THIS_BROWSER_P()->rect(); }
 
 QSize BrowserPrototype::getSize() const { return THIS_BROWSER_P()->size(); }
 
-void BrowserPrototype::resize(const QSize &size) {
+void BrowserPrototype::resize(const QSize& size) {
     if (size.width() < Browser::MIN_WIDTH ||
         size.height() < Browser::MIN_HEIGHT) {
         context()->throwError(QScriptContext::Error::RangeError,
@@ -67,16 +67,16 @@ void BrowserPrototype::resize(const QSize &size) {
     THIS_BROWSER_P()->resize(size);
 }
 
-void BrowserPrototype::blockResource(const QString &resource_pattern) {
+void BrowserPrototype::blockResource(const QString& resource_pattern) {
     THIS_BROWSER_P()->blockResource(resource_pattern);
 }
 
-void BrowserPrototype::replaceResource(const QString &resource_pattern,
-                                       const QString &replacement_url) {
+void BrowserPrototype::replaceResource(const QString& resource_pattern,
+                                       const QString& replacement_url) {
     THIS_BROWSER_P()->replaceResource(resource_pattern, replacement_url);
 }
 
-void BrowserPrototype::unmodifyResource(const QString &resource_pattern) {
+void BrowserPrototype::unmodifyResource(const QString& resource_pattern) {
     THIS_BROWSER_P()->unmodifyResource(resource_pattern);
 }
 
@@ -84,17 +84,17 @@ void BrowserPrototype::unmodifyResources() {
     THIS_BROWSER_P()->unmodifyResources();
 }
 
-void BrowserPrototype::setUserAgent(const QString &user_agent) {
+void BrowserPrototype::setUserAgent(const QString& user_agent) {
     THIS_BROWSER_P()->setUserAgent(user_agent);
 }
 
 void BrowserPrototype::resetUserAgent() { THIS_BROWSER_P()->resetUserAgent(); }
 
-void BrowserPrototype::loadUrl(const QString &url) {
+void BrowserPrototype::loadUrl(const QString& url) {
     THIS_BROWSER_P()->loadUrl(url);
 }
 
-void BrowserPrototype::beOnUrl(const QString &url) {
+void BrowserPrototype::beOnUrl(const QString& url) {
     THIS_BROWSER_P()->beOnUrl(url);
 }
 
@@ -128,52 +128,52 @@ void BrowserPrototype::goForward() { THIS_BROWSER_P()->goForward(); }
 
 void BrowserPrototype::goBack() { THIS_BROWSER_P()->goBack(); }
 
-void BrowserPrototype::leftClick(const QPoint &position) {
+void BrowserPrototype::leftClick(const QPoint& position) {
     THIS_BROWSER_P()->pressMouse(position, Qt::LeftButton);
 }
 
-void BrowserPrototype::middleClick(const QPoint &position) {
+void BrowserPrototype::middleClick(const QPoint& position) {
     THIS_BROWSER_P()->pressMouse(position, Qt::MiddleButton);
 }
 
-void BrowserPrototype::rightClick(const QPoint &position) {
+void BrowserPrototype::rightClick(const QPoint& position) {
     THIS_BROWSER_P()->pressMouse(position, Qt::RightButton);
 }
 
-void BrowserPrototype::holdLeft(const QPoint &position) {
+void BrowserPrototype::holdLeft(const QPoint& position) {
     THIS_BROWSER_P()->holdMouse(position, Qt::LeftButton);
 }
 
-void BrowserPrototype::holdMiddle(const QPoint &position) {
+void BrowserPrototype::holdMiddle(const QPoint& position) {
     THIS_BROWSER_P()->holdMouse(position, Qt::MiddleButton);
 }
 
-void BrowserPrototype::holdRight(const QPoint &position) {
+void BrowserPrototype::holdRight(const QPoint& position) {
     THIS_BROWSER_P()->holdMouse(position, Qt::RightButton);
 }
 
-void BrowserPrototype::releaseLeft(const QPoint &position) {
+void BrowserPrototype::releaseLeft(const QPoint& position) {
     THIS_BROWSER_P()->releaseMouse(position, Qt::LeftButton);
 }
 
-void BrowserPrototype::releaseMiddle(const QPoint &position) {
+void BrowserPrototype::releaseMiddle(const QPoint& position) {
     THIS_BROWSER_P()->releaseMouse(position, Qt::MiddleButton);
 }
 
-void BrowserPrototype::releaseRight(const QPoint &position) {
+void BrowserPrototype::releaseRight(const QPoint& position) {
     THIS_BROWSER_P()->releaseMouse(position, Qt::RightButton);
 }
 
-void BrowserPrototype::moveMouse(const QPoint &position) {
+void BrowserPrototype::moveMouse(const QPoint& position) {
     THIS_BROWSER_P()->moveMouse(position);
 }
 
-void BrowserPrototype::scrollWheel(const QPoint &position,
-                                   const QPoint &delta) {
+void BrowserPrototype::scrollWheel(const QPoint& position,
+                                   const QPoint& delta) {
     THIS_BROWSER_P()->scrollWheel(position, delta);
 }
 
-void BrowserPrototype::pressKey(const QString &keycode) {
+void BrowserPrototype::pressKey(const QString& keycode) {
     if (!THIS_BROWSER_P()->canPressKey(keycode)) {
         QString message = QString(
             "Unsupported keycode. Check the keymap in the Browser "
@@ -184,7 +184,7 @@ void BrowserPrototype::pressKey(const QString &keycode) {
     THIS_BROWSER_P()->pressKey(keycode);
 }
 
-void BrowserPrototype::holdKey(const QString &keycode) {
+void BrowserPrototype::holdKey(const QString& keycode) {
     if (!THIS_BROWSER_P()->canPressKey(keycode)) {
         QString message = QString(
             "Unsupported keycode. Check the keymap in the Browser "
@@ -195,7 +195,7 @@ void BrowserPrototype::holdKey(const QString &keycode) {
     THIS_BROWSER_P()->holdKey(keycode);
 }
 
-void BrowserPrototype::releaseKey(const QString &keycode) {
+void BrowserPrototype::releaseKey(const QString& keycode) {
     if (!THIS_BROWSER_P()->canPressKey(keycode)) {
         QString message = QString(
             "Unsupported keycode. Check the keymap in the Browser "
@@ -206,7 +206,7 @@ void BrowserPrototype::releaseKey(const QString &keycode) {
     THIS_BROWSER_P()->releaseKey(keycode);
 }
 
-void BrowserPrototype::enterText(const QString &text) {
+void BrowserPrototype::enterText(const QString& text) {
     if (!THIS_BROWSER_P()->canEnterText(text)) {
         QString message = QString(
             "text contains unsupported characters. Check the keymap in the "
@@ -217,12 +217,12 @@ void BrowserPrototype::enterText(const QString &text) {
     THIS_BROWSER_P()->enterText(text);
 }
 
-void BrowserPrototype::executeJavascript(const QString &javascript_code) {
+void BrowserPrototype::executeJavascript(const QString& javascript_code) {
     THIS_BROWSER_P()->executeJavascript(javascript_code);
 }
 
 QScriptValue BrowserPrototype::evaluateJavascript(
-    const QString &javascript_code, int timeout_in_ms) {
+    const QString& javascript_code, int timeout_in_ms) {
     QCborValue result;
     QVariantMap exception;
     bool timed_out;

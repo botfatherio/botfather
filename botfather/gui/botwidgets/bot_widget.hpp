@@ -20,30 +20,30 @@ class BotWidget : public AbstractBotWidget {
     Q_OBJECT
 
    public:
-    explicit BotWidget(Bot *bot, QSystemTrayIcon *trayicon,
-                       QWidget *parent = nullptr);
+    explicit BotWidget(Bot* bot, QSystemTrayIcon* trayicon,
+                       QWidget* parent = nullptr);
 
    public slots:
-    void updateTabIconBasedOnBotStatus(const Bot::Status &status);
+    void updateTabIconBasedOnBotStatus(const Bot::Status& status);
     void updateShortcuts();
     void tryBotStart();
     void tryBotStop();
     void stopHotkeyActivated();
-    void checkPermissions(const QString &script_path);
+    void checkPermissions(const QString& script_path);
 
    protected:
     void setupConfigTab();
 
    private:
-    QTabWidget *m_tab_widget;
-    BotLogWidget *m_bot_log_widget;
-    BotConfigWidget *m_bot_config_widget = nullptr;
-    BotUpdatesWidget *m_bot_updates_widget;
-    BotStatsWidget *m_bot_stats_widget;
-    BotBrowsersWidget *m_bot_browsers_widget;
-    BotSettingsWidget *m_bot_settings_widget;
-    QSettings *m_bot_settings;
-    QHotkey *m_stop_hotkey;
+    QTabWidget* m_tab_widget;
+    BotLogWidget* m_bot_log_widget;
+    BotConfigWidget* m_bot_config_widget = nullptr;
+    BotUpdatesWidget* m_bot_updates_widget;
+    BotStatsWidget* m_bot_stats_widget;
+    BotBrowsersWidget* m_bot_browsers_widget;
+    BotSettingsWidget* m_bot_settings_widget;
+    QSettings* m_bot_settings;
+    QHotkey* m_stop_hotkey;
 };
 
 #endif  // BOTWIDGET_H

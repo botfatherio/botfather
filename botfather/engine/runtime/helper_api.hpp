@@ -20,7 +20,7 @@ class HelperAPI : public AbstractAPI {
     Q_INVOKABLE void msleep(int milliseconds);
 
     // Plays the provided wav sound either blocking or not.
-    Q_INVOKABLE void playWavSound(const QString &path_to_wav_file);
+    Q_INVOKABLE void playWavSound(const QString& path_to_wav_file);
 
     // Stops any started wav sounds started by the bot from playing.
     Q_INVOKABLE void stopWavSound();
@@ -30,14 +30,14 @@ class HelperAPI : public AbstractAPI {
     // Helper.debug(comma, separated, QScriptValues, aka, messages);
 
    protected:
-    static QStringList qScriptValueToStringList(const QScriptValue &value,
+    static QStringList qScriptValueToStringList(const QScriptValue& value,
                                                 bool quote_strings = false);
-    static QScriptValue genericLog(QScriptContext *context,
-                                   QScriptEngine *engine,
+    static QScriptValue genericLog(QScriptContext* context,
+                                   QScriptEngine* engine,
                                    Engine::LogSource source);
-    static QScriptValue log(QScriptContext *context, QScriptEngine *engine);
-    static QScriptValue debug(QScriptContext *context, QScriptEngine *engine);
-    void extendGlobalApiObject(QScriptEngine *engine, QScriptValue &api_object);
+    static QScriptValue log(QScriptContext* context, QScriptEngine* engine);
+    static QScriptValue debug(QScriptContext* context, QScriptEngine* engine);
+    void extendGlobalApiObject(QScriptEngine* engine, QScriptValue& api_object);
 };
 
 #endif  // BFP_ENGINE_APIS_HELPER_API_H

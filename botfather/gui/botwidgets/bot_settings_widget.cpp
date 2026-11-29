@@ -6,7 +6,7 @@
 
 #include "ui_bot_settings_widget.h"
 
-BotSettingsWidget::BotSettingsWidget(Bot *bot, QWidget *parent)
+BotSettingsWidget::BotSettingsWidget(Bot* bot, QWidget* parent)
     : QWidget(parent), m_ui(new Ui::BotSettingsWidget) {
     m_ui->setupUi(this);
     m_bot_settings = new QSettings(bot->settingsPath(), QSettings::IniFormat);

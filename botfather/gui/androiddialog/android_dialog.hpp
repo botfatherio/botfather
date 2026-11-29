@@ -11,7 +11,7 @@ class AndroidDialog : public QDialog {
     Q_OBJECT
 
    public:
-    explicit AndroidDialog(QWidget *parent = nullptr);
+    explicit AndroidDialog(QWidget* parent = nullptr);
     ~AndroidDialog();
 
     QString selectedSerialNumber() const;

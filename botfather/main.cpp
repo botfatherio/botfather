@@ -26,7 +26,7 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 namespace {
 
-int handleXError(Display *display, XErrorEvent *event) {
+int handleXError(Display* display, XErrorEvent* event) {
     char error_code_text_buffer[1024];
     XGetErrorText(display, event->error_code, error_code_text_buffer,
                   sizeof(error_code_text_buffer));
@@ -49,14 +49,14 @@ int handleXError(Display *display, XErrorEvent *event) {
     return 0;
 }
 
-int handleXIOError(Display *) {
+int handleXIOError(Display*) {
     qDebug() << "XIOError handled.";
     return 0;
 }
 
 }  // namespace
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
     // Intialise the QApplication on Linux and MacOS
     QApplication a(argc, argv);
 
@@ -108,7 +108,7 @@ int main(int argc, char *argv[]) {
      */
     git_libgit2_init();
 
-    MainWindow *main_window = new MainWindow;
+    MainWindow* main_window = new MainWindow;
     main_window->show();
 
     // Runs the QApplication event loop blocking. When the event loop stops the

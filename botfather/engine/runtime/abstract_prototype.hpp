@@ -9,7 +9,7 @@ class AbstractPrototype : public QObject, public QScriptable {
     Q_OBJECT
 
    public:
-    AbstractPrototype(QObject *parent = nullptr);
+    AbstractPrototype(QObject* parent = nullptr);
 
     // Inheriting classes must implement a static constructor method with this
     // signature: static QScriptValue constructor(QScriptContext *context,
@@ -52,7 +52,7 @@ class AbstractPrototype : public QObject, public QScriptable {
             QScriptEngine::ExcludeDeleteLater | QScriptEngine::ExcludeSlots | \
             QScriptEngine::PreferExistingWrapperObject |                      \
             QScriptEngine::SkipMethodsInEnumeration;                          \
-        PROTO_CLS *prototype = new PROTO_CLS(ENGINE_PTR);                     \
+        PROTO_CLS* prototype = new PROTO_CLS(ENGINE_PTR);                     \
         QScriptValue js_prototype = ENGINE_PTR->newQObject(                   \
             prototype, QScriptEngine::QtOwnership, wrap_options);             \
         QScriptValue js_constructor =                                         \

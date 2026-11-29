@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QSize)
-Q_DECLARE_METATYPE(QSize *)
+Q_DECLARE_METATYPE(QSize*)
 
 class SizePrototype : public AbstractPrototype {
     Q_OBJECT
@@ -15,8 +15,8 @@ class SizePrototype : public AbstractPrototype {
     Q_PROPERTY(int height READ getHeight WRITE setHeight)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns true if either of the width and height is less than or equal to
@@ -41,19 +41,19 @@ class SizePrototype : public AbstractPrototype {
 
     // Returns the sum of this size and other_size; each component is added
     // separately. https://doc.qt.io/qt-5/qsize.html#operator-2b
-    Q_INVOKABLE QSize sizeAdded(const QSize &other_size) const;
+    Q_INVOKABLE QSize sizeAdded(const QSize& other_size) const;
 
     // Returns other_size subtracted from this size; each component is
     // subtracted separately. https://doc.qt.io/qt-5/qsize.html#operator-
-    Q_INVOKABLE QSize sizeSubtracted(const QSize &other_size) const;
+    Q_INVOKABLE QSize sizeSubtracted(const QSize& other_size) const;
 
     // Returns a size holding the minimum width and height of this size and the
     // given other_size. https://doc.qt.io/qt-5/qsize.html#boundedTo
-    Q_INVOKABLE QSize boundedTo(const QSize &other_size) const;
+    Q_INVOKABLE QSize boundedTo(const QSize& other_size) const;
 
     // Returns a size holding the maximum width and height of this size and the
     // given other_size. https://doc.qt.io/qt-5/qsize.html#expandedTo
-    Q_INVOKABLE QSize expandedTo(const QSize &other_size) const;
+    Q_INVOKABLE QSize expandedTo(const QSize& other_size) const;
 
     // Swaps the width and height values.
     // https://doc.qt.io/qt-5/qsize.html#transpose

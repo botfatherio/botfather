@@ -6,7 +6,7 @@
 
 #include "browser_client.hpp"
 
-BrowserLoadHandler::BrowserLoadHandler(BrowserClient *parent)
+BrowserLoadHandler::BrowserLoadHandler(BrowserClient* parent)
     : m_parent(parent) {}
 
 void BrowserLoadHandler::OnLoadEnd(CefRefPtr<CefBrowser> browser,
@@ -19,8 +19,8 @@ void BrowserLoadHandler::OnLoadEnd(CefRefPtr<CefBrowser> browser,
 void BrowserLoadHandler::OnLoadError(CefRefPtr<CefBrowser> browser,
                                      CefRefPtr<CefFrame> frame,
                                      ErrorCode error_code,
-                                     const CefString &error_text,
-                                     const CefString &failed_url) {}
+                                     const CefString& error_text,
+                                     const CefString& failed_url) {}
 
 void BrowserLoadHandler::OnLoadingStateChange(CefRefPtr<CefBrowser> browser,
                                               bool is_loading, bool can_go_back,

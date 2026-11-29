@@ -13,8 +13,8 @@ class StatsAPI : public AbstractAPI {
    public:
     using AbstractAPI::AbstractAPI;
 
-    Q_INVOKABLE void show(const QString &group, const QString &label,
-                          const QString &value) const;
+    Q_INVOKABLE void show(const QString& group, const QString& label,
+                          const QString& value) const;
     Q_INVOKABLE void clear() const;
 };
 

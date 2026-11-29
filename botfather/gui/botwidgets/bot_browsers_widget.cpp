@@ -6,7 +6,7 @@
 #include "../browserwindow/browser_window.hpp"
 #include "ui_bot_browsers_widget.h"
 
-BotBrowsersWidget::BotBrowsersWidget(Bot *bot, QWidget *parent)
+BotBrowsersWidget::BotBrowsersWidget(Bot* bot, QWidget* parent)
     : QWidget(parent),
       ui(new Ui::BotBrowsersWidget),
       m_bot(bot),
@@ -49,12 +49,12 @@ void BotBrowsersWidget::deleteCurrentBrowser() {
     deleteBrowser(ui->browser_list_view->selectionModel()->currentIndex());
 }
 
-void BotBrowsersWidget::deleteBrowser(const QModelIndex &index) {
+void BotBrowsersWidget::deleteBrowser(const QModelIndex& index) {
     if (!index.isValid() || m_bot->isRunning()) {
         return;
     }
 
-    Browser *browser = qvariant_cast<Browser *>(
+    Browser* browser = qvariant_cast<Browser*>(
         m_browser_model_proxy->data(index, BrowserListModel::BROWSER_PTR_ROLE));
     if (!browser) return;
 
@@ -69,16 +69,16 @@ void BotBrowsersWidget::viewCurrentBrowser() {
     viewBrowser(ui->browser_list_view->selectionModel()->currentIndex());
 }
 
-void BotBrowsersWidget::viewBrowser(const QModelIndex &index) {
+void BotBrowsersWidget::viewBrowser(const QModelIndex& index) {
     if (!index.isValid()) {
         return;
     }
 
-    Browser *browser = qvariant_cast<Browser *>(
+    Browser* browser = qvariant_cast<Browser*>(
         m_browser_model_proxy->data(index, BrowserListModel::BROWSER_PTR_ROLE));
     if (!browser) return;
 
-    BrowserClient *browser_client = browser->client();
+    BrowserClient* browser_client = browser->client();
     if (!browser_client) return;
 
     // Not giving the BrowserWindow the MainWindow as parent allows the user to
@@ -88,7 +88,7 @@ void BotBrowsersWidget::viewBrowser(const QModelIndex &index) {
     // closed when the MainWindow is closed. Under linux giving the
     // BrowserWindow a parent already had the desired behaviour. Read
     // MainWindow::closeEvent to learn how this issue was solved.
-    BrowserWindow *browser_window = new BrowserWindow(browser->name(), nullptr);
+    BrowserWindow* browser_window = new BrowserWindow(browser->name(), nullptr);
     connect(this, &BotBrowsersWidget::destroyed, browser_window,
             &QMainWindow::deleteLater);
 
@@ -122,10 +122,10 @@ void BotBrowsersWidget::viewBrowser(const QModelIndex &index) {
     connect(browser_window->browserWidget(), &BrowserWidget::wheelScrolled,
             browser, &Browser::scrollWheel, Qt::DirectConnection);
     connect(browser_window->browserWidget(), &BrowserWidget::keyPressed,
-            browser, QOverload<const QKeyEvent *>::of(&Browser::holdKey),
+            browser, QOverload<const QKeyEvent*>::of(&Browser::holdKey),
             Qt::DirectConnection);
     connect(browser_window->browserWidget(), &BrowserWidget::keyReleased,
-            browser, QOverload<const QKeyEvent *>::of(&Browser::releaseKey),
+            browser, QOverload<const QKeyEvent*>::of(&Browser::releaseKey),
             Qt::DirectConnection);
 
     // Close the BrowserWindow when the presented underlying Browser got

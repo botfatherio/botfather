@@ -2,7 +2,7 @@
 
 #include <QDebug>
 
-GitFetchOperation::GitFetchOperation(const QString &repo_path)
+GitFetchOperation::GitFetchOperation(const QString& repo_path)
     : AbstractGitOperation(), m_repo_path(repo_path) {}
 
 GitFetchOperation::~GitFetchOperation() {

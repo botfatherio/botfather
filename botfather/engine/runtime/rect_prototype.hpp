@@ -8,7 +8,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QRect)
-Q_DECLARE_METATYPE(QRect *)
+Q_DECLARE_METATYPE(QRect*)
 
 class RectPrototype : public AbstractPrototype {
     Q_OBJECT
@@ -26,8 +26,8 @@ class RectPrototype : public AbstractPrototype {
     Q_PROPERTY(QSize size READ getSize)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns true if the rectangle is empty, otherwise returns false.
@@ -112,30 +112,30 @@ class RectPrototype : public AbstractPrototype {
 
     // Returns a rectangle grown by the margins.
     // https://doc.qt.io/qt-5/qrect.html#marginsAdded
-    Q_INVOKABLE QRect marginsAdded(const QMargins &margins) const;
+    Q_INVOKABLE QRect marginsAdded(const QMargins& margins) const;
 
     // Removes the margins from the rectangle, shrinking it.
     // https://doc.qt.io/qt-5/qrect.html#marginsRemoved
-    Q_INVOKABLE QRect marginsSubtracted(const QMargins &margins) const;
+    Q_INVOKABLE QRect marginsSubtracted(const QMargins& margins) const;
 
     // Returns true if the given point is inside or on the edge of the
     // rectangle, otherwise returns false. If proper is true, this function only
     // returns true if the given point is inside the rectangle (i.e., not on the
     // edge). https://doc.qt.io/qt-5/qrect.html#contains
-    Q_INVOKABLE bool contains(const QPoint &point, bool proper = false) const;
+    Q_INVOKABLE bool contains(const QPoint& point, bool proper = false) const;
 
     // Returns true if the given rectangle is inside this rectangle.
     // https://doc.qt.io/qt-5/qrect.html#contains-1
-    Q_INVOKABLE bool contains(const QRect &other_rect,
+    Q_INVOKABLE bool contains(const QRect& other_rect,
                               bool proper = false) const;
 
     // Returns true if this rectangle intersects with the given rectangle,
     // otherwise returns false. https://doc.qt.io/qt-5/qrect.html#intersects
-    Q_INVOKABLE bool intersects(const QRect &other_rect) const;
+    Q_INVOKABLE bool intersects(const QRect& other_rect) const;
 
     // Returns the bounding rectangle of this rectangle and the given rectangle.
     // https://doc.qt.io/qt-5/qrect.html#united
-    Q_INVOKABLE QRect united(const QRect &other_rect) const;
+    Q_INVOKABLE QRect united(const QRect& other_rect) const;
 
     // Generates and returns a random point within the rectangle.
     Q_INVOKABLE QPoint randomPoint() const;

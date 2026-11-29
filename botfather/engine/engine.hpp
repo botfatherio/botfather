@@ -12,8 +12,8 @@ class Engine : public QObject {
    public:
     // Giving Bot a parent results in: QObject::moveToThread: Cannot move
     // objects with a parent
-    Engine(const QString &id, const QString &script_path,
-           const QString &config_ini_path);
+    Engine(const QString& id, const QString& script_path,
+           const QString& config_ini_path);
     ~Engine();
 
     enum LogSource { System, Error, Script, Debug };
@@ -36,11 +36,11 @@ class Engine : public QObject {
    signals:
     void started();
     void stopped(bool without_errors);
-    void log(const QString &message, const Engine::LogSource &source);
+    void log(const QString& message, const Engine::LogSource& source);
 
     // Stats API
-    void statsUpdated(const QString &group, const QString &label,
-                      const QString &value);
+    void statsUpdated(const QString& group, const QString& label,
+                      const QString& value);
     void statsCleared();
 
     // Start/stop a wav sound in the main thread.
@@ -51,7 +51,7 @@ class Engine : public QObject {
     static QString replaceQtWithEngineTypeNames(QString text);
 
    private:
-    QScriptEngine *script_engine;
+    QScriptEngine* script_engine;
     QString m_id;
     QString script_path;
     QString m_config_ini_path;

@@ -3,10 +3,10 @@
 #include <QFile>
 #include <QJsonDocument>
 
-BotManifest::BotManifest(const QString &config_path)
+BotManifest::BotManifest(const QString& config_path)
     : BotManifestNode(QJsonObject(), config_path) {}
 
-bool BotManifest::loadFromFile(const QString &manifest_path) {
+bool BotManifest::loadFromFile(const QString& manifest_path) {
     QFile manifest_file(manifest_path);
     if (!manifest_file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return false;

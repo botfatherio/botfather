@@ -6,12 +6,12 @@
 #include "../vision/vision.hpp"
 #include "image_prototype.hpp"
 
-QImage VisionAPI::withoutAlphaChannel(const QImage &image) {
+QImage VisionAPI::withoutAlphaChannel(const QImage& image) {
     return image.convertToFormat(QImage::Format_RGB32);
 }
 
-QScriptValue VisionAPI::findMaskedMatches(const QImage &image,
-                                          const QImage &tpl, const QImage &mask,
+QScriptValue VisionAPI::findMaskedMatches(const QImage& image,
+                                          const QImage& tpl, const QImage& mask,
                                           double threshold, int max_matches) {
     MB_NOT_NULL(image, "image");
     MB_NOT_NULL(tpl, "tpl");
@@ -33,8 +33,8 @@ QScriptValue VisionAPI::findMaskedMatches(const QImage &image,
     return qScriptValueFromSequence(engine(), matches);
 }
 
-QScriptValue VisionAPI::findMaskedMatch(const QImage &image, const QImage &tpl,
-                                        const QImage &mask, double threshold) {
+QScriptValue VisionAPI::findMaskedMatch(const QImage& image, const QImage& tpl,
+                                        const QImage& mask, double threshold) {
     MB_NOT_NULL(image, "image");
     MB_NOT_NULL(tpl, "tpl");
     MB_NOT_NULL(mask, "mask");
@@ -55,7 +55,7 @@ QScriptValue VisionAPI::findMaskedMatch(const QImage &image, const QImage &tpl,
     return engine()->toScriptValue(match);
 }
 
-QScriptValue VisionAPI::findMatches(const QImage &image, const QImage &tpl,
+QScriptValue VisionAPI::findMatches(const QImage& image, const QImage& tpl,
                                     double threshold, int max_matches) {
     MB_NOT_NULL(image, "image");
     MB_NOT_NULL(tpl, "tpl");
@@ -75,7 +75,7 @@ QScriptValue VisionAPI::findMatches(const QImage &image, const QImage &tpl,
     return qScriptValueFromSequence(engine(), matches);
 }
 
-QScriptValue VisionAPI::findMatch(const QImage &image, const QImage &tpl,
+QScriptValue VisionAPI::findMatch(const QImage& image, const QImage& tpl,
                                   double threshold) {
     MB_NOT_NULL(image, "image");
     MB_NOT_NULL(tpl, "tpl");
@@ -94,7 +94,7 @@ QScriptValue VisionAPI::findMatch(const QImage &image, const QImage &tpl,
     return engine()->toScriptValue(match);
 }
 
-QScriptValue VisionAPI::findBlobs(const QImage &image, const BlobTpl &blob_tpl,
+QScriptValue VisionAPI::findBlobs(const QImage& image, const BlobTpl& blob_tpl,
                                   int min_distance, int min_repeatability) {
     MB_NOT_NULL(image, "image");
 
@@ -111,9 +111,9 @@ QScriptValue VisionAPI::findBlobs(const QImage &image, const BlobTpl &blob_tpl,
     ;
 }
 
-QScriptValue VisionAPI::markMatches(const QImage &image,
-                                    const QScriptValue &matches,
-                                    const QColor &color, int thickness) {
+QScriptValue VisionAPI::markMatches(const QImage& image,
+                                    const QScriptValue& matches,
+                                    const QColor& color, int thickness) {
     MB_ARRAY(matches, "matches");
     MB_NOT_NULL(image, "image");
 
@@ -127,8 +127,8 @@ QScriptValue VisionAPI::markMatches(const QImage &image,
     return engine()->toScriptValue(result);
 }
 
-QScriptValue VisionAPI::markMatch(const QImage &image, const Match &match,
-                                  const QColor &color, int thickness) {
+QScriptValue VisionAPI::markMatch(const QImage& image, const Match& match,
+                                  const QColor& color, int thickness) {
     MB_NOT_NULL(image, "image");
 
     QImage result = Vision::markMatches(image, {match}, color, thickness);

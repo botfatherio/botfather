@@ -7,7 +7,7 @@
 #include <QStandardPaths>
 #include <QVBoxLayout>
 
-BotWidget::BotWidget(Bot *bot, QSystemTrayIcon *trayicon, QWidget *parent)
+BotWidget::BotWidget(Bot* bot, QSystemTrayIcon* trayicon, QWidget* parent)
     : AbstractBotWidget(bot, trayicon, parent) {
     m_tab_widget = new QTabWidget(this);
     m_bot_log_widget = new BotLogWidget(bot, this);
@@ -51,7 +51,7 @@ BotWidget::BotWidget(Bot *bot, QSystemTrayIcon *trayicon, QWidget *parent)
     updateShortcuts();  // To initially setup the shortcuts
 }
 
-void BotWidget::updateTabIconBasedOnBotStatus(const Bot::Status &status) {
+void BotWidget::updateTabIconBasedOnBotStatus(const Bot::Status& status) {
     int updates_widget_index = m_tab_widget->indexOf(m_bot_updates_widget);
     QIcon tab_icon = status == Bot::Status::Outdated
                          ? QIcon(":/icons/icons/icons8-exclamation-mark-32.png")
@@ -100,7 +100,7 @@ void BotWidget::stopHotkeyActivated() {
     tryBotStop();
 }
 
-void BotWidget::checkPermissions(const QString &script_path) {
+void BotWidget::checkPermissions(const QString& script_path) {
 #ifdef Q_OS_LINUX
     // On linux the desktop api needs permission to write to /dev/uinput to
     // generate authentic not ignored input events. On Ubuntu the file is
@@ -127,7 +127,7 @@ void BotWidget::checkPermissions(const QString &script_path) {
         return;
     }
 
-    QMessageBox *box = new QMessageBox;
+    QMessageBox* box = new QMessageBox;
     box->setWindowTitle("Permissions required");
     box->setWindowIcon(QIcon(":/gui/logo_v2.png"));
     box->setIcon(QMessageBox::Information);
@@ -164,7 +164,7 @@ void BotWidget::checkPermissions(const QString &script_path) {
     }
 
     if (box->exec() == QMessageBox::Ok && !pkexec_path.isEmpty()) {
-        QProcess *p = new QProcess;
+        QProcess* p = new QProcess;
         p->start(pkexec_path, {"chmod", "662", "/dev/uinput"});
         p->waitForFinished();
     }

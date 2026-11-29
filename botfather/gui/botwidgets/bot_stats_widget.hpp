@@ -16,22 +16,22 @@ class BotStatsWidget : public QWidget {
     Q_OBJECT
 
    public:
-    explicit BotStatsWidget(Bot *bot, QWidget *parent = nullptr);
+    explicit BotStatsWidget(Bot* bot, QWidget* parent = nullptr);
     ~BotStatsWidget();
 
    public slots:
     void clearStats();
-    void updateStats(const QString &group, const QString &label,
-                     const QString &value);
+    void updateStats(const QString& group, const QString& label,
+                     const QString& value);
 
    protected:
-    QGroupBox *getOrCreateGroupWidget(const QString &group);
-    QLabel *getOrCreateLabelWidget(const QString &group, const QString &label);
+    QGroupBox* getOrCreateGroupWidget(const QString& group);
+    QLabel* getOrCreateLabelWidget(const QString& group, const QString& label);
 
    private:
-    Ui::BotStatsWidget *ui;
-    QHash<QString, QGroupBox *> group_map;
-    QHash<QString, QHash<QString, QLabel *>> label_map;
+    Ui::BotStatsWidget* ui;
+    QHash<QString, QGroupBox*> group_map;
+    QHash<QString, QHash<QString, QLabel*>> label_map;
 };
 
 #endif  // BOT_STATS_WIDGET_H

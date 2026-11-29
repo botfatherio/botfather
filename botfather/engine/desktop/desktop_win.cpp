@@ -44,7 +44,7 @@ class DesktopPrivate {
     }
 };
 
-Desktop::Desktop(QObject *parent)
+Desktop::Desktop(QObject* parent)
     : QObject(parent), pimpl(new DesktopPrivate) {}
 
 Desktop::~Desktop() {}
@@ -128,24 +128,24 @@ void Desktop::releaseMouse(Desktop::MouseButtons button) {
     }
 }
 
-void Desktop::pressKey(const QString &key) {
+void Desktop::pressKey(const QString& key) {
     holdKey(key);
     releaseKey(key);
 }
 
-void Desktop::holdKey(const QString &key) {
+void Desktop::holdKey(const QString& key) {
     pimpl->sendKeyboardEvent(KEYMAP[key.toLower()], false);
 }
 
-void Desktop::releaseKey(const QString &key) {
+void Desktop::releaseKey(const QString& key) {
     pimpl->sendKeyboardEvent(KEYMAP[key.toLower()], true);
 }
 
-void Desktop::warpCursor(const QPoint &position) {
+void Desktop::warpCursor(const QPoint& position) {
     SetCursorPos(position.x(), position.y());
 }
 
-bool Desktop::getCursorPosition(int *x, int *y) {
+bool Desktop::getCursorPosition(int* x, int* y) {
     POINT cursor_position;
     if (GetCursorPos(&cursor_position)) {
         *x = static_cast<int>(cursor_position.x);
@@ -159,4 +159,4 @@ void Desktop::scroll(int units, bool horizontal) {
     pimpl->sendScrollEvent(units, horizontal);
 }
 
-bool Desktop::keyExists(const QString &key) { return KEYMAP[key.toLower()]; }
+bool Desktop::keyExists(const QString& key) { return KEYMAP[key.toLower()]; }

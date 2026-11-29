@@ -18,7 +18,7 @@ class ColorFinder : public QWidget {
     Q_OBJECT
 
    public:
-    explicit ColorFinder(QWidget *parent = nullptr);
+    explicit ColorFinder(QWidget* parent = nullptr);
     ~ColorFinder();
 
    public slots:
@@ -39,7 +39,7 @@ class ColorFinder : public QWidget {
     void emitColorsChanged();
 
    private:
-    Ui::ColorFinder *ui;
+    Ui::ColorFinder* ui;
 };
 
 #endif  // COLOR_FINDER_H

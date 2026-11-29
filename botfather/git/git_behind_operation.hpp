@@ -9,7 +9,7 @@ class GitBehindOperation : public AbstractGitOperation {
     Q_OBJECT
 
    public:
-    GitBehindOperation(const QString &repo_path);
+    GitBehindOperation(const QString& repo_path);
 
    public slots:
     void process() override;

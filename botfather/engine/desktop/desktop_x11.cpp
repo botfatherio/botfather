@@ -27,7 +27,7 @@
 
 class DesktopPrivate {
    public:
-    Display *display;
+    Display* display;
     Window root;
     struct uinput_setup usetup;
     int fd;
@@ -77,7 +77,7 @@ class DesktopPrivate {
     }
 };
 
-Desktop::Desktop(QObject *parent) : QObject(parent), pimpl(new DesktopPrivate) {
+Desktop::Desktop(QObject* parent) : QObject(parent), pimpl(new DesktopPrivate) {
     // Uinput is a writable file which contains all mouse and keybord inputs.
     // They are processed by the kernel and then interpreted by the userspace.
     pimpl->fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
@@ -217,7 +217,7 @@ QImage Desktop::takeScreenshot() {
     unsigned int width = static_cast<unsigned int>(attributes.width);
     unsigned int height = static_cast<unsigned int>(attributes.height);
 
-    XImage *x_image = XGetImage(pimpl->display, pimpl->root, 0, 0, width,
+    XImage* x_image = XGetImage(pimpl->display, pimpl->root, 0, 0, width,
                                 height, AllPlanes, ZPixmap);
 
     QImage::Format format = x_image->bits_per_pixel > 24
@@ -231,7 +231,7 @@ QImage Desktop::takeScreenshot() {
     // will result in a mem leak.
 
     QImage qimage =
-        QImage(reinterpret_cast<uchar *>(x_image->data), x_image->width,
+        QImage(reinterpret_cast<uchar*>(x_image->data), x_image->width,
                x_image->height, x_image->bytes_per_line, format);
 
     if (x_image->bits_per_pixel > 24) {
@@ -277,20 +277,20 @@ void Desktop::releaseMouse(Desktop::MouseButtons button) {
     }
 }
 
-void Desktop::pressKey(const QString &key) {
+void Desktop::pressKey(const QString& key) {
     holdKey(key);
     releaseKey(key);
 }
 
-void Desktop::holdKey(const QString &key) {
+void Desktop::holdKey(const QString& key) {
     pimpl->hold(static_cast<unsigned short>(KEYMAP[key.toLower()]));
 }
 
-void Desktop::releaseKey(const QString &key) {
+void Desktop::releaseKey(const QString& key) {
     pimpl->release(static_cast<unsigned short>(KEYMAP[key.toLower()]));
 }
 
-void Desktop::warpCursor(const QPoint &position) {
+void Desktop::warpCursor(const QPoint& position) {
     // Using uinput, the cursor can only be moved relative to its current
     // position. That's because hardware mouse input is naturally relative.
     // To get absolute mouse movement, we employ a trick.
@@ -313,7 +313,7 @@ void Desktop::warpCursor(const QPoint &position) {
     pimpl->moveCursor(-10, -10);
 }
 
-bool Desktop::getCursorPosition(int *x, int *y) {
+bool Desktop::getCursorPosition(int* x, int* y) {
     QPoint position = QCursor::pos();
     *x = position.x();
     *y = position.y();
@@ -324,6 +324,6 @@ void Desktop::scroll(int units, bool horizontal) {
     pimpl->scroll(units, horizontal);
 }
 
-bool Desktop::keyExists(const QString &key) {
+bool Desktop::keyExists(const QString& key) {
     return KEYMAP.contains(key.toLower());
 }

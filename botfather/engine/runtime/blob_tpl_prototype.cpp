@@ -1,10 +1,10 @@
 #include "blob_tpl_prototype.hpp"
 
 #define THIS_BLOB_TPL() qscriptvalue_cast<BlobTpl>(context()->thisObject())
-#define THIS_BLOB_TPL_P() qscriptvalue_cast<BlobTpl *>(context()->thisObject())
+#define THIS_BLOB_TPL_P() qscriptvalue_cast<BlobTpl*>(context()->thisObject())
 
-QScriptValue BlobTplPrototype::constructor(QScriptContext *context,
-                                           QScriptEngine *engine) {
+QScriptValue BlobTplPrototype::constructor(QScriptContext* context,
+                                           QScriptEngine* engine) {
     for (int i = 0; i < context->argumentCount(); i++) {
         if (!context->argument(i).isNumber()) {
             // All arguments must be numbers

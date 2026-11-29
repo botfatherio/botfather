@@ -9,9 +9,9 @@ class AlgorithmAPI : public AbstractAPI {
    public:
     using AbstractAPI::AbstractAPI;
 
-    Q_INVOKABLE QScriptValue dijkstra(const QScriptValue &graph,
-                                      const QString &start,
-                                      const QString &dest);
+    Q_INVOKABLE QScriptValue dijkstra(const QScriptValue& graph,
+                                      const QString& start,
+                                      const QString& dest);
 };
 
 #endif  // BFP_ENGINE_APIS_ALGORITHM_API_H

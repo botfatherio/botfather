@@ -1,7 +1,7 @@
 #include "bf_debug_tools.hpp"
 
 void BFDebugTools::debug(CefRefPtr<CefBrowser> browser,
-                         const QString &message) {
+                         const QString& message) {
     CefRefPtr<CefProcessMessage> debug =
         CefProcessMessage::Create("print_debug_message");
     CefRefPtr<CefListValue> debug_args = debug->GetArgumentList();
