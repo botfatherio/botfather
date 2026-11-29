@@ -1,0 +1,42 @@
+name: Lint
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+env:
+  CLANG_FORMAT_VERSION: 23.1.5
+
+jobs:
+  clang-format:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache clang-format
+        id: cache-clang-format
+        uses: actions/cache@v6
+        with:
+          path: clang-format-bin
+          key: ${{ runner.os }}-clang-format-${{ env.CLANG_FORMAT_VERSION }}
+
+      - name: Download clang-format
+        if: steps.cache-clang-format.outputs.cache-hit != 'true'
+        run: |
+          name="LLVM-$CLANG_FORMAT_VERSION-Linux-X64"
+          archive="$RUNNER_TEMP/$name.tar.zst"
+          curl -fsSL "https://github.com/llvm/llvm-project/releases/download/llvmorg-$CLANG_FORMAT_VERSION/$name.tar.zst" -o "$archive"
+          mkdir -p clang-format-bin
+          # The archive is compressed with a 1 GiB window, which zstd only decodes with --long.
+          zstd -dc --long=30 "$archive" | tar -x -C clang-format-bin --strip-components=2 "$name/bin/clang-format"
+          rm "$archive"
+
+      - name: Check formatting
+        run: |
+          CLANG_FORMAT="$PWD/clang-format-bin/clang-format"
+          "$CLANG_FORMAT" --version
+          git ls-files -z '*.c' '*.cc' '*.cpp' '*.cxx' '*.h' '*.hh' '*.hpp' '*.hxx' \
+            | xargs -0 "$CLANG_FORMAT" --dry-run --Werror
