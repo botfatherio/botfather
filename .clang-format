@@ -1,5 +1,5 @@
 ---
 Language: Cpp
 BasedOnStyle: Google
-Standard: Cpp11
+Standard: c++11
 IndentWidth: 4
