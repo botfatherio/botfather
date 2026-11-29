@@ -6,7 +6,6 @@
 #include "../vision/match.hpp"
 #include "../vision/vision.hpp"
 #include "image_prototype.hpp"
-#include "vision_api.hpp"
 
 DesktopAPI::DesktopAPI(Engine* bot, QObject* parent)
     : AbstractAPI(bot, parent) {
