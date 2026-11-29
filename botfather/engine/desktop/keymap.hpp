@@ -4,10 +4,8 @@
 #include <QHash>
 
 #ifdef Q_OS_LINUX
-#include <X11/Xlib.h>
-
 #include "linux/input-event-codes.hpp"
-#define KEY_TYPE KeySym
+#define KEY_TYPE unsigned short
 #define KEY_CODE(windows_key, uinput_key) (uinput_key)
 #elif defined(Q_OS_WIN)
 #include <WinUser.h>
