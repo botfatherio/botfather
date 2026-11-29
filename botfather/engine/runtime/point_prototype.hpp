@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QPoint)
-Q_DECLARE_METATYPE(QPoint *)
+Q_DECLARE_METATYPE(QPoint*)
 
 class PointPrototype : public AbstractPrototype {
     Q_OBJECT
@@ -15,8 +15,8 @@ class PointPrototype : public AbstractPrototype {
     Q_PROPERTY(int y READ getY WRITE setY)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns the points x value
@@ -38,19 +38,19 @@ class PointPrototype : public AbstractPrototype {
     // Returns a QPoint object that is the sum of this point and other_point;
     // each component is added separately.
     // http://doc.qt.io/archives/qt-5.10/qpoint.html#operator-2b
-    Q_INVOKABLE QPoint pointAdded(const QPoint &other_point) const;
+    Q_INVOKABLE QPoint pointAdded(const QPoint& other_point) const;
 
     // Returns a QPoint object that is formed by subtracting other_point from
     // this point; each component is subtracted separately.
     // http://doc.qt.io/archives/qt-5.10/qpoint.html#operator-
-    Q_INVOKABLE QPoint pointSubtracted(const QPoint &other_point) const;
+    Q_INVOKABLE QPoint pointSubtracted(const QPoint& other_point) const;
 
     // Returns the dot product of this point and another
     // http://doc.qt.io/archives/qt-5.10/qpoint.html#dotProduct
-    Q_INVOKABLE int dotProduct(const QPoint &other_point) const;
+    Q_INVOKABLE int dotProduct(const QPoint& other_point) const;
 
     // Returns the distance to another point
-    Q_INVOKABLE int distanceTo(const QPoint &other_point) const;
+    Q_INVOKABLE int distanceTo(const QPoint& other_point) const;
 
     Q_INVOKABLE QString toString() const;
 };

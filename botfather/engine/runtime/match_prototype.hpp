@@ -11,8 +11,8 @@ class MatchPrototype : public AbstractPrototype {
     Q_PROPERTY(QRect rect READ getRect WRITE setRect)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns the matches score. The score describes how good the match matches
@@ -28,7 +28,7 @@ class MatchPrototype : public AbstractPrototype {
     Q_INVOKABLE QRect getRect() const;
 
     // Sets the matches matching location/rect to new_rect.
-    Q_INVOKABLE void setRect(const QRect &new_rect);
+    Q_INVOKABLE void setRect(const QRect& new_rect);
 
     // Returns true if the matches score is greater than 0.0.
     Q_INVOKABLE bool isValid() const;

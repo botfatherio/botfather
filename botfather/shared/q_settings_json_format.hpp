@@ -6,9 +6,9 @@
 namespace QSettingsJsonFormat {
 
 QSettings::Format format();
-void setFormat(const QSettings::Format &format);
-bool readFunc(QIODevice &device, QSettings::SettingsMap &map);
-bool writeFunc(QIODevice &device, const QSettings::SettingsMap &map);
+void setFormat(const QSettings::Format& format);
+bool readFunc(QIODevice& device, QSettings::SettingsMap& map);
+bool writeFunc(QIODevice& device, const QSettings::SettingsMap& map);
 
 }  // namespace QSettingsJsonFormat
 

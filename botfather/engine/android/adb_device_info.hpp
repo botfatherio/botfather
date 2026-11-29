@@ -6,20 +6,20 @@
 class AdbDeviceInfo {
    public:
     AdbDeviceInfo();
-    AdbDeviceInfo(const QString &serial_number, const QString &state,
-                  const QString &product, const QString &model);
+    AdbDeviceInfo(const QString& serial_number, const QString& state,
+                  const QString& product, const QString& model);
 
     QString getSerialNumber() const;
-    void setSerialNumber(const QString &serial_number);
+    void setSerialNumber(const QString& serial_number);
 
     QString getState() const;
-    void setState(const QString &state);
+    void setState(const QString& state);
 
     QString getProduct() const;
-    void setProduct(const QString &product);
+    void setProduct(const QString& product);
 
     QString getModel() const;
-    void setModel(const QString &model);
+    void setModel(const QString& model);
 
     bool connected() const;
 

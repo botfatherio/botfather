@@ -5,7 +5,7 @@
 #include "../color_finder_preview/color_finder_preview.hpp"
 #include "ui_color_finder.h"
 
-ColorFinder::ColorFinder(QWidget *parent)
+ColorFinder::ColorFinder(QWidget* parent)
     : QWidget(parent), ui(new Ui::ColorFinder) {
     ui->setupUi(this);
     connect(ui->open_button, &QPushButton::clicked, this,
@@ -80,7 +80,7 @@ void ColorFinder::openPreview() {
     QString file_name = QFileDialog::getOpenFileName(this, "Select an image");
     ui->open_button->clearFocus();
     if (!file_name.isEmpty()) {
-        ColorFinderPreview *preview = new ColorFinderPreview(file_name);
+        ColorFinderPreview* preview = new ColorFinderPreview(file_name);
         connect(this, &ColorFinder::colorsChanged, preview,
                 &ColorFinderPreview::updateColors);
         emitColorsChanged();

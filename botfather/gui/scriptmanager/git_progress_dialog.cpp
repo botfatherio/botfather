@@ -8,14 +8,14 @@
 #include "../../git/git_reclone_operation.hpp"
 #include "ui_git_progress_dialog.h"
 
-GitProgressDialog::GitProgressDialog(QWidget *parent)
+GitProgressDialog::GitProgressDialog(QWidget* parent)
     : QDialog(parent), m_ui(new Ui::GitProgressDialog) {
     m_ui->setupUi(this);
 }
 
 GitProgressDialog::~GitProgressDialog() { delete m_ui; }
 
-void GitProgressDialog::setLabelText(const QString &text) {
+void GitProgressDialog::setLabelText(const QString& text) {
     m_ui->label->setText(text);
 }
 
@@ -38,27 +38,27 @@ void GitProgressDialog::transferProgressChanged(uint received, uint total,
 }
 
 void GitProgressDialog::checkoutProgressChanged(ulong current, ulong total,
-                                                const QString &path) {
+                                                const QString& path) {
     Q_UNUSED(path)
     QString label_text =
         QString("Checking out files: %1/%2 done.").arg(current).arg(total);
     setLabelText(label_text);
 }
 
-void GitProgressDialog::reclone(const QString &repo_url,
-                                const QString &dir_path,
-                                const QString &branch) {
+void GitProgressDialog::reclone(const QString& repo_url,
+                                const QString& dir_path,
+                                const QString& branch) {
     setWindowTitle("Script repository update");
     setLabelText("Updating script repository");
     show();
 
-    QThread *reclone_thread =
+    QThread* reclone_thread =
         new QThread;  // Don't give it a parent, otherwise the app will crash
                       // when the parent gets destroyed before the thread
                       // finished.
     reclone_thread->setObjectName("GitRecloneOperation Thread");
 
-    GitRecloneOperation *reclone_op =
+    GitRecloneOperation* reclone_op =
         new GitRecloneOperation(repo_url, dir_path, branch);
     reclone_op->moveToThread(reclone_thread);
 
@@ -99,19 +99,19 @@ void GitProgressDialog::reclone(const QString &repo_url,
     reclone_thread->start();
 }
 
-void GitProgressDialog::clone(const QString &repo_url, const QString &dir_path,
-                              const QString &branch) {
+void GitProgressDialog::clone(const QString& repo_url, const QString& dir_path,
+                              const QString& branch) {
     setWindowTitle("Cloning script repository...");
     setLabelText("Cloning script repository...");
     show();
 
-    QThread *clone_thread =
+    QThread* clone_thread =
         new QThread;  // Don't give it a parent, otherwise the app will crash
                       // when the parent gets destroyed before the thread
                       // finished.
     clone_thread->setObjectName("GitCloneOperation Thread");
 
-    GitCloneOperation *clone_op =
+    GitCloneOperation* clone_op =
         new GitCloneOperation(repo_url, dir_path, branch);
     clone_op->moveToThread(clone_thread);
 
@@ -154,7 +154,7 @@ void GitProgressDialog::cloneSuccess() {
     setLabelText("Script download finished!");
 
     m_ui->buttonBox->clear();
-    QPushButton *btn = m_ui->buttonBox->addButton(QDialogButtonBox::Ok);
+    QPushButton* btn = m_ui->buttonBox->addButton(QDialogButtonBox::Ok);
 
     Q_ASSERT(btn);
     connect(btn, &QPushButton::clicked, this, &GitProgressDialog::accept);
@@ -167,7 +167,7 @@ void GitProgressDialog::cloneFailure() {
     setLabelText("Script download failed!");
 
     m_ui->buttonBox->clear();
-    QPushButton *btn = m_ui->buttonBox->addButton(QDialogButtonBox::Close);
+    QPushButton* btn = m_ui->buttonBox->addButton(QDialogButtonBox::Close);
 
     Q_ASSERT(btn);
     connect(btn, &QPushButton::clicked, this, &GitProgressDialog::reject);

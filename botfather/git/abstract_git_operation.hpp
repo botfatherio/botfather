@@ -36,7 +36,7 @@ class AbstractGitOperation : public QObject {
     void setTotalSteps(ulong steps);
 
     QString checkoutPath() const;
-    void setCheckoutPath(const QString &path);
+    void setCheckoutPath(const QString& path);
 
     // NOTE: we could make those callbacks classes. But how to emit the
     // valueChanged signals then? UpdateTipsCallbacks constructor would take an
@@ -45,14 +45,14 @@ class AbstractGitOperation : public QObject {
 
     // During the download of new data, this will be regularly called with the
     // current count of progress done by the indexer.
-    static int transferProgressCallback(const git_transfer_progress *stats,
-                                        void *abstract_git_operation_p);
+    static int transferProgressCallback(const git_transfer_progress* stats,
+                                        void* abstract_git_operation_p);
 
     // Optional callback to notify the consumer of checkout progress.
-    static void checkoutProgressCallback(const char *path,
+    static void checkoutProgressCallback(const char* path,
                                          size_t completed_steps,
                                          size_t total_steps,
-                                         void *abstract_git_operation_p);
+                                         void* abstract_git_operation_p);
 
    public slots:
     void cancel();
@@ -69,7 +69,7 @@ class AbstractGitOperation : public QObject {
     void checkoutCurrentChanged(ulong current);
     void checkoutTotalChanged(ulong total);
     void checkoutProgressChanged(ulong current, ulong total,
-                                 const QString &path);
+                                 const QString& path);
 
    private:
     bool m_is_canceled = false;

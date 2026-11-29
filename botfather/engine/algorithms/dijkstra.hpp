@@ -10,12 +10,12 @@
 class Dijkstra {
    public:
     Dijkstra() {}
-    explicit Dijkstra(const QMap<QString, QMap<QString, int>> &data);
+    explicit Dijkstra(const QMap<QString, QMap<QString, int>>& data);
 
-    void addNode(const QString &node_name, const QMap<QString, int> &edges);
-    void removeNode(const QString &node_name);
-    QStringList findShortestPath(const QString &start,
-                                 const QString &destination);
+    void addNode(const QString& node_name, const QMap<QString, int>& edges);
+    void removeNode(const QString& node_name);
+    QStringList findShortestPath(const QString& start,
+                                 const QString& destination);
 
    protected:
     // I decided to split the Dijkstra algorithm into the following methods to
@@ -23,11 +23,11 @@ class Dijkstra {
 
     // Resets variables and initialises the list of unvisited nodes and their
     // distances to the start node.
-    void prepareSearchStartingFrom(const QString &start_node);
+    void prepareSearchStartingFrom(const QString& start_node);
 
     // Sorts a list of node names by their distance to the start node stored in
     // the distances_to_startnode hashmap.
-    void sortNodeListByDistance(QList<QString> &node_list);
+    void sortNodeListByDistance(QList<QString>& node_list);
 
     // Updates the distance to the start node of nodes neighboring the node
     // currently considered closest to the start node.

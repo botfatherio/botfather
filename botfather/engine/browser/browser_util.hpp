@@ -17,10 +17,10 @@ void runInMainThread(std::function<void()> callback);
 void runAfterQtEventLoopStarted(std::function<void()> callback);
 
 QByteArray convertCefBinaryValueToQByteArray(
-    const CefRefPtr<CefBinaryValue> &cef_binary_value);
+    const CefRefPtr<CefBinaryValue>& cef_binary_value);
 
-QScriptValue convertToQScriptValue(QScriptEngine *engine,
-                                   const QCborValue &cbor_value);
+QScriptValue convertToQScriptValue(QScriptEngine* engine,
+                                   const QCborValue& cbor_value);
 
 }  // namespace BrowserUtil
 

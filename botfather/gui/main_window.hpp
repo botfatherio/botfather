@@ -19,20 +19,20 @@ class MainWindow : public QMainWindow {
     Q_OBJECT
 
    public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow() override;
 
    public slots:
-    void handleRowChange(const QModelIndex &current,
-                         const QModelIndex &previous);
+    void handleRowChange(const QModelIndex& current,
+                         const QModelIndex& previous);
     void deleteSelectedBot();
     void startSelectedBot();
     void stopSelectedBot();
 
     void syncButtonsWithBotState();
-    void setupWidgetForBot(Bot *bot);
-    void focusWidgetForBot(const QString &bot_path);
-    void removeWidgetForBot(const QString &bot_path);
+    void setupWidgetForBot(Bot* bot);
+    void focusWidgetForBot(const QString& bot_path);
+    void removeWidgetForBot(const QString& bot_path);
 
     void addLocalBot();
     void openDonateLink();
@@ -41,16 +41,16 @@ class MainWindow : public QMainWindow {
     void notifyAboutUpdate();
 
    protected:
-    void closeEvent(QCloseEvent *event) override;
+    void closeEvent(QCloseEvent* event) override;
 
    private:
-    Ui::MainWindow *ui;
-    QSystemTrayIcon *m_tray_icon;
-    BotListModel *m_bot_list_model;
-    QHash<QString, BotWidget *> m_bot_path_to_widget_map;
-    ScriptManagerDialog *m_script_manager_dialog;
-    PreferencesDialog *m_preferences_dialog;
-    MaintenanceTool *m_maintenance_tool;
+    Ui::MainWindow* ui;
+    QSystemTrayIcon* m_tray_icon;
+    BotListModel* m_bot_list_model;
+    QHash<QString, BotWidget*> m_bot_path_to_widget_map;
+    ScriptManagerDialog* m_script_manager_dialog;
+    PreferencesDialog* m_preferences_dialog;
+    MaintenanceTool* m_maintenance_tool;
 };
 
 #endif  // MAINWINDOW_H

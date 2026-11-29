@@ -1,10 +1,10 @@
 #include "size_prototype.hpp"
 
 #define THIS_SIZE() qscriptvalue_cast<QSize>(thisObject())
-#define THIS_SIZE_P() qscriptvalue_cast<QSize *>(thisObject())
+#define THIS_SIZE_P() qscriptvalue_cast<QSize*>(thisObject())
 
-QScriptValue SizePrototype::constructor(QScriptContext *context,
-                                        QScriptEngine *engine) {
+QScriptValue SizePrototype::constructor(QScriptContext* context,
+                                        QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QSize());
     }
@@ -30,19 +30,19 @@ int SizePrototype::getHeight() const { return THIS_SIZE().height(); }
 
 void SizePrototype::setHeight(int height) { THIS_SIZE_P()->setHeight(height); }
 
-QSize SizePrototype::boundedTo(const QSize &other_size) const {
+QSize SizePrototype::boundedTo(const QSize& other_size) const {
     return THIS_SIZE().boundedTo(other_size);
 }
 
-QSize SizePrototype::expandedTo(const QSize &other_size) const {
+QSize SizePrototype::expandedTo(const QSize& other_size) const {
     return THIS_SIZE().expandedTo(other_size);
 }
 
-QSize SizePrototype::sizeAdded(const QSize &other_size) const {
+QSize SizePrototype::sizeAdded(const QSize& other_size) const {
     return THIS_SIZE() + other_size;
 }
 
-QSize SizePrototype::sizeSubtracted(const QSize &other_size) const {
+QSize SizePrototype::sizeSubtracted(const QSize& other_size) const {
     return THIS_SIZE() - other_size;
 }
 

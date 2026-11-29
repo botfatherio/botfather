@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QUrl)
-Q_DECLARE_METATYPE(QUrl *)
+Q_DECLARE_METATYPE(QUrl*)
 
 // ftp://uname:pword@sharing.example.com:2021
 // https://sub.example.com/contact/me/?something=cool&color=blue#fragment
@@ -35,8 +35,8 @@ class UrlPrototype : public AbstractPrototype {
     Q_PROPERTY(QString authority READ getAuthority)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns true if the URL has no data; otherwise returns false.
@@ -54,7 +54,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the scheme of the URL to scheme.
     // http://doc.qt.io/qt-5/qurl.html#setScheme
-    Q_INVOKABLE void setScheme(const QString &scheme);
+    Q_INVOKABLE void setScheme(const QString& scheme);
 
     // Returns the user name of the URL if it is defined; otherwise an empty
     // string is returned. http://doc.qt.io/qt-5/qurl.html#userName
@@ -62,7 +62,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the URL's user name to username.
     // http://doc.qt.io/qt-5/qurl.html#setUserName
-    Q_INVOKABLE void setUsername(const QString &username);
+    Q_INVOKABLE void setUsername(const QString& username);
 
     // Returns the password of the URL if it is defined; otherwise an empty
     // string is returned. http://doc.qt.io/qt-5/qurl.html#password
@@ -70,7 +70,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the URL's password to password.
     // http://doc.qt.io/qt-5/qurl.html#setPassword
-    Q_INVOKABLE void setPassword(const QString &password);
+    Q_INVOKABLE void setPassword(const QString& password);
 
     // Returns the host of the URL if it is defined; otherwise an empty string
     // is returned. http://doc.qt.io/qt-5/qurl.html#host
@@ -78,7 +78,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the host of the URL to host. The host is part of the authority.
     // http://doc.qt.io/qt-5/qurl.html#setHost
-    Q_INVOKABLE void setHost(const QString &host);
+    Q_INVOKABLE void setHost(const QString& host);
 
     // Returns the port of the URL, or -1 if the port is unspecified.
     // http://doc.qt.io/qt-5/qurl.html#port
@@ -95,7 +95,7 @@ class UrlPrototype : public AbstractPrototype {
     // Sets the path of the URL to path. The path is the part of the URL that
     // comes after the authority but before the query string.
     // http://doc.qt.io/qt-5/qurl.html#setPath
-    Q_INVOKABLE void setPath(const QString &path);
+    Q_INVOKABLE void setPath(const QString& path);
 
     // Returns true if this URL contains a Query (i.e., if ? was seen on it).
     // http://doc.qt.io/qt-5/qurl.html#hasQuery
@@ -107,7 +107,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the query string of the URL to query.
     // http://doc.qt.io/qt-5/qurl.html#setQuery
-    Q_INVOKABLE void setQuery(const QString &query);
+    Q_INVOKABLE void setQuery(const QString& query);
 
     // Returns true if this URL contains a fragment (i.e., if # was seen on it).
     // http://doc.qt.io/qt-5/qurl.html#hasFragment
@@ -119,7 +119,7 @@ class UrlPrototype : public AbstractPrototype {
 
     // Sets the fragment of the URL to fragment.
     // http://doc.qt.io/qt-5/qurl.html#setFragment
-    Q_INVOKABLE void setFragment(const QString &fragment);
+    Q_INVOKABLE void setFragment(const QString& fragment);
 
     // Returns the TLD (Top-Level Domain) of the URL, (e.g. .co.uk, .net).
     // http://doc.qt.io/qt-5/qurl.html#topLevelDomain
@@ -131,12 +131,12 @@ class UrlPrototype : public AbstractPrototype {
 
     // Returns true if this URL is a parent of childUrl.
     // http://doc.qt.io/qt-5/qurl.html#isParentOf
-    Q_INVOKABLE bool isParentOf(const QUrl &child_url) const;
+    Q_INVOKABLE bool isParentOf(const QUrl& child_url) const;
 
     // Returns the result of the merge of this URL with relative. This URL is
     // used as a base to convert relative to an absolute URL.
     // http://doc.qt.io/qt-5/qurl.html#resolved
-    Q_INVOKABLE QUrl resolved(const QString &relative);
+    Q_INVOKABLE QUrl resolved(const QString& relative);
 
     Q_INVOKABLE QString toString() const;
 };

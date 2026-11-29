@@ -2,11 +2,11 @@
 
 #include <QDebug>
 
-GitBehindOperation::GitBehindOperation(const QString &repo_path)
+GitBehindOperation::GitBehindOperation(const QString& repo_path)
     : AbstractGitOperation(), m_repo_path(repo_path) {}
 
 void GitBehindOperation::process() {
-    git_repository *repo = nullptr;
+    git_repository* repo = nullptr;
 
     int return_code = git_repository_open(&repo, m_repo_path.toUtf8());
     if (return_code) {
@@ -16,7 +16,7 @@ void GitBehindOperation::process() {
         return;
     }
 
-    git_revwalk *refwalk;
+    git_revwalk* refwalk;
     git_revwalk_new(&refwalk, repo);
     git_revwalk_push_ref(refwalk, "refs/remotes/origin/master");  // <- remote
     git_revwalk_hide_ref(refwalk, "refs/heads/master");           // <- local

@@ -15,11 +15,11 @@ class BrowserWindow : public QMainWindow {
     Q_OBJECT
 
    public:
-    explicit BrowserWindow(const QString &title, QWidget *parent = nullptr);
+    explicit BrowserWindow(const QString& title, QWidget* parent = nullptr);
     ~BrowserWindow();
 
-    BrowserWidget *browserWidget() const;
-    BrowserAddressBar *addressBar() const;
+    BrowserWidget* browserWidget() const;
+    BrowserAddressBar* addressBar() const;
 
    public slots:
     void show();
@@ -33,18 +33,18 @@ class BrowserWindow : public QMainWindow {
     void stopTriggered();
     void forwardTriggered();
     void backTriggered();
-    void globalWidgetPositionChanged(const QPoint &new_position);
+    void globalWidgetPositionChanged(const QPoint& new_position);
 
     void windowMoved();
     void windowActivated();
 
    protected:
-    bool event(QEvent *event);
+    bool event(QEvent* event);
 
    private:
-    Ui::BrowserWindow *m_ui;
-    BrowserWidget *m_browser_widget;
-    BrowserAddressBar *m_adressbar;
+    Ui::BrowserWindow* m_ui;
+    BrowserWidget* m_browser_widget;
+    BrowserAddressBar* m_adressbar;
 };
 
 #endif  // BFP__GUI__BROWSER_WINDOW_H

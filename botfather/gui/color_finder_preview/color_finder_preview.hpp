@@ -9,8 +9,8 @@
 class ColorFinderPreview : public QWidget {
     Q_OBJECT
    public:
-    explicit ColorFinderPreview(const QString &file_name,
-                                QWidget *parent = nullptr);
+    explicit ColorFinderPreview(const QString& file_name,
+                                QWidget* parent = nullptr);
 
    public slots:
     void updateColors(int min_h, int min_s, int min_v, int max_h, int max_s,
@@ -18,7 +18,7 @@ class ColorFinderPreview : public QWidget {
 
    private:
     cv::Mat original;
-    QLabel *label;
+    QLabel* label;
 };
 
 #endif  // COLORFINDERPREVIEW_HPP

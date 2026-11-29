@@ -1,10 +1,10 @@
 #include "margins_prototype.hpp"
 
 #define THIS_MARGINS() qscriptvalue_cast<QMargins>(thisObject())
-#define THIS_MARGINS_P() qscriptvalue_cast<QMargins *>(thisObject())
+#define THIS_MARGINS_P() qscriptvalue_cast<QMargins*>(thisObject())
 
-QScriptValue MarginsPrototype::constructor(QScriptContext *context,
-                                           QScriptEngine *engine) {
+QScriptValue MarginsPrototype::constructor(QScriptContext* context,
+                                           QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QMargins());
     }
@@ -45,12 +45,12 @@ void MarginsPrototype::setBottom(int bottom) {
     THIS_MARGINS_P()->setBottom(bottom);
 }
 
-QMargins MarginsPrototype::marginsAdded(const QMargins &other_margins) const {
+QMargins MarginsPrototype::marginsAdded(const QMargins& other_margins) const {
     return THIS_MARGINS() + other_margins;
 }
 
 QMargins MarginsPrototype::marginsSubtracted(
-    const QMargins &other_margins) const {
+    const QMargins& other_margins) const {
     return THIS_MARGINS() - other_margins;
 }
 

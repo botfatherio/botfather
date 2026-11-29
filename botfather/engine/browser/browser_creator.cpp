@@ -9,9 +9,9 @@
 
 #include "browser_util.hpp"
 
-CefRefPtr<CefBrowser> BrowserCreator::createBrowserSync(const QSize &size) {
+CefRefPtr<CefBrowser> BrowserCreator::createBrowserSync(const QSize& size) {
     CefRefPtr<CefBrowser> browser;
-    BrowserCreator *browser_creator = new BrowserCreator(size);
+    BrowserCreator* browser_creator = new BrowserCreator(size);
 
     if (CefCurrentlyOn(TID_UI)) {
         qDebug() << "Creating browser from main thread";
@@ -25,7 +25,7 @@ CefRefPtr<CefBrowser> BrowserCreator::createBrowserSync(const QSize &size) {
         // Run a local event loop until the browser is ready. Then continue the
         // control flow.
 
-        QEventLoop *event_loop = new QEventLoop;
+        QEventLoop* event_loop = new QEventLoop;
         browser_creator->moveToThread(QApplication::instance()->thread());
 
         BrowserUtil::runInMainThread([browser_creator, event_loop]() {
@@ -43,7 +43,7 @@ CefRefPtr<CefBrowser> BrowserCreator::createBrowserSync(const QSize &size) {
     return browser;
 }
 
-BrowserCreator::BrowserCreator(const QSize &size, QObject *parent)
+BrowserCreator::BrowserCreator(const QSize& size, QObject* parent)
     : QObject(parent), m_browser_size(size) {}
 
 CefRefPtr<CefBrowser> BrowserCreator::browser() const { return m_browser; }
@@ -51,7 +51,7 @@ CefRefPtr<CefBrowser> BrowserCreator::browser() const { return m_browser; }
 void BrowserCreator::process() {
     CEF_REQUIRE_UI_THREAD();
 
-    BrowserClient *browser_client = new BrowserClient(m_browser_size);
+    BrowserClient* browser_client = new BrowserClient(m_browser_size);
     CefRefPtr<BrowserClient> handler(browser_client);
     CefBrowserSettings browser_settings;
 

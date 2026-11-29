@@ -7,28 +7,28 @@
 class BotRepo {
    public:
     BotRepo() {}
-    BotRepo(const QString &id, const QString &name, const QString &developer,
-            const QString &description, const QString &platform,
-            const QString &git_url);
+    BotRepo(const QString& id, const QString& name, const QString& developer,
+            const QString& description, const QString& platform,
+            const QString& git_url);
     bool isValid() const;
 
     QString id() const;
-    void setId(const QString &id);
+    void setId(const QString& id);
 
     QString name() const;
-    void setName(const QString &name);
+    void setName(const QString& name);
 
     QString developer() const;
-    void setDeveloper(const QString &developer);
+    void setDeveloper(const QString& developer);
 
     QString description() const;
-    void setDescription(const QString &description);
+    void setDescription(const QString& description);
 
     QString platform() const;
-    void setPlatform(const QString &platform);
+    void setPlatform(const QString& platform);
 
     QString gitUrl() const;
-    void setGitUrl(const QString &git_url);
+    void setGitUrl(const QString& git_url);
 
    private:
     QString m_id;

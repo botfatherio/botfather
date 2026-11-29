@@ -7,7 +7,7 @@
 #include "../scriptmanager/git_progress_dialog.hpp"
 #include "ui_bot_updates_widget.h"
 
-BotUpdatesWidget::BotUpdatesWidget(Bot *bot, QWidget *parent)
+BotUpdatesWidget::BotUpdatesWidget(Bot* bot, QWidget* parent)
     : QWidget(parent), ui(new Ui::BotUpdatesWidget), m_bot(bot) {
     ui->setupUi(this);
     m_bot_settings = new QSettings(bot->settingsPath(), QSettings::IniFormat);
@@ -48,7 +48,7 @@ void BotUpdatesWidget::updateTheBot() {
     ui->update_button->setDisabled(true);
     ui->update_button->clearFocus();  // looks weird otherwise
 
-    GitProgressDialog *git_progress_dialog = new GitProgressDialog(this);
+    GitProgressDialog* git_progress_dialog = new GitProgressDialog(this);
     connect(git_progress_dialog, &GitProgressDialog::accepted, this,
             &BotUpdatesWidget::checkForUpdates);
     connect(git_progress_dialog, &GitProgressDialog::rejected, this,
@@ -64,7 +64,7 @@ void BotUpdatesWidget::resetProgressIndicators() {
     ui->update_button->setEnabled(true);
 }
 
-void BotUpdatesWidget::botStatusChanged(const Bot::Status &status) {
+void BotUpdatesWidget::botStatusChanged(const Bot::Status& status) {
     switch (status) {
         case Bot::Status::Outdated:
             ui->update_button->show();

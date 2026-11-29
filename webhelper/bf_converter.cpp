@@ -9,7 +9,7 @@
 #include <QJsonObject>
 
 QJsonValue BFConverter::CefV8ValueToQJsonValue(
-    const CefRefPtr<CefV8Value> &cef_v8_value) {
+    const CefRefPtr<CefV8Value>& cef_v8_value) {
     if (!cef_v8_value->IsValid()) {
         return QJsonValue(QJsonValue::Undefined);
     }
@@ -76,7 +76,7 @@ QJsonValue BFConverter::CefV8ValueToQJsonValue(
             return QJsonValue(object);
         }
 
-        for (const CefString &key : keys) {
+        for (const CefString& key : keys) {
             QString q_string_key = QString::fromStdString(key.ToString());
             object.insert(q_string_key, BFConverter::CefV8ValueToQJsonValue(
                                             cef_v8_value->GetValue(key)));
@@ -97,7 +97,7 @@ QJsonValue BFConverter::CefV8ValueToQJsonValue(
 }
 
 QString BFConverter::CefV8ValueToCompactJsonQString(
-    const CefRefPtr<CefV8Value> &cef_v8_value) {
+    const CefRefPtr<CefV8Value>& cef_v8_value) {
     QJsonValue json_value(BFConverter::CefV8ValueToQJsonValue(cef_v8_value));
     QJsonObject root_object;
     root_object.insert("ROOT", json_value);
@@ -107,7 +107,7 @@ QString BFConverter::CefV8ValueToCompactJsonQString(
 }
 
 QVariant BFConverter::CefV8ValueToQVariant(
-    const CefRefPtr<CefV8Value> &cef_v8_value) {
+    const CefRefPtr<CefV8Value>& cef_v8_value) {
     if (!cef_v8_value->IsValid()) {
         return QVariant(QJsonValue(QJsonValue::Undefined));
     }
@@ -172,7 +172,7 @@ QVariant BFConverter::CefV8ValueToQVariant(
             return object;
         }
 
-        for (const CefString &key : keys) {
+        for (const CefString& key : keys) {
             QString q_string_key = QString::fromStdString(key.ToString());
             object.insert(q_string_key, BFConverter::CefV8ValueToQVariant(
                                             cef_v8_value->GetValue(key)));
@@ -193,18 +193,18 @@ QVariant BFConverter::CefV8ValueToQVariant(
 }
 
 CefRefPtr<CefBinaryValue> BFConverter::QVariantToCefBinaryValue(
-    const QVariant &variant) {
+    const QVariant& variant) {
     QByteArray byte_array;
     QDataStream data_stream(&byte_array, QIODevice::WriteOnly);
 
     data_stream << variant;
 
-    const void *cvp = static_cast<const void *>(byte_array.data());
+    const void* cvp = static_cast<const void*>(byte_array.data());
     return CefBinaryValue::Create(cvp, (size_t)byte_array.length());
 }
 
 QCborValue BFConverter::CefV8ValueToQCborValue(
-    const CefRefPtr<CefV8Value> &cef_v8_value) {
+    const CefRefPtr<CefV8Value>& cef_v8_value) {
     if (!cef_v8_value->IsValid()) {
         return QCborValue(QCborValue::Invalid);
     }
@@ -269,7 +269,7 @@ QCborValue BFConverter::CefV8ValueToQCborValue(
             return object;
         }
 
-        for (const CefString &key : keys) {
+        for (const CefString& key : keys) {
             QString q_string_key = QString::fromStdString(key.ToString());
             object.insert(q_string_key, BFConverter::CefV8ValueToQCborValue(
                                             cef_v8_value->GetValue(key)));
@@ -292,6 +292,6 @@ QCborValue BFConverter::CefV8ValueToQCborValue(
 CefRefPtr<CefBinaryValue> BFConverter::QCborValueToCefBinaryValue(
     QCborValue cbor_value) {
     QByteArray byte_array = cbor_value.toCbor();
-    const void *cvp = static_cast<const void *>(byte_array.data());
+    const void* cvp = static_cast<const void*>(byte_array.data());
     return CefBinaryValue::Create(cvp, (size_t)byte_array.length());
 }

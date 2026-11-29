@@ -3,10 +3,10 @@
 #include <QtMath>
 
 #define THIS_POINT() qscriptvalue_cast<QPoint>(thisObject())
-#define THIS_POINT_P() qscriptvalue_cast<QPoint *>(thisObject())
+#define THIS_POINT_P() qscriptvalue_cast<QPoint*>(thisObject())
 
-QScriptValue PointPrototype::constructor(QScriptContext *context,
-                                         QScriptEngine *engine) {
+QScriptValue PointPrototype::constructor(QScriptContext* context,
+                                         QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QPoint());
     }
@@ -29,19 +29,19 @@ int PointPrototype::getY() const { return THIS_POINT().y(); }
 
 void PointPrototype::setY(int y) { THIS_POINT_P()->setY(y); }
 
-QPoint PointPrototype::pointAdded(const QPoint &other_point) const {
+QPoint PointPrototype::pointAdded(const QPoint& other_point) const {
     return THIS_POINT() + other_point;
 }
 
-QPoint PointPrototype::pointSubtracted(const QPoint &other_point) const {
+QPoint PointPrototype::pointSubtracted(const QPoint& other_point) const {
     return THIS_POINT() - other_point;
 }
 
-int PointPrototype::dotProduct(const QPoint &other_point) const {
+int PointPrototype::dotProduct(const QPoint& other_point) const {
     return QPoint::dotProduct(THIS_POINT(), other_point);
 }
 
-int PointPrototype::distanceTo(const QPoint &other_point) const {
+int PointPrototype::distanceTo(const QPoint& other_point) const {
     int diff_x = other_point.x() - THIS_POINT().x();
     int diff_y = other_point.y() - THIS_POINT().y();
     return qSqrt(qPow(diff_x, 2) + qPow(diff_y, 2));

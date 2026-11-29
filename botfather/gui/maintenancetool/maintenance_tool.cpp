@@ -3,7 +3,7 @@
 #include <QDebug>
 #include <QStandardPaths>
 
-MaintenanceTool::MaintenanceTool(QObject *parent) : QObject(parent) {}
+MaintenanceTool::MaintenanceTool(QObject* parent) : QObject(parent) {}
 
 QString MaintenanceTool::filePath() {
     return QStandardPaths::findExecutable("maintenancetool", {"./"});
@@ -12,7 +12,7 @@ QString MaintenanceTool::filePath() {
 bool MaintenanceTool::exists() { return !filePath().isEmpty(); }
 
 void MaintenanceTool::checkForUpdates() {
-    QProcess *process = getPreparedProcess();
+    QProcess* process = getPreparedProcess();
     connect(
         process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
         [this, process](int, QProcess::ExitStatus exit_status) {
@@ -31,8 +31,8 @@ void MaintenanceTool::startDetachedAsUpdater() {
     }
 }
 
-QProcess *MaintenanceTool::getPreparedProcess() {
-    QProcess *process = new QProcess(this);
+QProcess* MaintenanceTool::getPreparedProcess() {
+    QProcess* process = new QProcess(this);
     connect(process, &QProcess::started, this, &MaintenanceTool::started);
     connect(process, &QProcess::errorOccurred, this,
             &MaintenanceTool::errorsOccured);

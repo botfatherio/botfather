@@ -11,7 +11,7 @@ class DesktopPrivate;
 class Desktop : public QObject {
     Q_OBJECT
    public:
-    Desktop(QObject *parent = nullptr);
+    Desktop(QObject* parent = nullptr);
     ~Desktop();
 
     enum MouseButtons {
@@ -27,16 +27,16 @@ class Desktop : public QObject {
     void holdMouse(Desktop::MouseButtons button);
     void releaseMouse(Desktop::MouseButtons button);
 
-    void pressKey(const QString &key);
-    void holdKey(const QString &key);
-    void releaseKey(const QString &key);
+    void pressKey(const QString& key);
+    void holdKey(const QString& key);
+    void releaseKey(const QString& key);
 
-    void warpCursor(const QPoint &position);
-    bool getCursorPosition(int *x, int *y);
+    void warpCursor(const QPoint& position);
+    bool getCursorPosition(int* x, int* y);
 
     void scroll(int units, bool horizontal);
 
-    bool keyExists(const QString &key);
+    bool keyExists(const QString& key);
 
    private:
     QScopedPointer<DesktopPrivate> const pimpl;

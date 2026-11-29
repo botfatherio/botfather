@@ -8,7 +8,7 @@
 namespace BFDebugTools {
 // Sends a debug message to the browser process, where it will be printed to the
 // console.
-void debug(CefRefPtr<CefBrowser> browser, const QString &message);
+void debug(CefRefPtr<CefBrowser> browser, const QString& message);
 }  // namespace BFDebugTools
 
 #endif  // BF_DEBUG_TOOLS_HPP

@@ -1,10 +1,10 @@
 #include "url_prototype.hpp"
 
 #define THIS_URL() qscriptvalue_cast<QUrl>(thisObject())
-#define THIS_URL_P() qscriptvalue_cast<QUrl *>(thisObject())
+#define THIS_URL_P() qscriptvalue_cast<QUrl*>(thisObject())
 
-QScriptValue UrlPrototype::constructor(QScriptContext *context,
-                                       QScriptEngine *engine) {
+QScriptValue UrlPrototype::constructor(QScriptContext* context,
+                                       QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(QUrl());
     }
@@ -23,7 +23,7 @@ bool UrlPrototype::isValid() const { return THIS_URL().isValid(); }
 
 QString UrlPrototype::getScheme() const { return THIS_URL().scheme(); }
 
-void UrlPrototype::setScheme(const QString &scheme) {
+void UrlPrototype::setScheme(const QString& scheme) {
     THIS_URL_P()->setScheme(scheme);
 }
 
@@ -31,7 +31,7 @@ QString UrlPrototype::getUsername() const {
     return THIS_URL().userName(QUrl::FullyDecoded);
 }
 
-void UrlPrototype::setUsername(const QString &username) {
+void UrlPrototype::setUsername(const QString& username) {
     THIS_URL_P()->setUserName(username);
 }
 
@@ -39,7 +39,7 @@ QString UrlPrototype::getPassword() const {
     return THIS_URL().password(QUrl::FullyDecoded);
 }
 
-void UrlPrototype::setPassword(const QString &password) {
+void UrlPrototype::setPassword(const QString& password) {
     THIS_URL_P()->setPassword(password);
 }
 
@@ -47,7 +47,7 @@ QString UrlPrototype::getHost() const {
     return THIS_URL().host(QUrl::FullyDecoded);
 }
 
-void UrlPrototype::setHost(const QString &host) { THIS_URL_P()->setHost(host); }
+void UrlPrototype::setHost(const QString& host) { THIS_URL_P()->setHost(host); }
 
 int UrlPrototype::getPort() const { return THIS_URL().port(-1); }
 
@@ -57,7 +57,7 @@ QString UrlPrototype::getPath() const {
     return THIS_URL().path(QUrl::FullyDecoded);
 }
 
-void UrlPrototype::setPath(const QString &path) { THIS_URL_P()->setPath(path); }
+void UrlPrototype::setPath(const QString& path) { THIS_URL_P()->setPath(path); }
 
 bool UrlPrototype::hasQuery() const { return THIS_URL().hasQuery(); }
 
@@ -65,7 +65,7 @@ QString UrlPrototype::getQuery() const {
     return THIS_URL().query(QUrl::PrettyDecoded);
 }
 
-void UrlPrototype::setQuery(const QString &query) {
+void UrlPrototype::setQuery(const QString& query) {
     THIS_URL_P()->setQuery(query);
 }
 
@@ -75,7 +75,7 @@ QString UrlPrototype::getFragment() const {
     return THIS_URL().fragment(QUrl::PrettyDecoded);
 }
 
-void UrlPrototype::setFragment(const QString &fragment) {
+void UrlPrototype::setFragment(const QString& fragment) {
     THIS_URL_P()->setFragment(fragment);
 }
 
@@ -87,11 +87,11 @@ QString UrlPrototype::getAuthority() const {
     return THIS_URL().authority(QUrl::PrettyDecoded);
 }
 
-bool UrlPrototype::isParentOf(const QUrl &child_url) const {
+bool UrlPrototype::isParentOf(const QUrl& child_url) const {
     return THIS_URL().isParentOf(child_url);
 }
 
-QUrl UrlPrototype::resolved(const QString &relative) {
+QUrl UrlPrototype::resolved(const QString& relative) {
     return THIS_URL().resolved(QUrl(relative));
 }
 

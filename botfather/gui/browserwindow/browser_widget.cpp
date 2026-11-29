@@ -3,7 +3,7 @@
 #include <QDebug>
 #include <QMouseEvent>
 
-BrowserWidget::BrowserWidget(QWidget *parent) : QLabel(parent) {
+BrowserWidget::BrowserWidget(QWidget* parent) : QLabel(parent) {
     // Attract mouse and keyboard events.
     setMouseTracking(true);
     setFocusPolicy(Qt::ClickFocus);
@@ -15,24 +15,24 @@ void BrowserWidget::emitGlobalPosition() {
     emit globalPositionChanged(mapToGlobal(QPoint(0, 0)));
 }
 
-void BrowserWidget::mousePressEvent(QMouseEvent *event) {
+void BrowserWidget::mousePressEvent(QMouseEvent* event) {
     emit mousePressed(event->pos(), event->button());
 }
 
-void BrowserWidget::mouseReleaseEvent(QMouseEvent *event) {
+void BrowserWidget::mouseReleaseEvent(QMouseEvent* event) {
     emit mouseReleased(event->pos(), event->button());
 }
 
-void BrowserWidget::mouseMoveEvent(QMouseEvent *event) {
+void BrowserWidget::mouseMoveEvent(QMouseEvent* event) {
     emit mouseMoved(event->pos());
 }
 
-void BrowserWidget::wheelEvent(QWheelEvent *event) {
+void BrowserWidget::wheelEvent(QWheelEvent* event) {
     emit wheelScrolled(event->position().toPoint(), event->angleDelta());
 }
 
-void BrowserWidget::keyPressEvent(QKeyEvent *event) { emit keyPressed(event); }
+void BrowserWidget::keyPressEvent(QKeyEvent* event) { emit keyPressed(event); }
 
-void BrowserWidget::keyReleaseEvent(QKeyEvent *event) {
+void BrowserWidget::keyReleaseEvent(QKeyEvent* event) {
     emit keyReleased(event);
 }

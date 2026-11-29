@@ -20,7 +20,7 @@ class BrowserClient : public QObject,
     Q_OBJECT
 
    public:
-    explicit BrowserClient(const QSize &size);
+    explicit BrowserClient(const QSize& size);
     CefRefPtr<CefLifeSpanHandler> GetLifeSpanHandler() OVERRIDE { return this; }
     CefRefPtr<CefRenderHandler> GetRenderHandler() OVERRIDE { return this; }
     CefRefPtr<CefLoadHandler> GetLoadHandler() OVERRIDE { return this; }
@@ -31,16 +31,16 @@ class BrowserClient : public QObject,
         CefRefPtr<CefProcessMessage> message) override;
 
    public slots:
-    void setScreenPointOffset(const QPoint &offset);
+    void setScreenPointOffset(const QPoint& offset);
 
    signals:
-    void paintSignal(const QImage &browser_image);
+    void paintSignal(const QImage& browser_image);
     void pluginCrashedSignal();
     void rendererCrashedSignal();
     void browserClosedSignal();
     void loadingStateChanged(bool is_loading, bool can_go_back,
                              bool can_go_forward);
-    void finishedLoadingUrl(const QString &url);
+    void finishedLoadingUrl(const QString& url);
     void evalJavascriptResultReady(QString result_id, bool success,
                                    QCborValue result, QVariantMap exception);
 

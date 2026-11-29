@@ -15,16 +15,16 @@ class BotLogWidget : public QWidget {
     Q_OBJECT
 
    public:
-    explicit BotLogWidget(Bot *bot, QWidget *parent = nullptr);
+    explicit BotLogWidget(Bot* bot, QWidget* parent = nullptr);
     ~BotLogWidget();
 
    public slots:
-    void log(const QString &message, const Engine::LogSource &source);
+    void log(const QString& message, const Engine::LogSource& source);
     void saveLogToFile();
 
    private:
-    Ui::BotLogWidget *m_ui;
-    QSettings *m_bot_settings;
+    Ui::BotLogWidget* m_ui;
+    QSettings* m_bot_settings;
 };
 
 #endif  // BOTLOGWIDGET_H

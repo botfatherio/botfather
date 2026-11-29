@@ -14,7 +14,7 @@ class BotSettingsWidget : public QWidget {
     Q_OBJECT
 
    public:
-    explicit BotSettingsWidget(Bot *bot, QWidget *parent = nullptr);
+    explicit BotSettingsWidget(Bot* bot, QWidget* parent = nullptr);
     ~BotSettingsWidget();
 
    public slots:
@@ -25,8 +25,8 @@ class BotSettingsWidget : public QWidget {
     void settingsChanged();
 
    private:
-    Ui::BotSettingsWidget *m_ui;
-    QSettings *m_bot_settings;
+    Ui::BotSettingsWidget* m_ui;
+    QSettings* m_bot_settings;
 };
 
 #endif  // BOTSETTINGSWIDGET_H

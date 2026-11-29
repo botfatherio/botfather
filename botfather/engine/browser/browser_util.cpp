@@ -5,7 +5,7 @@
 #include <QScriptEngine>
 
 void BrowserUtil::runInMainThread(std::function<void()> callback) {
-    QTimer *timer = new QTimer;
+    QTimer* timer = new QTimer;
     timer->setSingleShot(true);
     timer->moveToThread(QApplication::instance()->thread());
 
@@ -27,9 +27,9 @@ void BrowserUtil::runAfterQtEventLoopStarted(std::function<void()> callback) {
 }
 
 QByteArray BrowserUtil::convertCefBinaryValueToQByteArray(
-    const CefRefPtr<CefBinaryValue> &cef_binary_value) {
+    const CefRefPtr<CefBinaryValue>& cef_binary_value) {
     size_t buffer_size = cef_binary_value->GetSize();
-    char *buffer = new char[buffer_size];
+    char* buffer = new char[buffer_size];
 
     cef_binary_value->GetData(buffer, buffer_size, 0);
     QByteArray byte_array(buffer, static_cast<int>(buffer_size));
@@ -38,8 +38,8 @@ QByteArray BrowserUtil::convertCefBinaryValueToQByteArray(
     return byte_array;
 }
 
-QScriptValue BrowserUtil::convertToQScriptValue(QScriptEngine *engine,
-                                                const QCborValue &cbor_value) {
+QScriptValue BrowserUtil::convertToQScriptValue(QScriptEngine* engine,
+                                                const QCborValue& cbor_value) {
     if (cbor_value.isInvalid()) {
         return QScriptValue(QScriptValue::NullValue);
     }

@@ -3,16 +3,16 @@
 #include <QCoreApplication>
 #include <QDebug>
 
-GitCloneOperation::GitCloneOperation(const QString &repo_url,
-                                     const QString &dir_path,
-                                     const QString &branch)
+GitCloneOperation::GitCloneOperation(const QString& repo_url,
+                                     const QString& dir_path,
+                                     const QString& branch)
     : AbstractGitOperation(),
       m_repo_url(repo_url),
       m_dir_path(dir_path),
       m_branch(branch) {}
 
 void GitCloneOperation::process() {
-    git_repository *repo = nullptr;
+    git_repository* repo = nullptr;
     git_clone_options clone_opts = GIT_CLONE_OPTIONS_INIT;
 
     clone_opts.checkout_branch =

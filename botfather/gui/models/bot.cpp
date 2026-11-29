@@ -7,10 +7,10 @@
 #include "../../git/git_behind_operation.hpp"
 #include "../../git/git_fetch_operation.hpp"
 
-Bot::Bot(QObject *parent) : QObject(parent) {}
+Bot::Bot(QObject* parent) : QObject(parent) {}
 
-Bot::Bot(const QString &path, const QString &name, const QString &repo,
-         const QString &branch, QObject *parent)
+Bot::Bot(const QString& path, const QString& name, const QString& repo,
+         const QString& branch, QObject* parent)
     : Bot(parent) {
     m_path = path;
     m_name = name;
@@ -33,29 +33,29 @@ bool Bot::isUpdatable() const {
 
 Bot::Status Bot::status() const { return m_status; }
 
-void Bot::setStatus(const Status &status) {
+void Bot::setStatus(const Status& status) {
     m_status = status;
     emit statusChanged(status);
 }
 
 QString Bot::path() const { return m_path; }
 
-void Bot::setPath(const QString &path) { m_path = path; }
+void Bot::setPath(const QString& path) { m_path = path; }
 
 QString Bot::name() const { return m_name; }
 
-void Bot::setName(const QString &name) {
+void Bot::setName(const QString& name) {
     m_name = name;
     emit nameChanged(name);
 }
 
 QString Bot::repo() const { return m_repo; }
 
-void Bot::setRepo(const QString &repo) { m_repo = repo; }
+void Bot::setRepo(const QString& repo) { m_repo = repo; }
 
 QString Bot::branch() const { return m_branch; }
 
-void Bot::setBranch(const QString &branch) { m_branch = branch; }
+void Bot::setBranch(const QString& branch) { m_branch = branch; }
 
 QString Bot::scriptPath() const {
     QDir repo_dir(path());
@@ -157,14 +157,14 @@ void Bot::checkStatus() {
     // To check whether the script is outdated we first have to fetch from the
     // remote. After doing so we can calculate the differences to the remote.
 
-    QThread *fetch_thread =
+    QThread* fetch_thread =
         new QThread;  // Don't give it a parent, otherwise the app will crash
                       // when the parent gets destroyed before the thread
                       // finished.
     fetch_thread->setObjectName(
         QString("GitFetchOperation Thread for %0").arg(path()));
 
-    GitFetchOperation *fetch_op = new GitFetchOperation(path());
+    GitFetchOperation* fetch_op = new GitFetchOperation(path());
     fetch_op->moveToThread(fetch_thread);
 
     connect(fetch_thread, &QThread::started, fetch_op,
@@ -176,14 +176,14 @@ void Bot::checkStatus() {
     connect(fetch_thread, &QThread::finished, fetch_thread,
             &QThread::deleteLater);
 
-    QThread *behind_thread =
+    QThread* behind_thread =
         new QThread;  // Don't give it a parent, otherwise the app will crash
                       // when the parent gets destroyed before the thread
                       // finished.
     behind_thread->setObjectName(
         QString("GitBehindOperation Thread for %0").arg(path()));
 
-    GitBehindOperation *behind_op = new GitBehindOperation(path());
+    GitBehindOperation* behind_op = new GitBehindOperation(path());
     behind_op->moveToThread(behind_thread);
 
     connect(behind_thread, &QThread::started, behind_op,

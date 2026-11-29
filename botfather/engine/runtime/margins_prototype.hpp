@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QMargins)
-Q_DECLARE_METATYPE(QMargins *)
+Q_DECLARE_METATYPE(QMargins*)
 
 class MarginsPrototype : public AbstractPrototype {
     Q_OBJECT
@@ -17,8 +17,8 @@ class MarginsPrototype : public AbstractPrototype {
     Q_PROPERTY(int bottom READ getBottom WRITE setBottom)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns true if all margins are is 0; otherwise returns false.
@@ -60,12 +60,12 @@ class MarginsPrototype : public AbstractPrototype {
     // Returns a QMargins object that is the sum of other_margins and this
     // margins object; each component is added separately.
     // http://doc.qt.io/qt-5/qmargins.html#operator-2b
-    Q_INVOKABLE QMargins marginsAdded(const QMargins &other_margins) const;
+    Q_INVOKABLE QMargins marginsAdded(const QMargins& other_margins) const;
 
     // Returns a QMargins object that is formed by subtracting other_margins
     // from this margins object; each component is subtracted separately.
     // http://doc.qt.io/qt-5/qmargins.html#operator-
-    Q_INVOKABLE QMargins marginsSubtracted(const QMargins &other_margins) const;
+    Q_INVOKABLE QMargins marginsSubtracted(const QMargins& other_margins) const;
 
     Q_INVOKABLE QString toString() const;
 };

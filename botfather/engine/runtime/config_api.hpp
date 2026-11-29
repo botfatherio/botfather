@@ -13,7 +13,7 @@ class ConfigAPI : public AbstractAPI {
    public:
     using AbstractAPI::AbstractAPI;
 
-    Q_INVOKABLE QVariant getValue(const QString &setting_id) const;
+    Q_INVOKABLE QVariant getValue(const QString& setting_id) const;
 };
 
 #endif  // CONFIG_API_H

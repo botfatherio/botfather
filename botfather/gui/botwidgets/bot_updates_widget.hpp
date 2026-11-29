@@ -14,22 +14,22 @@ class BotUpdatesWidget : public QWidget {
     Q_OBJECT
 
    public:
-    explicit BotUpdatesWidget(Bot *bot, QWidget *parent = nullptr);
+    explicit BotUpdatesWidget(Bot* bot, QWidget* parent = nullptr);
     ~BotUpdatesWidget();
 
    public slots:
     void checkForUpdates();
     void updateTheBot();
     void resetProgressIndicators();
-    void botStatusChanged(const Bot::Status &status);
+    void botStatusChanged(const Bot::Status& status);
 
    signals:
     void botUpdated();
 
    private:
-    Ui::BotUpdatesWidget *ui;
-    QSettings *m_bot_settings;
-    Bot *m_bot;
+    Ui::BotUpdatesWidget* ui;
+    QSettings* m_bot_settings;
+    Bot* m_bot;
 };
 
 #endif  // BOTUPDATESWIDGET_H

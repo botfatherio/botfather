@@ -7,8 +7,8 @@
 #include "blob_tpl.hpp"
 #include "match.hpp"
 
-cv::Mat Vision::isolateColor(const cv::Mat &image, const cv::Scalar &min_hsv,
-                             const cv::Scalar &max_hsv, bool keep_color) {
+cv::Mat Vision::isolateColor(const cv::Mat& image, const cv::Scalar& min_hsv,
+                             const cv::Scalar& max_hsv, bool keep_color) {
     cv::UMat hsv_umat, bgr_result_umat;
     cv::UMat threshold_umat, inverted_threshold;
 
@@ -40,8 +40,8 @@ cv::Mat Vision::isolateColor(const cv::Mat &image, const cv::Scalar &min_hsv,
     return bgr_result_umat.getMat(cv::ACCESS_READ).clone();
 }
 
-int Vision::countDifferentPixels(const cv::Mat &image_1,
-                                 const cv::Mat &image_2) {
+int Vision::countDifferentPixels(const cv::Mat& image_1,
+                                 const cv::Mat& image_2) {
     cv::Mat image_1_gray, image_2_gray, diff;
 
     // Make both images grayscale (for better performance)
@@ -58,8 +58,8 @@ int Vision::countDifferentPixels(const cv::Mat &image_1,
     return cv::countNonZero(diff);
 }
 
-double Vision::histogramSimilarity(const cv::Mat &image_1,
-                                   const cv::Mat &image_2) {
+double Vision::histogramSimilarity(const cv::Mat& image_1,
+                                   const cv::Mat& image_2) {
     cv::Mat hsv_1, hsv_2;
     cv::cvtColor(image_1, hsv_1, cv::COLOR_BGR2HSV);
     cv::cvtColor(image_2, hsv_2, cv::COLOR_BGR2HSV);
@@ -77,7 +77,7 @@ double Vision::histogramSimilarity(const cv::Mat &image_1,
     float h_ranges[] = {0, 180};
     float s_ranges[] = {0, 256};
     float v_ranges[] = {0, 256};
-    const float *ranges[] = {h_ranges, s_ranges, v_ranges};
+    const float* ranges[] = {h_ranges, s_ranges, v_ranges};
 
     int dims = 3;
 
@@ -97,9 +97,9 @@ double Vision::histogramSimilarity(const cv::Mat &image_1,
     return cv::compareHist(hsv_1_hist, hsv_2_hist, cv::HISTCMP_CORREL);
 }
 
-QVector<Match> Vision::findMaskedMatches(const cv::Mat &image,
-                                         const cv::Mat &tpl,
-                                         const cv::Mat &mask, double threshold,
+QVector<Match> Vision::findMaskedMatches(const cv::Mat& image,
+                                         const cv::Mat& tpl,
+                                         const cv::Mat& mask, double threshold,
                                          int max_matches) {
     // Note: Only CV_TM_SQDIFF and CV_TM_CCORR_NORMED accept maskes.
     static const int match_method = cv::TM_CCORR_NORMED;
@@ -210,8 +210,8 @@ QVector<Match> Vision::findMaskedMatches(const cv::Mat &image,
     return matches;
 }
 
-Match Vision::findMaskedMatch(const cv::Mat &image, const cv::Mat &tpl,
-                              const cv::Mat &mask, double threshold) {
+Match Vision::findMaskedMatch(const cv::Mat& image, const cv::Mat& tpl,
+                              const cv::Mat& mask, double threshold) {
     QVector<Match> matches =
         Vision::findMaskedMatches(image, tpl, mask, threshold, 1);
     if (!matches.isEmpty()) {
@@ -220,19 +220,19 @@ Match Vision::findMaskedMatch(const cv::Mat &image, const cv::Mat &tpl,
     return Match();
 }
 
-QVector<Match> Vision::findMatches(const cv::Mat &image, const cv::Mat &tpl,
+QVector<Match> Vision::findMatches(const cv::Mat& image, const cv::Mat& tpl,
                                    double threshold, int max_matches) {
     return Vision::findMaskedMatches(image, tpl, cv::Mat(), threshold,
                                      max_matches);
 }
 
-Match Vision::findMatch(const cv::Mat &image, const cv::Mat &tpl,
+Match Vision::findMatch(const cv::Mat& image, const cv::Mat& tpl,
                         double threshold) {
     return Vision::findMaskedMatch(image, tpl, cv::Mat(), threshold);
 }
 
 QVector<Match> Vision::findBlobs(
-    const cv::Mat &image, const cv::SimpleBlobDetector::Params &blob_params) {
+    const cv::Mat& image, const cv::SimpleBlobDetector::Params& blob_params) {
     cv::UMat image_umat;
     image.copyTo(image_umat);
 
@@ -256,8 +256,8 @@ QVector<Match> Vision::findBlobs(
     return matches;
 }
 
-QImage Vision::markMatches(const QImage &image, const QVector<Match> &matches,
-                           const QColor &color, int thickness) {
+QImage Vision::markMatches(const QImage& image, const QVector<Match>& matches,
+                           const QColor& color, int thickness) {
     QImage result = image;
 
     QPen pen;
@@ -275,13 +275,13 @@ QImage Vision::markMatches(const QImage &image, const QVector<Match> &matches,
     return result;
 }
 
-cv::Mat Vision::qimageToBGRMat(const QImage &qimage) {
+cv::Mat Vision::qimageToBGRMat(const QImage& qimage) {
     switch (qimage.format()) {
         // 8-bit, 4 channel
         case QImage::Format_ARGB32:
         case QImage::Format_ARGB32_Premultiplied: {
             cv::Mat mat(qimage.height(), qimage.width(), CV_8UC4,
-                        const_cast<uchar *>(qimage.bits()),
+                        const_cast<uchar*>(qimage.bits()),
                         static_cast<size_t>(qimage.bytesPerLine()));
 
             return mat.clone();
@@ -290,7 +290,7 @@ cv::Mat Vision::qimageToBGRMat(const QImage &qimage) {
         // 8-bit, 3 channel
         case QImage::Format_RGB32: {
             cv::Mat mat(qimage.height(), qimage.width(), CV_8UC4,
-                        const_cast<uchar *>(qimage.bits()),
+                        const_cast<uchar*>(qimage.bits()),
                         static_cast<size_t>(qimage.bytesPerLine()));
 
             cv::Mat mat_without_alpha;
@@ -302,7 +302,7 @@ cv::Mat Vision::qimageToBGRMat(const QImage &qimage) {
         case QImage::Format_RGB888: {
             QImage swapped = qimage.rgbSwapped();
             return cv::Mat(swapped.height(), swapped.width(), CV_8UC3,
-                           const_cast<uchar *>(swapped.bits()),
+                           const_cast<uchar*>(swapped.bits()),
                            static_cast<size_t>(swapped.bytesPerLine()))
                 .clone();
         }
@@ -310,7 +310,7 @@ cv::Mat Vision::qimageToBGRMat(const QImage &qimage) {
         // 8-bit, 1 channel
         case QImage::Format_Indexed8: {
             cv::Mat mat(qimage.height(), qimage.width(), CV_8UC1,
-                        const_cast<uchar *>(qimage.bits()),
+                        const_cast<uchar*>(qimage.bits()),
                         static_cast<size_t>(qimage.bytesPerLine()));
             return mat.clone();
         }
@@ -323,7 +323,7 @@ cv::Mat Vision::qimageToBGRMat(const QImage &qimage) {
     return cv::Mat();
 }
 
-QImage Vision::cvMatToQImage(const cv::Mat &mat) {
+QImage Vision::cvMatToQImage(const cv::Mat& mat) {
     switch (mat.type()) {
             // 8-bit, 4 channel
         case CV_8UC4: {
@@ -355,6 +355,6 @@ QImage Vision::cvMatToQImage(const cv::Mat &mat) {
     return QImage();
 }
 
-cv::Scalar Vision::qColorToHsvScalar(const QColor &qcolor) {
+cv::Scalar Vision::qColorToHsvScalar(const QColor& qcolor) {
     return cv::Scalar(qcolor.hslHue(), qcolor.hslSaturation(), qcolor.value());
 }

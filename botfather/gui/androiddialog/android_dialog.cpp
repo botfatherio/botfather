@@ -8,12 +8,12 @@
 #include "../../engine/android/adb_wrapper.hpp"
 #include "ui_android_dialog.h"
 
-AndroidDialog::AndroidDialog(QWidget *parent)
+AndroidDialog::AndroidDialog(QWidget* parent)
     : QDialog(parent), ui(new Ui::AndroidDialog) {
     ui->setupUi(this);
     ui->attached_devices->horizontalHeader()->setSectionResizeMode(
         QHeaderView::Stretch);
-    QPushButton *refresh_button =
+    QPushButton* refresh_button =
         ui->button_box->addButton("Refresh", QDialogButtonBox::ActionRole);
 
     connect(refresh_button, SIGNAL(clicked()), this,
@@ -96,17 +96,17 @@ void AndroidDialog::refreshListOfDevicesAttached() {
     for (AdbDeviceInfo device : devices) {
         ui->attached_devices->insertRow(ui->attached_devices->rowCount());
 
-        QTableWidgetItem *serial_number_item =
+        QTableWidgetItem* serial_number_item =
             new QTableWidgetItem(device.getSerialNumber());
         ui->attached_devices->setItem(ui->attached_devices->rowCount() - 1, 0,
                                       serial_number_item);
 
-        QTableWidgetItem *product_item =
+        QTableWidgetItem* product_item =
             new QTableWidgetItem(device.getProduct());
         ui->attached_devices->setItem(ui->attached_devices->rowCount() - 1, 1,
                                       product_item);
 
-        QTableWidgetItem *model_item = new QTableWidgetItem(device.getModel());
+        QTableWidgetItem* model_item = new QTableWidgetItem(device.getModel());
         ui->attached_devices->setItem(ui->attached_devices->rowCount() - 1, 2,
                                       model_item);
     }

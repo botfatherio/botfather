@@ -9,12 +9,12 @@
 #include <QJsonDocument>
 #include <QStandardPaths>
 
-BotListModel::BotListModel(QObject *parent) : QAbstractListModel(parent) {
+BotListModel::BotListModel(QObject* parent) : QAbstractListModel(parent) {
     // Required by the QAbstractItemModel::dataChanged signal
     qRegisterMetaType<QVector<int>>("QVector<int>");
 }
 
-int BotListModel::rowCount(const QModelIndex &parent) const {
+int BotListModel::rowCount(const QModelIndex& parent) const {
     // For list models only the root node (an invalid parent) should return the
     // list's size. For all other (valid) parents, rowCount() should return 0 so
     // that it does not become a tree model.
@@ -25,7 +25,7 @@ int BotListModel::rowCount(const QModelIndex &parent) const {
     return m_bots.size();
 }
 
-int BotListModel::columnCount(const QModelIndex &parent) const {
+int BotListModel::columnCount(const QModelIndex& parent) const {
     if (parent.isValid()) {
         return 0;
     }
@@ -52,7 +52,7 @@ QVariant BotListModel::headerData(int section, Qt::Orientation orientation,
     }
 }
 
-Qt::ItemFlags BotListModel::flags(const QModelIndex &index) const {
+Qt::ItemFlags BotListModel::flags(const QModelIndex& index) const {
     if (!index.isValid()) {
         return Qt::NoItemFlags;
     }
@@ -65,12 +65,12 @@ Qt::ItemFlags BotListModel::flags(const QModelIndex &index) const {
     return QAbstractListModel::flags(index);
 }
 
-QVariant BotListModel::data(const QModelIndex &index, int role) const {
+QVariant BotListModel::data(const QModelIndex& index, int role) const {
     if (!index.isValid()) {
         return QVariant();
     }
 
-    Bot *bot = m_bots.at(index.row());
+    Bot* bot = m_bots.at(index.row());
 
     if (role == Qt::DisplayRole || role == Qt::EditRole) {
         switch (index.column()) {
@@ -101,13 +101,13 @@ QVariant BotListModel::data(const QModelIndex &index, int role) const {
     return QVariant();
 }
 
-bool BotListModel::setData(const QModelIndex &index, const QVariant &value,
+bool BotListModel::setData(const QModelIndex& index, const QVariant& value,
                            int role) {
     if (!index.isValid() || data(index, role) == value) {
         return false;
     }
 
-    Bot *bot = m_bots.at(index.row());
+    Bot* bot = m_bots.at(index.row());
 
     switch (index.column()) {
         case 0:
@@ -128,7 +128,7 @@ bool BotListModel::setData(const QModelIndex &index, const QVariant &value,
 }
 
 bool BotListModel::insertRows(int position, int count,
-                              const QModelIndex &parent) {
+                              const QModelIndex& parent) {
     beginInsertRows(parent, position, position + count - 1);
 
     for (int row = 0; row < count; ++row) {
@@ -140,11 +140,11 @@ bool BotListModel::insertRows(int position, int count,
 }
 
 bool BotListModel::removeRows(int position, int count,
-                              const QModelIndex &parent) {
+                              const QModelIndex& parent) {
     beginRemoveRows(parent, position, position + count - 1);
 
     for (int row = 0; row < count; ++row) {
-        Bot *bot = m_bots.takeAt(position);
+        Bot* bot = m_bots.takeAt(position);
         emit botRemoved(bot->path());
         bot->deleteLater();
     }
@@ -153,7 +153,7 @@ bool BotListModel::removeRows(int position, int count,
     return true;
 }
 
-static bool botNameLess(const Bot *bot1, const Bot *bot2) {
+static bool botNameLess(const Bot* bot1, const Bot* bot2) {
     return bot1->name() < bot2->name();
 }
 
@@ -168,7 +168,7 @@ void BotListModel::sort(int /*column*/, Qt::SortOrder order) {
     emit dataChanged(QModelIndex(), QModelIndex());
 }
 
-void BotListModel::save(const QString &filepath) {
+void BotListModel::save(const QString& filepath) {
     QFileInfo info(filepath);
     if (!QDir().mkpath(info.absolutePath())) {
         qDebug() << "Unable to create the dir path for" << filepath;
@@ -183,7 +183,7 @@ void BotListModel::save(const QString &filepath) {
     }
 
     QJsonArray json_bots_array;
-    for (Bot *bot : m_bots) {
+    for (Bot* bot : m_bots) {
         QJsonObject json_bot_object;
         json_bot_object["name"] = bot->name();
         json_bot_object["path"] = bot->path();
@@ -197,7 +197,7 @@ void BotListModel::save(const QString &filepath) {
     file.close();
 }
 
-void BotListModel::load(const QString &filepath) {
+void BotListModel::load(const QString& filepath) {
     QFile file(filepath);
     if (!file.open(QIODevice::ReadOnly)) {
         qDebug() << "Failed to open" << filepath
@@ -215,7 +215,7 @@ void BotListModel::load(const QString &filepath) {
     }
 
     QJsonArray json_bots_array = json_doc.array();
-    for (const QJsonValue &json_bot_value : json_bots_array) {
+    for (const QJsonValue& json_bot_value : json_bots_array) {
         QJsonObject json_bot_object = json_bot_value.toObject();
         list(json_bot_object["path"].toString(),
              json_bot_object["name"].toString(),
@@ -224,7 +224,7 @@ void BotListModel::load(const QString &filepath) {
     }
 }
 
-void BotListModel::loadLegacy(const QString &filepath) {
+void BotListModel::loadLegacy(const QString& filepath) {
     QFile file(filepath);
     if (!file.open(QIODevice::ReadOnly)) {
         qDebug() << "Failed to open" << filepath
@@ -244,9 +244,9 @@ void BotListModel::loadLegacy(const QString &filepath) {
     file.close();
 }
 
-void BotListModel::list(const QString &path, const QString &name,
-                        const QString &repo, const QString &branch) {
-    Bot *temp_bot = new Bot(path, name, repo, branch);
+void BotListModel::list(const QString& path, const QString& name,
+                        const QString& repo, const QString& branch) {
+    Bot* temp_bot = new Bot(path, name, repo, branch);
     bool is_valid = temp_bot->isValid();
     delete temp_bot;
 
@@ -266,8 +266,8 @@ void BotListModel::list(const QString &path, const QString &name,
     setData(index(rowCount() - 1, 2), repo, Qt::DisplayRole);
     setData(index(rowCount() - 1, 3), branch, Qt::DisplayRole);
 
-    Bot *bot_to_list =
-        qvariant_cast<Bot *>(data(index(rowCount() - 1), BOT_PTR_ROLE));
+    Bot* bot_to_list =
+        qvariant_cast<Bot*>(data(index(rowCount() - 1), BOT_PTR_ROLE));
     emit botListed(bot_to_list);
 }
 
@@ -283,7 +283,7 @@ QString BotListModel::legacyLocation() const {
 
 int BotListModel::numberOfRunningBots() const {
     int number_of_running_bots = 0;
-    for (Bot *bot : m_bots) {
+    for (Bot* bot : m_bots) {
         if (bot->isRunning()) {
             number_of_running_bots++;
         }

@@ -11,7 +11,7 @@ class PreferencesDialog : public QDialog {
     Q_OBJECT
 
    public:
-    explicit PreferencesDialog(QWidget *parent = nullptr);
+    explicit PreferencesDialog(QWidget* parent = nullptr);
     ~PreferencesDialog();
 
    signals:
@@ -26,7 +26,7 @@ class PreferencesDialog : public QDialog {
     void loadConfig();
 
    private:
-    Ui::PreferencesDialog *ui;
+    Ui::PreferencesDialog* ui;
 };
 
 #endif  // BF_GUI_PREFERENCES_DIALOG_H

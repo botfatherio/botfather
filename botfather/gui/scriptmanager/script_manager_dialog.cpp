@@ -17,7 +17,7 @@
 #include "git_progress_dialog.hpp"
 #include "ui_script_manager_dialog.h"
 
-ScriptManagerDialog::ScriptManagerDialog(QWidget *parent)
+ScriptManagerDialog::ScriptManagerDialog(QWidget* parent)
     : QDialog(parent), m_ui(new Ui::ScriptManagerDialog) {
     m_ui->setupUi(this);
     connect(m_ui->button_box, &QDialogButtonBox::accepted, this,
@@ -36,7 +36,7 @@ ScriptManagerDialog::ScriptManagerDialog(QWidget *parent)
             &QPushButton::clicked, this, &ScriptManagerDialog::showHelp);
 
     QRegularExpression https_git_url_regex("https:\\/\\/.*\\.git");
-    QValidator *https_git_url_validator =
+    QValidator* https_git_url_validator =
         new QRegularExpressionValidator(https_git_url_regex, this);
     m_ui->git_url_line_edit->setValidator(https_git_url_validator);
 
@@ -76,11 +76,11 @@ void ScriptManagerDialog::installScript() {
     cloneRepository(bot_path, bot_name, git_url, git_branch);
 }
 
-void ScriptManagerDialog::cloneRepository(const QString &path,
-                                          const QString &name,
-                                          const QString &repo,
-                                          const QString &branch) {
-    GitProgressDialog *dialog = new GitProgressDialog(this);
+void ScriptManagerDialog::cloneRepository(const QString& path,
+                                          const QString& name,
+                                          const QString& repo,
+                                          const QString& branch) {
+    GitProgressDialog* dialog = new GitProgressDialog(this);
     connect(dialog, &GitProgressDialog::cloned,
             [this, path, name, repo, branch]() {
                 emit botCreated(path, name, repo, branch);

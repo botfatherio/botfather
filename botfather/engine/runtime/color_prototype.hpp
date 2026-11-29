@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QColor)
-Q_DECLARE_METATYPE(QColor *)
+Q_DECLARE_METATYPE(QColor*)
 
 class ColorPrototype : public AbstractPrototype {
     Q_OBJECT
@@ -19,8 +19,8 @@ class ColorPrototype : public AbstractPrototype {
     Q_PROPERTY(int value READ getValue)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // Returns true if the color is valid; otherwise returns false.

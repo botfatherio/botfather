@@ -11,7 +11,7 @@
 
 #include "android_settings.hpp"
 
-AdbWrapper::AdbWrapper(QObject *parent, const QString &adb_binary)
+AdbWrapper::AdbWrapper(QObject* parent, const QString& adb_binary)
     : QObject(parent), adb_binary(adb_binary) {}
 
 QString AdbWrapper::preferredAdbBinary() {
@@ -34,7 +34,7 @@ bool AdbWrapper::startAdbServer() {
     return evaluateAdbCommand(args);
 }
 
-bool AdbWrapper::queryForDevices(QVector<AdbDeviceInfo> &devices) {
+bool AdbWrapper::queryForDevices(QVector<AdbDeviceInfo>& devices) {
     QStringList args;
     args << "devices"
          << "-l";
@@ -65,7 +65,7 @@ bool AdbWrapper::queryForDevices(QVector<AdbDeviceInfo> &devices) {
 }
 
 bool AdbWrapper::listPackages(QString serial_number,
-                              QVector<QString> &packages) {
+                              QVector<QString>& packages) {
     QStringList args;
     args << "-s" << serial_number << "shell"
          << "pm"
@@ -143,7 +143,7 @@ bool AdbWrapper::sendTextInput(QString serial_number, QString text) {
     return evaluateAdbCommand(args);
 }
 
-bool AdbWrapper::takeScreenshot(QString serial_number, QImage &screenshot) {
+bool AdbWrapper::takeScreenshot(QString serial_number, QImage& screenshot) {
 #ifdef Q_OS_WIN
     QStringList cap_args;
     cap_args << "-s" << serial_number << "shell"
@@ -192,7 +192,7 @@ bool AdbWrapper::evaluateAdbCommand(QStringList arguments, int timeout_in_ms) {
 }
 
 bool AdbWrapper::evaluateAdbCommand(QStringList arguments,
-                                    QString &standard_output,
+                                    QString& standard_output,
                                     int timeout_in_ms) {
     QByteArray std_out;
     QByteArray std_err;
@@ -203,8 +203,8 @@ bool AdbWrapper::evaluateAdbCommand(QStringList arguments,
 }
 
 QProcess::ProcessError AdbWrapper::executeAdbCommand(QStringList arguments,
-                                                     QString &standard_output,
-                                                     QString &standard_error,
+                                                     QString& standard_output,
+                                                     QString& standard_error,
                                                      int timeout_in_ms) {
     QByteArray std_out;
     QByteArray std_err;
@@ -216,8 +216,8 @@ QProcess::ProcessError AdbWrapper::executeAdbCommand(QStringList arguments,
 }
 
 QProcess::ProcessError AdbWrapper::executeAdbCommand(
-    QStringList arguments, QByteArray &standard_output,
-    QByteArray &standard_error, int timeout_in_ms) {
+    QStringList arguments, QByteArray& standard_output,
+    QByteArray& standard_error, int timeout_in_ms) {
     if (adb_binary.isEmpty()) {
         return QProcess::ProcessError::FailedToStart;
     }

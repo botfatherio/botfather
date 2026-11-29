@@ -31,7 +31,7 @@ void HelperAPI::msleep(int milliseconds) {
     QThread::msleep(static_cast<unsigned long>(milliseconds));
 }
 
-void HelperAPI::playWavSound(const QString &path_to_wav_file) {
+void HelperAPI::playWavSound(const QString& path_to_wav_file) {
     if (!bot()->scriptFileExists(path_to_wav_file)) {
         engine()->currentContext()->throwError(
             QScriptContext::TypeError, "path_to_wav_file does not exist.");
@@ -42,7 +42,7 @@ void HelperAPI::playWavSound(const QString &path_to_wav_file) {
 
 void HelperAPI::stopWavSound() { emit bot() -> stopWavSound(); }
 
-QStringList HelperAPI::qScriptValueToStringList(const QScriptValue &value,
+QStringList HelperAPI::qScriptValueToStringList(const QScriptValue& value,
                                                 bool quote_strings) {
     QStringList strings;
 
@@ -80,8 +80,8 @@ QStringList HelperAPI::qScriptValueToStringList(const QScriptValue &value,
     return strings;
 }
 
-QScriptValue HelperAPI::genericLog(QScriptContext *context,
-                                   QScriptEngine *engine,
+QScriptValue HelperAPI::genericLog(QScriptContext* context,
+                                   QScriptEngine* engine,
                                    Engine::LogSource source) {
     QStringList strings;
 
@@ -95,7 +95,7 @@ QScriptValue HelperAPI::genericLog(QScriptContext *context,
     // function.
 
     QScriptValue callee_data(context->callee().data());
-    HelperAPI *hapi = qobject_cast<HelperAPI *>(callee_data.toQObject());
+    HelperAPI* hapi = qobject_cast<HelperAPI*>(callee_data.toQObject());
     emit hapi->bot()->log(strings.join(" "), source);
 
     // NOTE: Do not delete HelperAPI pointer here. This would delete the
@@ -106,16 +106,16 @@ QScriptValue HelperAPI::genericLog(QScriptContext *context,
     return engine->undefinedValue();
 }
 
-QScriptValue HelperAPI::log(QScriptContext *context, QScriptEngine *engine) {
+QScriptValue HelperAPI::log(QScriptContext* context, QScriptEngine* engine) {
     return HelperAPI::genericLog(context, engine, Engine::LogSource::Script);
 }
 
-QScriptValue HelperAPI::debug(QScriptContext *context, QScriptEngine *engine) {
+QScriptValue HelperAPI::debug(QScriptContext* context, QScriptEngine* engine) {
     return HelperAPI::genericLog(context, engine, Engine::LogSource::Debug);
 }
 
-void HelperAPI::extendGlobalApiObject(QScriptEngine *engine,
-                                      QScriptValue &api_object) {
+void HelperAPI::extendGlobalApiObject(QScriptEngine* engine,
+                                      QScriptValue& api_object) {
     QScriptValue log_function(engine->newFunction(log));
     QScriptValue debug_function(engine->newFunction(debug));
 

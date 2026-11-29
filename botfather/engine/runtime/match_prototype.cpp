@@ -1,10 +1,10 @@
 #include "match_prototype.hpp"
 
 #define THIS_MATCH() qscriptvalue_cast<Match>(thisObject())
-#define THIS_MATCH_P() qscriptvalue_cast<Match *>(thisObject())
+#define THIS_MATCH_P() qscriptvalue_cast<Match*>(thisObject())
 
-QScriptValue MatchPrototype::constructor(QScriptContext *context,
-                                         QScriptEngine *engine) {
+QScriptValue MatchPrototype::constructor(QScriptContext* context,
+                                         QScriptEngine* engine) {
     if (context->argumentCount() == 0) {
         return engine->toScriptValue(Match());
     }
@@ -35,8 +35,8 @@ QRect MatchPrototype::getRect() const {
     return static_cast<QRect>(THIS_MATCH());
 }
 
-void MatchPrototype::setRect(const QRect &new_rect) {
-    Match *match = THIS_MATCH_P();
+void MatchPrototype::setRect(const QRect& new_rect) {
+    Match* match = THIS_MATCH_P();
     match->setTopLeft(new_rect.topLeft());
     match->setBottomRight(new_rect.bottomRight());
 }

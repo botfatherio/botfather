@@ -3,8 +3,8 @@
 #include <QIcon>
 #include <QVBoxLayout>
 
-ColorFinderPreview::ColorFinderPreview(const QString &file_name,
-                                       QWidget *parent)
+ColorFinderPreview::ColorFinderPreview(const QString& file_name,
+                                       QWidget* parent)
     : QWidget(parent) {
     setWindowTitle("Color finder preview");
     setWindowIcon(QIcon("://logo_v2.png"));

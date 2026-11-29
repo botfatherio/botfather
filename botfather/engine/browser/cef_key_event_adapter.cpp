@@ -4,7 +4,7 @@
 
 #include "../common/bf_key_mapper.hpp"
 
-CefKeyEventAdapter::CefKeyEventAdapter(const QKeyEvent *event) {
+CefKeyEventAdapter::CefKeyEventAdapter(const QKeyEvent* event) {
     bool is_keypad_key = event->modifiers() & Qt::KeypadModifier;
 
     modifiers = static_cast<uint32>(
@@ -31,8 +31,8 @@ CefKeyEventAdapter::CefKeyEventAdapter(const QKeyEvent *event) {
 }
 
 CefKeyEventAdapter::CefKeyEventAdapter(
-    const QString &bf_keycode,
-    const Qt::KeyboardModifiers &qt_keyboard_modifiers) {
+    const QString& bf_keycode,
+    const Qt::KeyboardModifiers& qt_keyboard_modifiers) {
     Qt::Key qt_key = BFKeyMapper::mapBFKeycodeToQtKey(bf_keycode);
     bool is_keypad_key = qt_keyboard_modifiers & Qt::KeypadModifier;
 

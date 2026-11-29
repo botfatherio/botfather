@@ -27,8 +27,8 @@
 #include "runtime/url_prototype.hpp"
 #include "runtime/vision_api.hpp"
 
-Engine::Engine(const QString &id, const QString &script_path,
-               const QString &config_ini_path)
+Engine::Engine(const QString& id, const QString& script_path,
+               const QString& config_ini_path)
     : m_id(id), script_path(script_path), m_config_ini_path(config_ini_path) {
     // Otherwise Bot::LogSource can't be used with slots
     qRegisterMetaType<Engine::LogSource>("Engine::LogSource");
@@ -85,26 +85,26 @@ void Engine::runScript() {
     REGISTER_API(script_engine, this, StatsAPI, "Stats");
 
     REGISTER_PROTO(script_engine, TimerPrototype, QElapsedTimer, "Timer");
-    REGISTER_PROTO(script_engine, TimerPrototype, QElapsedTimer *, "Timer");
+    REGISTER_PROTO(script_engine, TimerPrototype, QElapsedTimer*, "Timer");
     REGISTER_PROTO(script_engine, BlobTplPrototype, BlobTpl, "BlobTpl");
-    REGISTER_PROTO(script_engine, BlobTplPrototype, BlobTpl *, "BlobTpl");
+    REGISTER_PROTO(script_engine, BlobTplPrototype, BlobTpl*, "BlobTpl");
     REGISTER_PROTO(script_engine, MarginsPrototype, QMargins, "Margins");
-    REGISTER_PROTO(script_engine, MarginsPrototype, QMargins *, "Margins");
+    REGISTER_PROTO(script_engine, MarginsPrototype, QMargins*, "Margins");
     REGISTER_PROTO(script_engine, PointPrototype, QPoint, "Point");
-    REGISTER_PROTO(script_engine, PointPrototype, QPoint *, "Point");
+    REGISTER_PROTO(script_engine, PointPrototype, QPoint*, "Point");
     REGISTER_PROTO(script_engine, ImagePrototype, QImage, "Image");
-    REGISTER_PROTO(script_engine, ImagePrototype, QImage *, "Image");
+    REGISTER_PROTO(script_engine, ImagePrototype, QImage*, "Image");
     REGISTER_PROTO(script_engine, ColorPrototype, QColor, "Color");
-    REGISTER_PROTO(script_engine, ColorPrototype, QColor *, "Color");
+    REGISTER_PROTO(script_engine, ColorPrototype, QColor*, "Color");
     REGISTER_PROTO(script_engine, MatchPrototype, Match, "Match");
-    REGISTER_PROTO(script_engine, MatchPrototype, Match *, "Match");
+    REGISTER_PROTO(script_engine, MatchPrototype, Match*, "Match");
     REGISTER_PROTO(script_engine, SizePrototype, QSize, "Size");
-    REGISTER_PROTO(script_engine, SizePrototype, QSize *, "Size");
+    REGISTER_PROTO(script_engine, SizePrototype, QSize*, "Size");
     REGISTER_PROTO(script_engine, RectPrototype, QRect, "Rect");
-    REGISTER_PROTO(script_engine, RectPrototype, QRect *, "Rect");
+    REGISTER_PROTO(script_engine, RectPrototype, QRect*, "Rect");
     REGISTER_PROTO(script_engine, UrlPrototype, QUrl, "Url");
-    REGISTER_PROTO(script_engine, UrlPrototype, QUrl *, "Url");
-    REGISTER_PROTO(script_engine, BrowserPrototype, Browser *, "Browser");
+    REGISTER_PROTO(script_engine, UrlPrototype, QUrl*, "Url");
+    REGISTER_PROTO(script_engine, BrowserPrototype, Browser*, "Browser");
     REGISTER_PROTO(script_engine, AndroidPrototype, AndroidDevice, "Android");
     REGISTER_PROTO(script_engine, AndroidPrototype, AndroidDevice*, "Android");
 

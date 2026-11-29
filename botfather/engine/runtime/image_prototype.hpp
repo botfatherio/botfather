@@ -7,7 +7,7 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QImage)
-Q_DECLARE_METATYPE(QImage *)
+Q_DECLARE_METATYPE(QImage*)
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 10, 0)
 #define ImageSizeInBytes(qimage) qimage.byteCount()
@@ -22,8 +22,8 @@ class ImagePrototype : public AbstractPrototype {
     Q_PROPERTY(QSize size READ getSize)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // A null image has all parameters set to zero and no allocated data.
@@ -49,27 +49,27 @@ class ImagePrototype : public AbstractPrototype {
 
     // Load image data from a file (relative paths are considered relative to
     // the script) https://doc.qt.io/qt-5/qimage.html#load
-    Q_INVOKABLE void load(const QString &filepath);
+    Q_INVOKABLE void load(const QString& filepath);
 
     // Save the image (relative paths are considered relative to the script)
     // https://doc.qt.io/qt-5/qimage.html#save
-    Q_INVOKABLE void save(const QString &filepath);
+    Q_INVOKABLE void save(const QString& filepath);
 
     // Fills the entire image with the given color.
     // https://doc.qt.io/qt-5/qimage.html#fill-1
-    Q_INVOKABLE void fill(const QColor &color);
+    Q_INVOKABLE void fill(const QColor& color);
 
     // Returns the color of the pixel at the given position as a QColor.
     // https://doc.qt.io/qt-5/qimage.html#pixelColor
-    Q_INVOKABLE QColor getPixelColor(const QPoint &position) const;
+    Q_INVOKABLE QColor getPixelColor(const QPoint& position) const;
 
     // Sets the color at the given position to color.
     // https://doc.qt.io/qt-5/qimage.html#setPixelColor
-    Q_INVOKABLE void setPixelColor(const QPoint &position, const QColor &color);
+    Q_INVOKABLE void setPixelColor(const QPoint& position, const QColor& color);
 
     // Returns a sub-area of the image as a new image.
     // https://doc.qt.io/qt-5/qimage.html#copy
-    Q_INVOKABLE QImage copy(const QRect &sub_area);
+    Q_INVOKABLE QImage copy(const QRect& sub_area);
 
     // Returns a mirror of the image
     // https://doc.qt.io/qt-5/qimage.html#mirrored
@@ -82,7 +82,7 @@ class ImagePrototype : public AbstractPrototype {
 
     // Creates and returns a mask for this image based on the given color value
     // https://doc.qt.io/qt-5/qimage.html#createMaskFromColor
-    Q_INVOKABLE QImage createMaskFromColor(const QColor &color);
+    Q_INVOKABLE QImage createMaskFromColor(const QColor& color);
 
     // Builds and returns a 1-bpp mask from the alpha buffer in this image.
     // https://doc.qt.io/qt-5/qimage.html#createAlphaMask
@@ -90,17 +90,17 @@ class ImagePrototype : public AbstractPrototype {
 
     // Turns all pixels black which are not in range of min and max. Pixels in
     // range keep their color or will be turned white depending on keep_color.
-    Q_INVOKABLE QImage isolateColorRange(const QColor &min, const QColor &max,
+    Q_INVOKABLE QImage isolateColorRange(const QColor& min, const QColor& max,
                                          bool keep_color = false);
 
     // Returns the number of pixels different on two images of the same size.
     // Compares two same sized images and returns the number pixels they don't
     // have in common.
-    Q_INVOKABLE int countDifferentPixels(const QImage &other_image) const;
+    Q_INVOKABLE int countDifferentPixels(const QImage& other_image) const;
 
     // Calculates the percentage of pixels being the same color and on the same
     // position on both images. Both images must have the same size.
-    Q_INVOKABLE double pixelEquality(const QImage &other_image) const;
+    Q_INVOKABLE double pixelEquality(const QImage& other_image) const;
 
     Q_INVOKABLE QString toString() const;
 };

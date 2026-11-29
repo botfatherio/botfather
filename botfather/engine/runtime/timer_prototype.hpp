@@ -7,15 +7,15 @@
 #include "abstract_prototype.hpp"
 
 Q_DECLARE_METATYPE(QElapsedTimer)
-Q_DECLARE_METATYPE(QElapsedTimer *)
+Q_DECLARE_METATYPE(QElapsedTimer*)
 
 class TimerPrototype : public AbstractPrototype {
     Q_OBJECT
     Q_PROPERTY(qint64 elapsed_time READ getElapsedTime)
 
    public:
-    static QScriptValue constructor(QScriptContext *context,
-                                    QScriptEngine *engine);
+    static QScriptValue constructor(QScriptContext* context,
+                                    QScriptEngine* engine);
     using AbstractPrototype::AbstractPrototype;
 
     // The methods of http://doc.qt.io/qt-5/qelapsedtimer.html have been
@@ -56,7 +56,7 @@ class TimerPrototype : public AbstractPrototype {
     // Returns the number of milliseconds between this QElapsedTimer and other.
     // The return value is -1 if this object or other were invalidated.
     // http://doc.qt.io/qt-5/qelapsedtimer.html#msecsTo
-    Q_INVOKABLE qint64 msecsTo(const QElapsedTimer &other) const;
+    Q_INVOKABLE qint64 msecsTo(const QElapsedTimer& other) const;
 
     Q_INVOKABLE QString toString() const;
 };
