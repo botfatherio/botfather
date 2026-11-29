@@ -10,6 +10,7 @@ set(BOTFATHER_SRCS
     engine/android/adb_device_info.hpp
     engine/android/adb_wrapper.cpp
     engine/android/adb_wrapper.hpp
+    engine/android/android_device.hpp
     engine/android/android_settings.hpp
     engine/browser/browser.cpp
     engine/browser/browser.hpp
@@ -53,8 +54,8 @@ set(BOTFATHER_SRCS
     engine/runtime/abstract_prototype.hpp
     engine/runtime/algorithm_api.cpp
     engine/runtime/algorithm_api.hpp
-    engine/runtime/android_api.cpp
-    engine/runtime/android_api.hpp
+    engine/runtime/android_prototype.cpp
+    engine/runtime/android_prototype.hpp
     engine/runtime/blob_tpl_prototype.cpp
     engine/runtime/blob_tpl_prototype.hpp
     engine/runtime/browser_prototype.cpp

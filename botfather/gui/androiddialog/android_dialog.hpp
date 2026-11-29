@@ -11,15 +11,24 @@ class AndroidDialog : public QDialog {
     Q_OBJECT
 
    public:
-    explicit AndroidDialog(QWidget *parent = 0);
+    explicit AndroidDialog(QWidget *parent = nullptr);
     ~AndroidDialog();
+
+    QString selectedSerialNumber() const;
+
+    void setSelectedSerialNumber(const QString& serial_number);
 
    public slots:
     void refreshListOfDevicesAttached();
-    void save();
+
+   protected:
+    void showEvent(QShowEvent* event) override;
 
    private:
-    Ui::AndroidDialog *ui;
+    void selectRowBySerialNumber(const QString& serial_number);
+
+    Ui::AndroidDialog* ui;
+    QString m_preselected_serial_number;
 };
 
 #endif  // BFP__GUI__ANDROID_DIALOG_H

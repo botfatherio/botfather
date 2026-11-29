@@ -1,13 +1,33 @@
 #include "adb_wrapper.hpp"
 
+#include <QApplication>
 #include <QDebug>
 #include <QDir>
 #include <QPixmap>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSettings>
+#include <QStandardPaths>
+
+#include "android_settings.hpp"
 
 AdbWrapper::AdbWrapper(QObject *parent, const QString &adb_binary)
     : QObject(parent), adb_binary(adb_binary) {}
+
+QString AdbWrapper::preferredAdbBinary() {
+    QSettings settings;
+    if (settings
+            .value(android::options::USE_CUSTOM_ADB,
+                   android::fallback::USE_CUSTOM_ADB)
+            .toBool()) {
+        return settings.value(android::options::ADB_BINARY).toString();
+    }
+
+    QStringList search_paths;
+    search_paths << QApplication::applicationDirPath()
+                 << QDir(QApplication::applicationDirPath()).filePath("adb");
+    return QStandardPaths::findExecutable("adb", search_paths);
+}
 
 bool AdbWrapper::startAdbServer() {
     QStringList args("start-server");

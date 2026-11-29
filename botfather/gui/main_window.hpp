@@ -5,7 +5,6 @@
 #include <QMainWindow>
 #include <QSystemTrayIcon>
 
-#include "androiddialog/android_dialog.hpp"
 #include "botwidgets/bot_widget.hpp"
 #include "maintenancetool/maintenance_tool.hpp"
 #include "models/bot_list_model.hpp"
@@ -50,7 +49,6 @@ class MainWindow : public QMainWindow {
     BotListModel *m_bot_list_model;
     QHash<QString, BotWidget *> m_bot_path_to_widget_map;
     ScriptManagerDialog *m_script_manager_dialog;
-    AndroidDialog *m_android_dialog;
     PreferencesDialog *m_preferences_dialog;
     MaintenanceTool *m_maintenance_tool;
 };

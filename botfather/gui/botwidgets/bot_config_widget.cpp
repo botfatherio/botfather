@@ -4,10 +4,13 @@
 #include <QComboBox>
 #include <QDebug>
 #include <QDoubleSpinBox>
+#include <QHBoxLayout>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QSpinBox>
 #include <QTimer>
 
+#include "../androiddialog/android_dialog.hpp"
 #include "ui_bot_config_widget.h"
 
 BotConfigWidget::BotConfigWidget(Bot *bot, QWidget *parent)
@@ -94,6 +97,10 @@ void BotConfigWidget::renderOption(BotConfigOption *option_p,
         }
         case BotConfigOption::Type::Choice: {
             renderChoiceOption(option_p, form_layout);
+            break;
+        }
+        case BotConfigOption::Type::Android: {
+            renderAndroidOption(option_p, form_layout);
             break;
         }
         default:
@@ -184,4 +191,44 @@ void BotConfigWidget::renderChoiceOption(BotConfigOption *option_p,
             [comboxbox, option_p]() {
                 option_p->setValue(comboxbox->currentData());
             });
+}
+
+void BotConfigWidget::renderAndroidOption(BotConfigOption* option_p,
+                                          QFormLayout* form_layout) {
+    QWidget* container = new QWidget();
+    QHBoxLayout* layout = new QHBoxLayout(container);
+    layout->setContentsMargins(0, 0, 0, 0);
+
+    QLineEdit* lineedit = new QLineEdit();
+    lineedit->setPlaceholderText("Serial number");
+    lineedit->setClearButtonEnabled(true);
+    lineedit->setText(option_p->value().toString());
+    layout->addWidget(lineedit);
+
+    QPushButton* select_button =
+        new QPushButton(QIcon(":/icons/icons/icons8-android-32.png"), "Select");
+    select_button->setToolTip("Select one of the attached Android devices");
+    layout->addWidget(select_button);
+
+    form_layout->addRow(option_p->label(), container);
+
+    connect(lineedit, &QLineEdit::editingFinished,
+            [lineedit, option_p]() { option_p->setValue(lineedit->text()); });
+
+    connect(select_button, &QPushButton::clicked, [this, lineedit, option_p]() {
+        AndroidDialog dialog(this);
+        dialog.setSelectedSerialNumber(lineedit->text());
+
+        if (dialog.exec() != QDialog::Accepted) {
+            return;
+        }
+
+        QString serial_number = dialog.selectedSerialNumber();
+        if (serial_number.isEmpty()) {
+            return;
+        }
+
+        lineedit->setText(serial_number);
+        option_p->setValue(serial_number);
+    });
 }
