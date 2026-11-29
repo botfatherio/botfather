@@ -1,2 +1,5 @@
 # Preserve upstream formatting of vendored third-party code
 3rdparty/**
+
+# Ignore UTF-16 encoded files, which clang-format cannot process
+botfather/res/resource.hpp
